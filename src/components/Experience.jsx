@@ -5,6 +5,14 @@ import { Briefcase, Calendar, MapPin } from 'lucide-react';
 export default function Experience() {
   const experiences = [
     {
+      role: "Cybersecurity Intern",
+      organization: "Vaults of Code",
+      period: "May 2026 – July 2026",
+      desc: "Completed a 2-month cybersecurity internship, gaining practical exposure to cybersecurity concepts, security practices, and technical implementation.",
+      location: "Remote",
+      glow: "shadow-[0_0_20px_rgba(212,175,55,0.1)] border-[var(--color-gold)]/20"
+    },
+    {
       role: "Tech Lead",
       organization: "Algorand Club",
       period: "Mar 2025 - Present",
@@ -23,8 +31,8 @@ export default function Experience() {
   ];
 
   return (
-    <section 
-      id="experience" 
+    <section
+      id="experience"
       className="relative min-h-screen w-full flex flex-col justify-center px-6 sm:px-16 lg:px-32 py-24 select-none overflow-hidden"
     >
       {/* Very subtle right-side gradient only */}
@@ -33,7 +41,7 @@ export default function Experience() {
       <div className="absolute bottom-10 right-10 w-[400px] h-[200px] bg-gradient-to-l from-[var(--color-bronze)]/5 to-transparent rounded-full blur-[100px] pointer-events-none -z-10" />
 
       <div className="max-w-3xl w-full ml-auto">
-        
+
         {/* Section Title */}
         <div className="mb-20 text-right">
           <span className="text-[10px] font-sans tracking-[0.3em] text-[var(--color-gold)] uppercase italic opacity-80">Vol. V // Leadership Logs</span>
@@ -47,7 +55,7 @@ export default function Experience() {
 
         {/* Vertical Timeline Structure */}
         <div className="relative border-r border-[var(--color-gold)]/20 pr-6 sm:pr-10 space-y-12">
-          
+
           {/* Glowing Tracker Overlay */}
           <div className="absolute top-0 right-0 translate-x-[1.5px] w-[2px] h-full bg-gradient-to-b from-[var(--color-gold)] via-[var(--color-bronze)] to-transparent rounded-full opacity-60" />
 
@@ -67,7 +75,7 @@ export default function Experience() {
 
               {/* Glassmorphic timeline card */}
               <div className={`glassmorphism-light p-6 sm:p-8 rounded-sm border ${exp.glow} relative hover:border-[var(--color-gold)]/40 transition-all duration-700`}>
-                
+
                 {/* Header: Role & Period */}
                 <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-3 mb-5">
                   <div>
