@@ -1,16 +1,84 @@
-# React + Vite
+# Puneeth Manoj Sai Pasumarthi | Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A personal developer portfolio showcasing my technical skills, projects, professional experience, achievements, and contributions to the developer community.
 
-Currently, two official plugins are available:
+🌐 **Live Portfolio:** https://puneethmanojsai.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## About Me
 
-## React Compiler
+I am a Computer Science and Information Technology student interested in building modern web applications, AI-powered solutions, SaaS platforms, and Web3 applications.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+I enjoy developing user-focused interfaces and turning ideas into functional software products.
 
-## Expanding the ESLint configuration
+## Technology Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **Frontend:** React.js, JavaScript, HTML5, CSS3
+- **Build Tool:** Vite
+- **Styling:** Tailwind CSS (if used)
+- **Version Control:** Git and GitHub
+- **Deployment:** Vercel
+
+## Portfolio Highlights
+
+- Professional introduction and developer profile
+- Technical skills and technologies
+- Featured projects and implementations
+- Professional experience
+- Certifications and achievements
+- Contact and social media integration
+- Responsive user interface
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/pmanojsai/puneethmanojsai.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd puneethmanojsai
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+### Production Build
+
+```bash
+npm run build
+```
+
+## Deployment
+
+The portfolio is deployed using Vercel.
+
+**Live Website:** https://puneethmanojsai.vercel.app
+
+## Connect With Me
+
+- **LinkedIn:** https://www.linkedin.com/in/p-puneeth-manoj-sai-978758289/
+- **Portfolio:** https://puneethmanojsai.vercel.app
+- **GitHub:** https://github.com/pmanojsai
+
+---
+
+Developed by **Puneeth Manoj Sai Pasumarthi**.
