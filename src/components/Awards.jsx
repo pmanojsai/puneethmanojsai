@@ -1,145 +1,94 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { Trophy, Star, Medal, Zap } from 'lucide-react';
+import { awardsData } from '../data/awards';
+import {
+  CornerBrackets,
+  LaurelSprig,
+  SectionHeader,
+  RoyalChip,
+} from './ui/RoyalPrimitives';
+
+const awardMeta = [
+  { icon: <Trophy className="text-[var(--color-gold)]" size={20} />, tag: 'Achievement' },
+  { icon: <Medal className="text-[var(--color-gold)]" size={20} />, tag: 'Honour' },
+  { icon: <Zap className="text-[var(--color-gold)]" size={20} />, tag: 'Patent' },
+  { icon: <Star className="text-[var(--color-gold)]" size={20} />, tag: 'Leadership' },
+];
 
 export default function Awards() {
-  const awards = [
-    {
-      title: "IEEE Best Performer Award",
-      subtitle: "KL University",
-      year: "2024",
-      desc: "Awarded for exceptional contributions and dedication to the IEEE Student Branch initiatives and technical events.",
-      icon: <Trophy className="text-[var(--color-gold)]" size={22} />,
-      accent: "border-[var(--color-gold)]/30 shadow-[0_0_25px_rgba(212,175,55,0.08)]",
-      tag: "ACHIEVEMENT"
-    },
-    {
-      title: "Best Volunteering Medal",
-      subtitle: "KL University",
-      year: "2024",
-      desc: "Recognized for outstanding volunteering efforts and leadership in organizing successful university-wide technical symposiums.",
-      icon: <Medal className="text-[var(--color-bronze)]" size={22} />,
-      accent: "border-[var(--color-bronze)]/30 shadow-[0_0_25px_rgba(205,127,50,0.08)]",
-      tag: "HONOUR"
-    },
-    {
-      title: "Provisional Patent Filed",
-      subtitle: "Ojas Raksha",
-      year: "2025",
-      desc: "Filed an official provisional patent for a novel AI-integrated decentralized auditing architecture combining neural inference with immutable smart contract logs.",
-      icon: <Zap className="text-[var(--color-gold)]" size={22} />,
-      accent: "border-[var(--color-gold)]/30 shadow-[0_0_25px_rgba(212,175,55,0.08)]",
-      tag: "PATENT"
-    },
-    {
-      title: "Leadership Excellence",
-      subtitle: "Tech Lead & Web Master",
-      year: "2025",
-      desc: "Recognized for leading the Algorand Club and serving as the Web Master & Graphic Designer for the IEEE Student Branch.",
-      icon: <Star className="text-[var(--color-bronze)]" size={22} />,
-      accent: "border-[var(--color-bronze)]/30 shadow-[0_0_25px_rgba(205,127,50,0.08)]",
-      tag: "LEADERSHIP"
-    }
-  ];
-
-  const containerVariants = {
-    hidden: {},
-    visible: { transition: { staggerChildren: 0.12 } }
-  };
-
-  const cardVariants = {
-    hidden: { opacity: 0, y: 24, scale: 0.98 },
-    visible: {
-      opacity: 1, y: 0, scale: 1,
-      transition: { duration: 1, ease: [0.16, 1, 0.3, 1] }
-    }
-  };
-
   return (
     <section
       id="awards"
-      className="relative w-full flex flex-col justify-center px-6 sm:px-16 lg:px-32 pt-0 pb-24 select-none overflow-hidden"
+      className="relative w-full flex flex-col justify-center px-6 sm:px-10 lg:pl-0 lg:pr-12 xl:pr-20 py-24 overflow-hidden"
     >
-      {/* Very subtle right-side gradient */}
-      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[var(--color-obsidian)]/10 to-[var(--color-obsidian)]/60 pointer-events-none -z-10" />
+      <div
+        className="absolute inset-0 pointer-events-none -z-10"
+        style={{
+          background:
+            'linear-gradient(90deg, transparent 0%, transparent 44%, rgba(10,10,10,0.45) 60%, rgba(10,10,10,0.84) 100%)',
+        }}
+      />
 
-      {/* Ambient glow flare */}
-      <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[500px] h-[300px] bg-gradient-to-l from-[var(--color-gold)]/6 to-transparent rounded-full blur-[120px] pointer-events-none -z-10" />
+      <div className="w-full lg:w-[50%] lg:max-w-[600px] xl:max-w-[640px] ml-auto relative z-10">
+        <SectionHeader
+          eyebrow="Vol. IV · Accolades"
+          title="Honours & Awards"
+          subtitle="Recognitions for engineering innovation, patent research, and community leadership."
+          align="right"
+          className="mb-12"
+        />
 
-      <div className="max-w-3xl w-full ml-auto">
-        {/* Section Title */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-14 text-right"
-        >
-          <span className="text-[10px] font-sans tracking-[0.3em] text-[var(--color-gold)] uppercase italic opacity-80">
-            Vol. IV.V // Accolades
-          </span>
-          <h2 className="text-4xl sm:text-5xl font-display font-medium text-[var(--color-parchment)] tracking-wide mt-3 drop-shadow-md">
-            Honours & Awards
-          </h2>
-          <p className="text-[var(--color-parchment)]/70 text-sm font-cinematic tracking-widest uppercase mt-3 italic">
-            Recognitions, Victories & Innovations
-          </p>
-        </motion.div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          {awardsData.map((award, idx) => {
+            const meta = awardMeta[idx % awardMeta.length];
+            const isPatent = award.title.toLowerCase().includes('patent');
 
-        {/* Awards Grid */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-80px' }}
-          className="grid grid-cols-1 sm:grid-cols-2 gap-6"
-        >
-          {awards.map((award, idx) => (
-            <motion.div
-              key={idx}
-              variants={cardVariants}
-              whileHover={{ y: -5, scale: 1.01 }}
-              className={`glassmorphism-light p-6 sm:p-7 rounded-sm border transition-all duration-700 relative group flex flex-col justify-between overflow-hidden ${award.accent} hover:bg-[var(--color-gold)]/5`}
-            >
-              {/* Corner accent lines */}
-              <div className="absolute top-0 right-0 w-12 h-[1px] bg-gradient-to-l from-[var(--color-gold)]/50 to-transparent" />
-              <div className="absolute top-0 right-0 w-[1px] h-12 bg-gradient-to-b from-[var(--color-gold)]/50 to-transparent" />
-              <div className="absolute bottom-0 left-0 w-12 h-[1px] bg-gradient-to-r from-[var(--color-gold)]/50 to-transparent" />
-              <div className="absolute bottom-0 left-0 w-[1px] h-12 bg-gradient-to-t from-[var(--color-gold)]/50 to-transparent" />
+            return (
+              <motion.article
+                key={award.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-70px' }}
+                transition={{ duration: 0.7, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                className={`royal-card ${
+                  isPatent ? 'royal-card-elevated' : ''
+                } group p-6 rounded-sm relative flex flex-col justify-between gap-5`}
+              >
+                <CornerBrackets
+                  variant={isPatent ? 'filigree' : 'architectural'}
+                  size={isPatent ? 16 : 12}
+                  inset={7}
+                />
 
-              <div>
-                {/* Tag badge */}
-                <div className="flex items-center justify-between mb-5">
-                  <div className="p-2.5 bg-[var(--color-obsidian)]/40 border border-[var(--color-gold)]/20 rounded-sm group-hover:border-[var(--color-gold)]/60 transition-all duration-500">
-                    {award.icon}
+                <div>
+                  <div className="flex items-center justify-between mb-5">
+                    <div className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-sm border border-[var(--color-gold)]/30 bg-[var(--color-obsidian)]/85">
+                      <LaurelSprig side="left" className="w-3.5 h-4 opacity-80" />
+                      {meta.icon}
+                      <LaurelSprig side="right" className="w-3.5 h-4 opacity-80" />
+                    </div>
+                    <RoyalChip label={meta.tag} active={isPatent} />
                   </div>
-                  <span className="text-[9px] font-sans tracking-[0.3em] text-[var(--color-gold)]/70 uppercase border border-[var(--color-gold)]/20 px-2.5 py-1 rounded-sm bg-[var(--color-gold)]/5">
-                    {award.tag}
-                  </span>
+
+                  <h3 className="font-display text-lg font-medium text-[var(--color-parchment)] group-hover:text-[var(--color-gold-hover)] transition-colors leading-snug">
+                    {award.title}
+                  </h3>
+                  <p className="text-[11px] font-sans tracking-wider uppercase text-[var(--color-gold)]/85 mt-1 mb-3">
+                    {award.organization}
+                  </p>
+                  <p className="body-sm text-[var(--color-stone)]">
+                    {award.desc}
+                  </p>
                 </div>
 
-                {/* Title */}
-                <h3 className="text-base sm:text-lg font-display font-medium text-[var(--color-parchment)] tracking-wide leading-tight group-hover:text-[var(--color-gold)] transition-colors duration-500 mb-1">
-                  {award.title}
-                </h3>
-                <p className="text-[10px] font-sans tracking-[0.2em] text-[var(--color-bronze)] uppercase mb-4">
-                  {award.subtitle}
-                </p>
-
-                {/* Description */}
-                <p className="text-[11px] sm:text-xs text-[var(--color-parchment)]/70 font-sans font-light leading-relaxed italic">
-                  {award.desc}
-                </p>
-              </div>
-
-              {/* Footer year */}
-              <div className="mt-6 pt-4 border-t border-[var(--color-gold)]/10 flex justify-between items-center text-[10px] font-sans tracking-[0.3em] text-[var(--color-gold)]/50 group-hover:text-[var(--color-gold)]/80 transition-all duration-500">
-                <span className="italic">Year of Record</span>
-                <span className="uppercase font-medium">{award.year}</span>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
+                <div className="pt-3 border-t border-[var(--color-gold)]/15 flex justify-between items-center text-[10px] font-mono tracking-[0.2em] text-[var(--color-stone)]">
+                  <span>YEAR OF RECORD</span>
+                  <span className="text-[var(--color-gold)] font-semibold">{award.year}</span>
+                </div>
+              </motion.article>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

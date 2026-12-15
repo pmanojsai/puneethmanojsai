@@ -1,172 +1,160 @@
-import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 
 export default function Preloader({ onComplete }) {
   const [progress, setProgress] = useState(0);
-  const [isLoaded, setIsLoaded] = useState(false);
-  const [logs, setLogs] = useState([]);
-  const [bootStep, setBootStep] = useState(0);
+  const [isOpening, setIsOpening] = useState(false);
 
-  const bootLogs = [
-    "DUSTING OFF ARCHIVES...",
-    "CURATING VINTAGE RECORDS...",
-    "UNLOCKING HISTORICAL JOURNALS...",
-    "CACHING ARCHITECTURAL BLUEPRINTS...",
-    "PREPARING LUXURY EXHIBITS...",
-    "RESTORING CINEMATIC ARTIFACTS...",
-    "POLISHING BRASS HIGHLIGHTS...",
-    "ARCHIVE READY. ENTER THE LIBRARY."
-  ];
+  const onCompleteRef = useRef(onComplete);
+  const completedRef = useRef(false);
 
-  // Simulated archive logs printing
   useEffect(() => {
-    if (bootStep < bootLogs.length) {
-      const delay = bootStep === 0 ? 300 : Math.random() * 800 + 400;
-      const timer = setTimeout(() => {
-        setLogs(prev => [...prev, bootLogs[bootStep]]);
-        setBootStep(prev => prev + 1);
-      }, delay);
-      return () => clearTimeout(timer);
-    }
-  }, [bootStep]);
+    onCompleteRef.current = onComplete;
+  }, [onComplete]);
 
-  // High-performance image preloader
   useEffect(() => {
-    const totalA = 74;
-    const totalB = 69;
-    const totalImages = totalA + totalB;
-    let loadedCount = 0;
+    let loadedAssets = 0;
+    const urls = [];
 
-    const imageUrls = [];
-
-    // Sequence A URLs
-    for (let i = 1; i <= totalA; i++) {
-      const frameNum = String(i).padStart(3, '0');
-      imageUrls.push(`/pic/ezgif-1c8e53b2e1acb458-jpg/ezgif-frame-${frameNum}.jpg`);
+    for (let i = 1; i <= 12; i++) {
+      urls.push(`/pic/ezgif-1c8e53b2e1acb458-jpg/ezgif-frame-${String(i).padStart(3, '0')}.jpg`);
+      urls.push(`/pic/ezgif-1186f1d6b5d633e8-jpg/ezgif-frame-${String(i).padStart(3, '0')}.jpg`);
     }
 
-    // Sequence B URLs
-    for (let i = 1; i <= totalB; i++) {
-      const frameNum = String(i).padStart(3, '0');
-      imageUrls.push(`/pic/ezgif-1186f1d6b5d633e8-jpg/ezgif-frame-${frameNum}.jpg`);
-    }
+    let targetPct = 0;
 
-    // Preload function
-    imageUrls.forEach(url => {
+    const onAssetStep = () => {
+      loadedAssets++;
+      const assetPct = Math.round((loadedAssets / urls.length) * 100);
+      targetPct = Math.max(targetPct, assetPct);
+    };
+
+    urls.forEach((url) => {
       const img = new Image();
-      img.onload = () => {
-        loadedCount++;
-        // Calculate raw progress
-        const computedProgress = Math.floor((loadedCount / totalImages) * 100);
-        setProgress(prev => Math.max(prev, computedProgress));
-
-        if (loadedCount === totalImages) {
-          setTimeout(() => {
-            setIsLoaded(true);
-          }, 600);
-        }
-      };
-      img.onerror = () => {
-        // Fallback for missing frames
-        loadedCount++;
-        const computedProgress = Math.floor((loadedCount / totalImages) * 100);
-        setProgress(prev => Math.max(prev, computedProgress));
-        if (loadedCount === totalImages) {
-          setTimeout(() => {
-            setIsLoaded(true);
-          }, 600);
-        }
-      };
+      img.onload = onAssetStep;
+      img.onerror = onAssetStep;
       img.src = url;
     });
+
+    // Smooth visual fill progress that guarantees reaching 100% gracefully
+    const startTime = performance.now();
+    const MIN_DURATION = 1450;
+    let rafId;
+
+    const tick = (now) => {
+      const elapsed = now - startTime;
+      const timePct = Math.min(100, (elapsed / MIN_DURATION) * 100);
+      const effectiveTarget = Math.max(timePct, Math.min(targetPct, timePct + 15));
+
+      setProgress((prev) => {
+        const next = Math.min(100, Math.max(prev, Math.round(effectiveTarget)));
+        if (next >= 100 && !completedRef.current) {
+          completedRef.current = true;
+          setTimeout(() => {
+            setIsOpening(true);
+            setTimeout(() => {
+              onCompleteRef.current?.();
+            }, 720);
+          }, 220);
+        }
+        return next;
+      });
+
+      if (!completedRef.current) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    rafId = requestAnimationFrame(tick);
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   return (
-    <div className="fixed inset-0 bg-[var(--color-obsidian)] z-[9999] flex flex-col justify-between p-6 sm:p-12 font-cinematic overflow-hidden select-none">
-      <div className="cinematic-noise" />
-      {/* Top Vintage HUD */}
-      <div className="flex justify-between items-center text-sm opacity-60 text-[var(--color-gold)] font-display italic">
-        <div>Vol. I // The Archives</div>
-        <div>Curated by P.M.S.</div>
-      </div>
+    <div
+      className="fixed inset-0 z-[99999] overflow-hidden select-none pointer-events-auto"
+      aria-label="Loading portfolio"
+    >
+      {/* Top Curtain */}
+      <motion.div
+        initial={{ y: '0%' }}
+        animate={isOpening ? { y: '-100%' } : { y: '0%' }}
+        transition={{ duration: 0.72, ease: [0.76, 0, 0.24, 1] }}
+        className="absolute top-0 left-0 right-0 h-1/2 bg-[#0A0A0A] border-b border-[var(--color-gold)]/20"
+      />
 
-      {/* Main Archive Console */}
-      <div className="max-w-3xl w-full mx-auto my-auto flex flex-col justify-center relative z-10">
-        {/* Elegant Title */}
-        <motion.div 
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.5, ease: "easeOut" }}
-          className="mb-12 text-center"
-        >
-          <h1 className="text-3xl sm:text-5xl font-display font-medium tracking-wide text-transparent bg-clip-text bg-gradient-to-b from-[var(--color-parchment)] to-[var(--color-gold)] select-none drop-shadow-lg">
-            Puneeth Manoj Sai
-          </h1>
-          <p className="text-sm sm:text-base text-[var(--color-gold)] font-cinematic italic tracking-widest mt-4 opacity-80">
-            Software Engineer • AI Systems • Full Stack Developer
-          </p>
-        </motion.div>
+      {/* Bottom Curtain */}
+      <motion.div
+        initial={{ y: '0%' }}
+        animate={isOpening ? { y: '100%' } : { y: '0%' }}
+        transition={{ duration: 0.72, ease: [0.76, 0, 0.24, 1] }}
+        className="absolute bottom-0 left-0 right-0 h-1/2 bg-[#0A0A0A] border-t border-[var(--color-gold)]/20"
+      />
 
-        {/* Live log feeds */}
-        <div className="h-44 sm:h-56 glassmorphism-light p-6 rounded-sm overflow-hidden text-sm text-[var(--color-parchment)]/70 space-y-3 relative shadow-inner">
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[var(--color-obsidian)]/80 pointer-events-none" />
-          {logs.map((log, index) => (
-            <motion.div 
-              key={index}
-              initial={{ opacity: 0, y: 5 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className={`flex items-start ${index === logs.length - 1 ? 'text-[var(--color-gold)] font-medium text-glow-gold' : ''}`}
-            >
-              <span className="text-[var(--color-bronze)] mr-3 opacity-60">✧</span>
-              <span>{log}</span>
-            </motion.div>
-          ))}
-          {bootStep < bootLogs.length && (
-            <span className="inline-block w-1.5 h-4 bg-[var(--color-gold)] animate-pulse ml-2 align-middle opacity-60" />
-          )}
+      {/* Warm subtle ambient light centered behind the name */}
+      <motion.div
+        animate={isOpening ? { opacity: 0 } : { opacity: 1 }}
+        transition={{ duration: 0.35 }}
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.12) 0%, rgba(90, 14, 30, 0.14) 28%, transparent 62%)',
+        }}
+      />
+
+      {/* Center-Only Fill Typography (Nothing else on screen) */}
+      <motion.div
+        animate={
+          isOpening
+            ? { opacity: 0, scale: 1.05 }
+            : { opacity: 1, scale: 1 }
+        }
+        transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
+        className="relative z-10 w-full h-full flex flex-col items-center justify-center px-6 text-center"
+      >
+        <div className="relative inline-block">
+          {/* Base Hollow / Dim Gold Silhouette */}
+          <span
+            aria-hidden="true"
+            className="block font-display text-5xl sm:text-7xl md:text-8xl tracking-[0.02em] leading-[0.95] uppercase select-none"
+            style={{
+              color: 'rgba(212, 175, 55, 0.08)',
+              WebkitTextStroke: '1px rgba(212, 175, 55, 0.38)',
+            }}
+          >
+            PUNEETH
+            <br />
+            MANOJ SAI
+          </span>
+
+          {/* Liquid Gold Fill Layer (clips smoothly from bottom to top / left to right) */}
+          <span
+            className="absolute inset-0 block font-display text-5xl sm:text-7xl md:text-8xl tracking-[0.02em] leading-[0.95] uppercase select-none drop-shadow-[0_0_28px_rgba(212,175,55,0.35)]"
+            style={{
+              background: 'linear-gradient(180deg, #FFF3D1 0%, #E8B85A 48%, #D4AF37 100%)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              clipPath: `inset(${100 - progress}% 0 0 0)`,
+              transition: 'clip-path 0.08s linear',
+            }}
+          >
+            PUNEETH
+            <br />
+            MANOJ SAI
+          </span>
         </div>
 
-        {/* Loading Progress Bar */}
-        <div className="mt-10 relative">
-          <div className="flex justify-between text-xs sm:text-sm text-[var(--color-parchment)]/50 mb-3 font-sans tracking-widest uppercase">
-            <span>Restoring Exhibition</span>
-            <span className="text-[var(--color-gold)]">{progress}%</span>
-          </div>
-          <div className="h-[2px] bg-[var(--color-gold)]/10 rounded-full overflow-hidden">
-            <motion.div 
-              className="h-full bg-gradient-to-r from-[var(--color-bronze)] to-[var(--color-gold)] shadow-glow-gold"
-              style={{ width: `${progress}%` }}
-              transition={{ ease: "easeOut", duration: 0.4 }}
-            />
-          </div>
+        {/* Minimal Percentage Readout right below centered name */}
+        <div className="mt-6 flex items-center gap-3">
+          <span className="h-[1px] w-8 bg-gradient-to-r from-transparent to-[var(--color-gold)]/60" />
+          <span className="font-sans text-xs sm:text-sm font-semibold tracking-[0.3em] text-[var(--color-gold)]">
+            {String(progress).padStart(2, '0')}%
+          </span>
+          <span className="h-[1px] w-8 bg-gradient-to-l from-transparent to-[var(--color-gold)]/60" />
         </div>
-
-        {/* Entry Controller Trigger */}
-        <div className="h-24 flex justify-center items-center mt-12">
-          <AnimatePresence>
-            {isLoaded && bootStep >= bootLogs.length && (
-              <motion.button
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={onComplete}
-                className="px-10 py-4 border border-[var(--color-gold)]/40 bg-[var(--color-gold)]/5 text-[var(--color-gold)] font-display text-lg hover:bg-[var(--color-gold)] hover:text-[var(--color-obsidian)] transition-all duration-500 cursor-pointer rounded-sm shadow-[0_0_15px_rgba(212,175,55,0.1)] hover:shadow-[0_0_25px_rgba(212,175,55,0.4)]"
-              >
-                OPEN ARCHIVES
-              </motion.button>
-            )}
-          </AnimatePresence>
-        </div>
-      </div>
-
-      {/* Footer Info */}
-      <div className="flex justify-between items-center text-xs opacity-40 text-[var(--color-parchment)] font-sans tracking-widest">
-        <div>EST. 2026</div>
-        <div>I</div>
-      </div>
+      </motion.div>
     </div>
   );
 }

@@ -1,131 +1,99 @@
-import React, { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Award, Feather, CheckCircle2 } from 'lucide-react';
+import { Award, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { certificationsData } from '../data/certifications';
+import { CornerBrackets, RoyalChip, SectionHeader } from './ui/RoyalPrimitives';
 
 export default function Certifications() {
-  const certs = [
-    {
-      title: "AWS Certified Cloud Practitioner",
-      issuer: "Amazon Web Services (AWS)",
-      id: "AWS-CCP",
-      glow: "border-[var(--color-gold)]/30 shadow-glow-gold",
-      desc: "Cloud deployment, VPC architectures, EC2 infrastructure scaling, IAM security roles."
-    },
-    {
-      title: "MongoDB Associate Developer",
-      issuer: "MongoDB Inc.",
-      id: "MDB-DEV",
-      glow: "border-[var(--color-bronze)]/30 shadow-[0_0_15px_rgba(205,127,50,0.1)]",
-      desc: "NoSQL schema indexing, aggregation pipelines, transaction security, atlas scaling."
-    },
-    {
-      title: "Agentforce Specialist",
-      issuer: "Salesforce",
-      id: "SF-AGF",
-      glow: "border-[var(--color-gold)]/30 shadow-glow-gold",
-      desc: "Autonomous conversational AI agents, action orchestrators, custom API integrations."
-    },
-    {
-      title: "Node.js Certification",
-      issuer: "Verified Credential",
-      id: "NODE-JS",
-      glow: "border-[var(--color-bronze)]/30 shadow-[0_0_15px_rgba(205,127,50,0.1)]",
-      desc: "Event-driven architecture, REST APIs, asynchronous programming, backend deployment."
-    },
-    {
-      title: "Spring MVC & JSP",
-      issuer: "Verified Credential",
-      id: "JAVA-SPRING",
-      glow: "border-[var(--color-gold)]/30 shadow-glow-gold",
-      desc: "Enterprise Java web applications, model-view-controller architectures, secure routing."
-    },
-    {
-      title: "IndustriAI Hackathon",
-      issuer: "Hackathon",
-      id: "IND-AI",
-      glow: "border-[var(--color-bronze)]/30 shadow-[0_0_15px_rgba(205,127,50,0.1)]",
-      desc: "Built scalable AI/ML integrated systems under tight competition deadlines."
-    },
-    {
-      title: "ChatGPT + Zapier",
-      issuer: "Verified Credential",
-      id: "AI-ZAP",
-      glow: "border-[var(--color-gold)]/30 shadow-glow-gold",
-      desc: "Advanced AI automation workflows and intelligent system triggers."
-    }
-  ];
+  const [selectedCategory, setSelectedCategory] = useState('All');
+
+  const categories = ['All', 'Cloud', 'Databases', 'AI & Agents', 'Backend', 'AI', 'Automation'];
+
+  const filtered =
+    selectedCategory === 'All'
+      ? certificationsData
+      : certificationsData.filter((c) => c.category === selectedCategory);
 
   return (
     <section
       id="certifications"
-      className="relative min-h-screen w-full flex flex-col justify-center px-6 sm:px-16 lg:px-32 py-24 select-none overflow-hidden"
+      className="relative min-h-screen w-full flex flex-col justify-center px-6 sm:px-10 lg:pl-0 lg:pr-12 xl:pr-20 py-24 overflow-hidden"
     >
-      {/* Very subtle right-side gradient only */}
-      <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[var(--color-obsidian)]/60 pointer-events-none -z-10" />
+      <div
+        className="absolute inset-0 pointer-events-none -z-10"
+        style={{
+          background:
+            'linear-gradient(90deg, transparent 0%, transparent 44%, rgba(10,10,10,0.45) 60%, rgba(10,10,10,0.85) 100%)',
+        }}
+      />
 
-      <div className="max-w-3xl w-full ml-auto">
-        {/* Section Title */}
-        <div className="mb-10 text-right">
-          <span className="text-[10px] font-sans tracking-[0.3em] text-[var(--color-gold)] uppercase italic opacity-80">Vol. VI // Accolades</span>
-          <h2 className="text-4xl sm:text-5xl font-display font-medium text-[var(--color-parchment)] tracking-wide mt-2 drop-shadow-md">
-            Endorsements
-          </h2>
-          <p className="text-[var(--color-parchment)]/70 text-sm font-cinematic tracking-widest uppercase mt-3 italic">
-            Verified Architectural Certifications
-          </p>
+      <div className="w-full lg:w-[50%] lg:max-w-[600px] xl:max-w-[640px] ml-auto relative z-10">
+        <SectionHeader
+          eyebrow="Vol. VI · Verified Credentials"
+          title="Certifications"
+          subtitle="Industry-validated credentials across Cloud Architecture, Databases, Backend & AI."
+          align="right"
+          className="mb-8"
+        />
+
+        {/* Category Filter */}
+        <div className="flex flex-wrap justify-end gap-2 mb-9">
+          {categories.map((cat) => (
+            <RoyalChip
+              key={cat}
+              label={cat}
+              active={selectedCategory === cat}
+              onClick={() => setSelectedCategory(cat)}
+            />
+          ))}
         </div>
 
-        {/* Certification Cards */}
-        <div className="flex flex-col space-y-6">
-          {certs.map((cert, idx) => (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
+        {/* 2-Column Royal Credential Grid */}
+        <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          {filtered.map((cert, idx) => (
+            <motion.article
+              layout
+              key={cert.title}
+              initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.15, duration: 1, ease: [0.16, 1, 0.3, 1] }}
-              whileHover={{ x: -6 }}
-              key={idx}
-              className={`glassmorphism-light p-5 sm:p-7 rounded-sm border transition-all duration-700 relative flex items-start gap-5 ${cert.glow} hover:bg-[var(--color-gold)]/5`}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ delay: idx * 0.05, duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+              className="royal-card group p-5 sm:p-6 rounded-sm relative flex flex-col justify-between gap-4"
             >
-              {/* Shield Badge indicator */}
-              <div className="p-3 rounded-sm bg-[var(--color-obsidian)]/30 border border-[var(--color-gold)]/20 text-[var(--color-gold)] flex-shrink-0 shadow-inner">
-                <Award size={20} className="text-glow-gold" />
-              </div>
+              <CornerBrackets variant="architectural" size={11} inset={6} />
 
-              {/* Text Info */}
-              <div className="space-y-1.5 flex-1">
-                <div className="flex flex-wrap items-center justify-between gap-1.5">
-                  <h3 className="text-base sm:text-lg font-display font-medium text-[var(--color-parchment)] leading-tight tracking-wide drop-shadow-sm">
-                    {cert.title}
-                  </h3>
-                  <span className="text-[9px] font-sans tracking-widest text-[var(--color-parchment)]/50 uppercase italic">
-                    ID: {cert.id}
-                  </span>
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <div className="p-2.5 rounded-sm bg-[var(--color-obsidian)]/85 border border-[var(--color-gold)]/30 text-[var(--color-gold)]">
+                    <Award size={18} />
+                  </div>
+                  <div className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[var(--color-gold)]/90 border border-[var(--color-gold)]/25 px-2.5 py-0.5 rounded-full bg-[var(--color-obsidian)]/80">
+                    <CheckCircle2 size={11} />
+                    <span>{cert.category}</span>
+                  </div>
                 </div>
-                <p className="text-[10px] font-sans tracking-[0.2em] text-[var(--color-gold)] uppercase">
+
+                <h3 className="font-display text-base sm:text-lg font-medium text-[var(--color-parchment)] group-hover:text-[var(--color-gold-hover)] transition-colors leading-snug">
+                  {cert.title}
+                </h3>
+                <p className="text-[11px] font-sans tracking-wider uppercase text-[var(--color-gold)]/85 mt-1 mb-2.5">
                   {cert.issuer}
                 </p>
-                <p className="text-[11px] sm:text-xs text-[var(--color-parchment)]/70 font-sans font-light leading-relaxed pt-2 italic">
+                <p className="body-sm text-[var(--color-stone)]">
                   {cert.desc}
                 </p>
               </div>
 
-              {/* Status active verified check */}
-              <div className="absolute top-5 right-5 text-[var(--color-gold)] opacity-30">
-                <CheckCircle2 size={14} />
+              <div className="pt-3 border-t border-[var(--color-gold)]/12 flex items-center justify-between text-[10px] font-mono tracking-widest text-[var(--color-stone)]">
+                <span className="inline-flex items-center gap-1 text-[var(--color-gold)]/85">
+                  <ShieldCheck size={12} />
+                  <span>VERIFIED</span>
+                </span>
+                <span>CREDENTIAL // 0{idx + 1}</span>
               </div>
-            </motion.div>
+            </motion.article>
           ))}
-        </div>
-
-        {/* Validation Rate footer */}
-        <div className="mt-8 pt-6 border-t border-[var(--color-gold)]/10 flex justify-between items-center">
-          <span className="text-[9px] font-sans text-[var(--color-parchment)]/40 uppercase tracking-widest italic">Archival Integrity</span>
-          <p className="text-[10px] text-[var(--color-gold)] flex items-center gap-1.5">
-            <Feather size={12} className="animate-pulse" />
-            <span>Validation Rate: 98.42%</span>
-          </p>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

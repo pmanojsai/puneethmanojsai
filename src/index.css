@@ -1,19 +1,35 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-display: 'Playfair Display', serif;
-  --font-cinematic: 'Cormorant Garamond', serif;
+  --font-sans: 'Barlow Condensed', system-ui, -apple-system, sans-serif;
+  --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --font-cinematic: 'Barlow Condensed', 'Anton', sans-serif;
+  --font-poster: 'Anton', Impact, 'Arial Narrow', sans-serif;
 
-  --color-obsidian: #0f0a06; /* Dark walnut/charcoal base */
-  --color-gold: #d4af37;
-  --color-bronze: #cd7f32;
-  --color-parchment: #f1e4c3;
-  --color-parchment-light: #fdfaf2;
-  --color-walnut: #2c1e16;
-  
-  --color-glass-bg: rgba(15, 10, 6, 0.7);
-  --color-glass-border: rgba(212, 175, 55, 0.15); /* Subtle gold border */
+  /* ── Royal Obsidian, Burgundy & Antique Gold Palette ── */
+  --color-obsidian: #0A0A0A;
+  --color-obsidian-deep: #060506;
+  --color-surface: #120D0E;
+  --color-surface-elevated: #1D0B11;
+
+  --color-burgundy: #5A0E1E;
+  --color-burgundy-deep: #380712;
+  --color-burgundy-bright: #7D152C;
+
+  --color-gold: #D4AF37;
+  --color-gold-hover: #ECCF6E;
+  --color-gold-muted: #9A7D24;
+  --color-bronze: #CD7F32;
+
+  --color-parchment: #F6E7C1;
+  --color-parchment-light: #FFF8E7;
+  --color-stone: #B0A8A0;
+  --color-text-muted: #8E867E;
+  --color-walnut: #241418;
+
+  --color-border: rgba(212, 175, 55, 0.22);
+  --color-glass-bg: rgba(10, 10, 10, 0.78);
+  --color-glass-border: rgba(212, 175, 55, 0.24);
 }
 
 @layer base {
@@ -21,21 +37,33 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    cursor: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+    html.custom-cursor-active,
+    html.custom-cursor-active * {
+      cursor: none !important;
+    }
   }
 
   html {
     scrollbar-width: none;
+    scroll-behavior: auto;
   }
-  html::-webkit-scrollbar { display: none; }
+  html::-webkit-scrollbar {
+    display: none;
+  }
 
-  /* ⚠️ CRITICAL: body must be transparent so the canvas shows through */
+  /* CRITICAL: body must remain transparent so CinematicCanvas shows through */
   html, body {
     width: 100%;
     overflow-x: hidden;
     background: transparent;
-    color: #e2e8f0;
+    color: var(--color-parchment);
     font-family: var(--font-sans);
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   #root {
@@ -45,55 +73,202 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    letter-spacing: -0.01em;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  ::selection {
+    background: rgba(90, 14, 30, 0.85);
+    color: #F6E7C1;
+  }
+
+  :focus-visible {
+    outline: 1.5px solid #D4AF37;
+    outline-offset: 3px;
   }
 }
 
 @layer utilities {
+  /* ── Typography Scale ── */
+  .display-xl {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 400;
+    line-height: 0.96;
+    letter-spacing: 0.015em;
+    text-transform: uppercase;
+  }
+
+  .heading-xl {
+    font-family: var(--font-display);
+    font-size: clamp(2.15rem, 4.4vw, 3.6rem);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: 0.015em;
+    text-transform: uppercase;
+  }
+
+  .heading-lg {
+    font-family: var(--font-display);
+    font-size: clamp(1.65rem, 3.2vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.06;
+    letter-spacing: 0.015em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+
+  .technical-label {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  .font-poster {
+    font-family: var(--font-poster);
+    font-weight: 400;
+    letter-spacing: 0.015em;
+    text-transform: uppercase;
+    line-height: 0.94;
+  }
+
+  .body-md {
+    font-family: var(--font-sans);
+    font-size: 1.05rem;
+    line-height: 1.55;
+    letter-spacing: 0.015em;
+    color: var(--color-stone);
+  }
+
+  .body-sm {
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    letter-spacing: 0.015em;
+    color: var(--color-stone);
+  }
+
+  /* ── Surfaces & Glassmorphism ── */
   .glassmorphism {
-    background: var(--color-glass-bg);
-    backdrop-filter: blur(12px) saturate(140%);
-    -webkit-backdrop-filter: blur(12px) saturate(140%);
-    border: 1px solid var(--color-glass-border);
+    background: rgba(10, 10, 10, 0.82);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(212, 175, 55, 0.24);
   }
 
   .glassmorphism-light {
-    background: rgba(241, 228, 195, 0.05); /* parchment tint */
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(212, 175, 55, 0.1);
+    background: linear-gradient(155deg, rgba(18, 13, 14, 0.86) 0%, rgba(10, 10, 10, 0.92) 100%);
+    backdrop-filter: blur(14px) saturate(130%);
+    -webkit-backdrop-filter: blur(14px) saturate(130%);
+    border: 1px solid rgba(212, 175, 55, 0.22);
   }
 
-  /* Vintage Glows / Shadows */
-  .text-glow-gold {
-    text-shadow: 0 0 10px rgba(212, 175, 55, 0.5), 0 0 20px rgba(212, 175, 55, 0.2);
+  .royal-card {
+    background: linear-gradient(155deg, rgba(16, 12, 13, 0.88) 0%, rgba(10, 10, 10, 0.94) 100%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(212, 175, 55, 0.24);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(246, 231, 193, 0.08);
+    transition: border-color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                background 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
   }
+
+  .royal-card:hover,
+  .royal-card-elevated {
+    background: radial-gradient(circle at 82% 18%, rgba(90, 14, 30, 0.56) 0%, rgba(28, 9, 14, 0.92) 55%, rgba(10, 10, 10, 0.96) 100%);
+    border-color: rgba(212, 175, 55, 0.72);
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.75),
+                0 0 28px rgba(212, 175, 55, 0.16),
+                inset 0 1px 0 rgba(246, 231, 193, 0.2);
+  }
+
+  /* ── Royal Buttons (Exact Image Spec) ── */
+  .btn-gold-primary {
+    background: linear-gradient(180deg, #681123 0%, #4A0B18 60%, #340710 100%);
+    border: 1px solid rgba(212, 175, 55, 0.6);
+    color: #F6E7C1;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(246, 231, 193, 0.18);
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .btn-gold-primary:hover {
+    background: linear-gradient(180deg, #7D152C 0%, #5A0E1E 65%, #3E0914 100%);
+    border-color: #ECCF6E;
+    color: #FFF8E7;
+    box-shadow: 0 10px 30px rgba(90, 14, 30, 0.55),
+                0 0 22px rgba(212, 175, 55, 0.32),
+                inset 0 1px 0 rgba(246, 231, 193, 0.3);
+    transform: translateY(-1px);
+  }
+
+  .btn-gold-secondary {
+    background: rgba(10, 10, 10, 0.78);
+    border: 1px solid rgba(212, 175, 55, 0.42);
+    color: #F6E7C1;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .btn-gold-secondary:hover {
+    background: rgba(90, 14, 30, 0.25);
+    border-color: #D4AF37;
+    color: #FFF8E7;
+    box-shadow: 0 0 22px rgba(212, 175, 55, 0.22), inset 0 0 12px rgba(212, 175, 55, 0.08);
+    transform: translateY(-1px);
+  }
+
+  /* ── Vintage Glows / Shadows ── */
+  .text-glow-gold {
+    text-shadow: 0 0 12px rgba(212, 175, 55, 0.45), 0 0 24px rgba(212, 175, 55, 0.18);
+  }
+
   .shadow-glow-gold {
-    box-shadow: 0 0 15px rgba(212, 175, 55, 0.2), inset 0 0 10px rgba(212, 175, 55, 0.05);
+    box-shadow: 0 0 18px rgba(212, 175, 55, 0.2), inset 0 0 10px rgba(212, 175, 55, 0.06);
   }
 
   .border-glow-hover {
-    transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.55s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .border-glow-hover:hover {
-    border-color: rgba(212, 175, 55, 0.6);
-    box-shadow: 0 0 25px rgba(212, 175, 55, 0.15);
+    border-color: rgba(212, 175, 55, 0.65);
+    box-shadow: 0 0 26px rgba(212, 175, 55, 0.18);
     transform: translateY(-2px);
   }
 
-  /* Film Grain / Vintage Paper overlay */
+  .transform-style-3d {
+    transform-style: preserve-3d;
+  }
+
+  /* Film Grain / Royal Texture overlay */
   .cinematic-noise {
     position: fixed;
     inset: 0;
     background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E');
-    opacity: 0.05;
+    opacity: 0.035;
     mix-blend-mode: overlay;
     pointer-events: none;
-    z-index: 9999;
+    z-index: 9998;
   }
-  
+
   .vintage-vignette {
-    box-shadow: inset 0 0 150px rgba(15, 10, 6, 0.9);
+    box-shadow: inset 0 0 160px rgba(10, 10, 10, 0.92);
   }
 }
 
@@ -101,6 +276,14 @@
 @keyframes float {
   0%, 100% { transform: translateY(0px); }
   50%       { transform: translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Lenis */

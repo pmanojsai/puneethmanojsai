@@ -1,116 +1,190 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Briefcase, Calendar, MapPin } from 'lucide-react';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Briefcase, Calendar, MapPin, ChevronDown, Sparkles } from 'lucide-react';
+import { experienceData, currentlyExploring } from '../data/experience';
+import { CornerBrackets, RoyalChip, SectionHeader } from './ui/RoyalPrimitives';
 
 export default function Experience() {
-  const experiences = [
-    {
-      role: "Cybersecurity Intern",
-      organization: "Vaults of Code",
-      period: "May 2026 – July 2026",
-      desc: "Completed a 2-month cybersecurity internship, gaining practical exposure to cybersecurity concepts, security practices, and technical implementation.",
-      location: "Remote",
-      glow: "shadow-[0_0_20px_rgba(212,175,55,0.1)] border-[var(--color-gold)]/20"
-    },
-    {
-      role: "Tech Lead",
-      organization: "Algorand Club",
-      period: "Mar 2025 - Present",
-      desc: "Leading blockchain initiatives, mentoring members, conducting technical workshops, and guiding real-world decentralized application development.",
-      location: "KL University",
-      glow: "shadow-[0_0_20px_rgba(212,175,55,0.1)] border-[var(--color-gold)]/20"
-    },
-    {
-      role: "Web Master & Graphic Designer",
-      organization: "IEEE Student Branch",
-      period: "Dec 2024 - Present",
-      desc: "Developing official event websites, managing digital platforms, improving UI/UX, and maintaining IEEE branding for various international conferences.",
-      location: "KL University",
-      glow: "shadow-[0_0_20px_rgba(205,127,50,0.1)] border-[var(--color-bronze)]/20"
-    }
-  ];
+  const [expandedIdx, setExpandedIdx] = useState(0);
 
   return (
     <section
       id="experience"
-      className="relative min-h-screen w-full flex flex-col justify-center px-6 sm:px-16 lg:px-32 py-24 select-none overflow-hidden"
+      className="relative min-h-screen w-full flex flex-col justify-center px-6 sm:px-10 lg:pl-0 lg:pr-12 xl:pr-20 py-24 overflow-hidden"
     >
-      {/* Very subtle right-side gradient only */}
-      <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[var(--color-obsidian)]/60 pointer-events-none -z-10" />
-      {/* Dynamic Background Flare - lighter */}
-      <div className="absolute bottom-10 right-10 w-[400px] h-[200px] bg-gradient-to-l from-[var(--color-bronze)]/5 to-transparent rounded-full blur-[100px] pointer-events-none -z-10" />
+      <div
+        className="absolute inset-0 pointer-events-none -z-10"
+        style={{
+          background:
+            'linear-gradient(90deg, transparent 0%, transparent 44%, rgba(10,10,10,0.45) 60%, rgba(10,10,10,0.85) 100%)',
+        }}
+      />
 
-      <div className="max-w-3xl w-full ml-auto">
+      <div className="w-full lg:w-[50%] lg:max-w-[600px] xl:max-w-[640px] ml-auto relative z-10">
+        <SectionHeader
+          eyebrow="Vol. V · Leadership & Engineering"
+          title="Experience"
+          subtitle="My journey through full-stack product development, cybersecurity, applied AI & Web3."
+          align="right"
+          className="mb-14"
+        />
 
-        {/* Section Title */}
-        <div className="mb-20 text-right">
-          <span className="text-[10px] font-sans tracking-[0.3em] text-[var(--color-gold)] uppercase italic opacity-80">Vol. V // Leadership Logs</span>
-          <h2 className="text-4xl sm:text-5xl font-display font-medium text-[var(--color-parchment)] tracking-wide mt-3 drop-shadow-md">
-            Chronology Records
-          </h2>
-          <p className="text-[var(--color-parchment)]/70 text-sm font-cinematic tracking-widest uppercase mt-3 italic">
-            Experience, Community & Mentoring Journals
-          </p>
-        </div>
+        {/* Right-aligned Royal Vertical Timeline */}
+        <div className="relative border-r border-[var(--color-gold)]/25 pr-5 sm:pr-9 space-y-6">
+          <div className="absolute top-0 right-0 translate-x-[1px] w-[2px] h-full bg-gradient-to-b from-[var(--color-gold)] via-[var(--color-burgundy-bright)] to-transparent opacity-75 pointer-events-none" />
 
-        {/* Vertical Timeline Structure */}
-        <div className="relative border-r border-[var(--color-gold)]/20 pr-6 sm:pr-10 space-y-12">
+          {experienceData.map((exp, idx) => {
+            const isExpanded = expandedIdx === idx;
+            const isCurrent = exp.status === 'CURRENTLY BUILDING';
 
-          {/* Glowing Tracker Overlay */}
-          <div className="absolute top-0 right-0 translate-x-[1.5px] w-[2px] h-full bg-gradient-to-b from-[var(--color-gold)] via-[var(--color-bronze)] to-transparent rounded-full opacity-60" />
+            return (
+              <motion.div
+                key={`${exp.organization}-${exp.role}`}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: '-70px' }}
+                transition={{ duration: 0.7, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
+                className="relative group"
+              >
+                {/* Timeline Gold Medallion Node */}
+                <div
+                  className={`absolute -right-[29px] sm:-right-[45px] top-6 w-4 h-4 rounded-full border bg-[var(--color-obsidian)] flex items-center justify-center transition-transform duration-300 group-hover:scale-125 ${
+                    isCurrent
+                      ? 'border-[var(--color-gold)] shadow-[0_0_16px_rgba(212,175,55,0.65)]'
+                      : 'border-[var(--color-gold)]/65 shadow-[0_0_10px_rgba(212,175,55,0.25)]'
+                  }`}
+                >
+                  <div
+                    className={`w-1.5 h-1.5 rounded-full ${
+                      isCurrent ? 'bg-[var(--color-gold)] animate-pulse' : 'bg-[var(--color-gold)]/85'
+                    }`}
+                  />
+                </div>
 
-          {experiences.map((exp, idx) => (
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 1, delay: idx * 0.15, ease: [0.16, 1, 0.3, 1] }}
-              key={idx}
-              className="relative group"
-            >
-              {/* Pulsing Timeline Node - on the right */}
-              <div className="absolute -right-[31px] sm:-right-[47px] top-1.5 w-4 h-4 rounded-full border border-[var(--color-gold)] bg-[var(--color-obsidian)] flex items-center justify-center shadow-glow-gold group-hover:scale-110 transition-transform duration-500">
-                <div className="w-1.5 h-1.5 rounded-full bg-[var(--color-gold)]" />
-              </div>
+                <div
+                  className={`royal-card ${
+                    isCurrent ? 'royal-card-elevated' : ''
+                  } p-5 sm:p-7 rounded-sm relative`}
+                >
+                  <CornerBrackets
+                    variant={isCurrent ? 'filigree' : 'architectural'}
+                    size={12}
+                    inset={6}
+                  />
 
-              {/* Glassmorphic timeline card */}
-              <div className={`glassmorphism-light p-6 sm:p-8 rounded-sm border ${exp.glow} relative hover:border-[var(--color-gold)]/40 transition-all duration-700`}>
+                  {/* Top Meta Row */}
+                  <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-3 mb-3">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                        <span className="inline-flex items-center gap-1.5 text-[11px] font-sans tracking-wider uppercase text-[var(--color-gold)]">
+                          <Briefcase size={12} />
+                          <span>{exp.organization}</span>
+                        </span>
+                        <span
+                          className={`px-2 py-0.5 rounded-full text-[9px] font-mono tracking-wider uppercase border ${
+                            isCurrent
+                              ? 'bg-[var(--color-burgundy)]/80 border-[var(--color-gold)] text-[var(--color-parchment)]'
+                              : 'bg-[var(--color-obsidian)]/80 border-[var(--color-gold)]/25 text-[var(--color-stone)]'
+                          }`}
+                        >
+                          {exp.status}
+                        </span>
+                      </div>
 
-                {/* Header: Role & Period */}
-                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-3 mb-5">
-                  <div>
-                    <span className="text-[10px] font-sans tracking-widest text-[var(--color-gold)]/80 flex items-center gap-2 uppercase">
-                      <Briefcase size={12} />
-                      <span>{exp.organization}</span>
-                    </span>
-                    <h3 className="text-xl sm:text-2xl font-display font-medium text-[var(--color-parchment)] tracking-wide mt-2 group-hover:text-[var(--color-gold)] transition-colors duration-500">
-                      {exp.role}
-                    </h3>
+                      <h3 className="font-display text-xl sm:text-2xl font-medium text-[var(--color-parchment)] group-hover:text-[var(--color-gold-hover)] transition-colors">
+                        {exp.role}
+                      </h3>
+                    </div>
+
+                    <div className="flex flex-col sm:items-end gap-1.5 flex-shrink-0">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-[var(--color-obsidian)]/85 border border-[var(--color-gold)]/25 text-[10px] font-mono text-[var(--color-parchment)]/90 tracking-wider">
+                        <Calendar size={11} className="text-[var(--color-gold)]" />
+                        <span>{exp.period}</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-[10px] font-sans text-[var(--color-stone)]">
+                        <MapPin size={11} className="text-[var(--color-gold)]/75" />
+                        <span>{exp.location}</span>
+                      </span>
+                    </div>
                   </div>
 
-                  <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-sm bg-[var(--color-obsidian)]/30 border border-[var(--color-gold)]/10 text-[10px] font-sans text-[var(--color-parchment)]/70 tracking-widest w-max sm:self-start shadow-inner">
-                    <Calendar size={12} className="text-[var(--color-gold)]/70" />
-                    <span>{exp.period}</span>
-                  </span>
+                  <p className="body-sm text-[var(--color-stone)] mb-4">
+                    {exp.desc}
+                  </p>
+
+                  {/* Expandable Highlights */}
+                  {exp.highlights?.length > 0 && (
+                    <div className="mb-4">
+                      <button
+                        type="button"
+                        onClick={() => setExpandedIdx(isExpanded ? -1 : idx)}
+                        aria-expanded={isExpanded}
+                        className="inline-flex items-center gap-1.5 text-[10px] font-mono tracking-[0.18em] uppercase text-[var(--color-gold)] hover:text-[var(--color-gold-hover)] transition-colors cursor-pointer"
+                      >
+                        <span>{isExpanded ? 'Hide Key Impact' : 'View Key Impact'}</span>
+                        <ChevronDown
+                          size={13}
+                          className={`transition-transform duration-300 ${
+                            isExpanded ? 'rotate-180' : ''
+                          }`}
+                        />
+                      </button>
+
+                      <AnimatePresence initial={false}>
+                        {isExpanded && (
+                          <motion.ul
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: 'auto' }}
+                            exit={{ opacity: 0, height: 0 }}
+                            transition={{ duration: 0.3 }}
+                            className="mt-3 space-y-1.5 overflow-hidden border-l border-[var(--color-gold)]/25 pl-3.5"
+                          >
+                            {exp.highlights.map((hl, hIdx) => (
+                              <li
+                                key={hIdx}
+                                className="text-xs font-sans text-[var(--color-parchment)]/85 leading-relaxed"
+                              >
+                                {hl}
+                              </li>
+                            ))}
+                          </motion.ul>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  )}
+
+                  {/* Tech Chips */}
+                  {exp.tech?.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[var(--color-gold)]/12">
+                      {exp.tech.map((t) => (
+                        <span
+                          key={t}
+                          className="px-2 py-0.5 rounded-sm bg-[var(--color-obsidian)]/80 border border-[var(--color-gold)]/18 text-[10px] font-mono text-[var(--color-stone)]"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </div>
-
-                {/* Body details */}
-                <p className="text-[var(--color-parchment)]/80 font-sans font-light text-sm leading-relaxed mb-6 italic">
-                  {exp.desc}
-                </p>
-
-                {/* Footer details: location node */}
-                <div className="flex items-center space-x-2 text-[10px] font-sans tracking-widest text-[var(--color-parchment)]/50 uppercase">
-                  <MapPin size={12} className="text-[var(--color-bronze)]" />
-                  <span>{exp.location}</span>
-                </div>
-
-              </div>
-            </motion.div>
-          ))}
-
+              </motion.div>
+            );
+          })}
         </div>
 
+        {/* Currently Exploring Focus Bar */}
+        <div className="mt-10 royal-card p-5 rounded-sm relative flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <CornerBrackets variant="architectural" size={10} inset={5} hoverExpand={false} />
+          <div className="inline-flex items-center gap-2 text-[10px] font-mono tracking-[0.2em] uppercase text-[var(--color-gold)] flex-shrink-0">
+            <Sparkles size={13} />
+            <span>Currently Exploring</span>
+          </div>
+          <div className="flex flex-wrap justify-start sm:justify-end gap-2">
+            {currentlyExploring.map((topic) => (
+              <RoyalChip key={topic} label={topic} />
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
