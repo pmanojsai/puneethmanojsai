@@ -1,5 +1,6 @@
 import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import Magnetic from './Magnetic';
+import { KineticHeading, KineticText } from './ScrollTypography';
 
 /**
  * Ornamental antique-gold corner brackets matching the royal editorial design.
@@ -39,12 +40,17 @@ export function CornerBrackets({
           strokeOpacity="0.45"
         />
         <path
-          d="M1.5 1.5L7 7"
+          d="M1.5 1.5L7.5 7.5"
           stroke="currentColor"
           strokeWidth="0.85"
           strokeOpacity="0.6"
         />
-        <circle cx="7.5" cy="7.5" r="1.4" fill="currentColor" fillOpacity="0.85" />
+        {/* Delicate Gilded Leaf-Tip Finial */}
+        <path
+          d="M6.2 6.2C9 6 10.6 7.4 10.8 10.8C7.4 10.6 6 9 6.2 6.2Z"
+          fill="currentColor"
+          fillOpacity="0.85"
+        />
       </svg>
     );
 
@@ -187,6 +193,7 @@ export function SectionDivider({ numeral, className = '' }) {
 export function SectionHeader({
   eyebrow,
   title,
+  accent,
   subtitle,
   align = 'right',
   showLaurels = true,
@@ -198,6 +205,17 @@ export function SectionHeader({
       : align === 'left'
       ? 'items-start text-left mr-auto'
       : 'items-end text-right ml-auto';
+
+  // Auto-split the final word as an editorial gold accent when accent prop is omitted
+  let primaryPart = title;
+  let accentPart = accent;
+  if (!accentPart && typeof title === 'string') {
+    const words = title.trim().split(/\s+/);
+    if (words.length >= 2) {
+      accentPart = words.pop();
+      primaryPart = words.join(' ');
+    }
+  }
 
   return (
     <div className={`flex flex-col ${alignClasses} ${className}`}>
@@ -211,16 +229,20 @@ export function SectionHeader({
 
       <div className="inline-flex items-center gap-3 sm:gap-4">
         {showLaurels && <LaurelSprig side="left" className="w-5 h-6 sm:w-6 sm:h-7 opacity-90 flex-shrink-0" />}
-        <h2 className="heading-xl text-[var(--color-parchment)] tracking-wide drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]">
-          {title}
-        </h2>
+        <KineticHeading
+          primary={primaryPart}
+          accent={accentPart}
+          inline
+          align={align}
+          className="heading-xl drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]"
+        />
         {showLaurels && <LaurelSprig side="right" className="w-5 h-6 sm:w-6 sm:h-7 opacity-90 flex-shrink-0" />}
       </div>
 
       {subtitle && (
-        <p className="mt-3 text-xs sm:text-sm font-sans text-[var(--color-stone)] tracking-wide max-w-xl">
+        <KineticText parallax={8} className="mt-3 text-xs sm:text-sm font-sans text-[var(--color-stone)] tracking-wide max-w-xl">
           {subtitle}
-        </p>
+        </KineticText>
       )}
     </div>
   );
