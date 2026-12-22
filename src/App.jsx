@@ -2,10 +2,11 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { motion, useMotionValue, useSpring, useScroll } from 'framer-motion';
+import { motion, useSpring, useScroll } from 'framer-motion';
 
 import Preloader from './components/Preloader';
 import Navbar from './components/Navbar';
+import LeftChapterRail from './components/LeftChapterRail';
 import CinematicCanvas from './components/CinematicCanvas';
 import { canvasState } from './components/canvasState';
 import Hero from './components/Hero';
@@ -17,74 +18,56 @@ import Experience from './components/Experience';
 import Certifications from './components/Certifications';
 import Contact from './components/Contact';
 import RecruiterModal from './components/RecruiterModal';
+import RoyalCursor from './components/ui/RoyalCursor';
 import { SectionDivider } from './components/ui/RoyalPrimitives';
+import { soundEngine } from './utils/soundEngine';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 let lenisInstance = null;
 
 export default function App() {
+  const [revealed, setRevealed] = useState(false);
+  const [interactiveReady, setInteractiveReady] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [recruiterOpen, setRecruiterOpen] = useState(false);
   const scrollTriggersRef = useRef([]);
 
-  // Smooth zero-re-render custom cursor via MotionValues
-  const cursorX = useMotionValue(-100);
-  const cursorY = useMotionValue(-100);
-  const cursorScale = useSpring(1, { damping: 22, stiffness: 380, mass: 0.15 });
-  const smoothX = useSpring(cursorX, { damping: 24, stiffness: 450, mass: 0.12 });
-  const smoothY = useSpring(cursorY, { damping: 24, stiffness: 450, mass: 0.12 });
-
   const { scrollYProgress } = useScroll();
-  const scaleProgress = useSpring(scrollYProgress, { stiffness: 160, damping: 28, restDelta: 0.001 });
+  const scaleProgress = useSpring(scrollYProgress, { stiffness: 120, damping: 26, restDelta: 0.0005 });
+
+  const handleRevealStart = useCallback(() => {
+    canvasState.revealed = true;
+    canvasState.breezeBoost = 1;
+    setRevealed(true);
+  }, []);
+
+  const handleInteractiveReady = useCallback(() => {
+    setInteractiveReady(true);
+  }, []);
 
   const handlePreloaderComplete = useCallback(() => {
+    canvasState.revealed = true;
+    setRevealed(true);
+    setInteractiveReady(true);
     setLoaded(true);
   }, []);
 
-  // Custom cursor tracking (pointer: fine desktop only)
+  // Global acoustic feedback & ambient room tone (resumes cleanly on first gesture)
   useEffect(() => {
-    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 768px)');
-    if (finePointer.matches) {
-      document.documentElement.classList.add('custom-cursor-active');
-    }
+    return soundEngine.initGlobalListeners();
+  }, []);
 
-    const onMove = (e) => {
-      cursorX.set(e.clientX - 10);
-      cursorY.set(e.clientY - 10);
-    };
-
-    const onOver = (e) => {
-      const el = e.target;
-      const interactive =
-        el?.tagName === 'A' ||
-        el?.tagName === 'BUTTON' ||
-        el?.tagName === 'INPUT' ||
-        el?.tagName === 'TEXTAREA' ||
-        !!el?.closest?.('a') ||
-        !!el?.closest?.('button') ||
-        !!el?.closest?.('[role="button"]');
-      cursorScale.set(interactive ? 1.85 : 1);
-    };
-
-    window.addEventListener('mousemove', onMove, { passive: true });
-    window.addEventListener('mouseover', onOver, { passive: true });
-    return () => {
-      document.documentElement.classList.remove('custom-cursor-active');
-      window.removeEventListener('mousemove', onMove);
-      window.removeEventListener('mouseover', onOver);
-    };
-  }, [cursorX, cursorY, cursorScale]);
-
-  // Lenis smooth scroll
+  // Lenis silky smooth scroll + smooth anchor link interception
   useEffect(() => {
-    if (!loaded) return;
+    if (!interactiveReady) return;
 
     lenisInstance = new Lenis({
-      duration: 1.35,
+      duration: 1.55,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      wheelMultiplier: 1.05,
+      wheelMultiplier: 0.92,
       touchMultiplier: 1.4,
     });
 
@@ -95,16 +78,37 @@ export default function App() {
     gsap.ticker.lagSmoothing(0);
     lenisInstance.on('scroll', ScrollTrigger.update);
 
+    const onAnchorClick = (e) => {
+      const link = e.target?.closest?.('a[href^="#"]');
+      if (!link) return;
+      const hash = link.getAttribute('href');
+      if (!hash || hash === '#') return;
+      const targetEl = document.querySelector(hash);
+      if (!targetEl) return;
+
+      e.preventDefault();
+      lenisInstance?.scrollTo(targetEl, {
+        duration: 1.4,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      });
+    };
+
+    document.addEventListener('click', onAnchorClick);
+
     return () => {
+      document.removeEventListener('click', onAnchorClick);
       gsap.ticker.remove(onLenisTick);
       lenisInstance?.destroy();
       lenisInstance = null;
     };
-  }, [loaded]);
+  }, [interactiveReady]);
 
-  // GSAP ScrollTrigger canvas choreography
+  // GSAP ScrollTrigger canvas choreography:
+  // Sequence A plays through Hero -> About -> Skills,
+  // switches cleanly inside #projects (where canvas is hidden),
+  // and Sequence B plays at 100% opacity through Awards -> Contact (zero ghosting!)
   useEffect(() => {
-    if (!loaded) return;
+    if (!interactiveReady) return;
 
     scrollTriggersRef.current.forEach((st) => st.kill());
     scrollTriggersRef.current = [];
@@ -112,25 +116,70 @@ export default function App() {
     const rafId = requestAnimationFrame(() => {
       ScrollTrigger.refresh();
 
-      const tl = gsap.timeline({
+      // 1. Sequence A: Hero -> About -> Skills (until #projects covers screen)
+      const tlA = gsap.timeline({
         scrollTrigger: {
-          trigger: '#app-container',
+          trigger: '#home',
+          endTrigger: '#projects',
           start: 'top top',
-          end: 'bottom bottom',
-          scrub: 0.65,
+          end: 'top top',
+          scrub: 0.7,
+          invalidateOnRefresh: true,
+          onEnter: () => {
+            canvasState.blend = 0;
+          },
+          onEnterBack: () => {
+            canvasState.blend = 0;
+          },
         },
       });
+      tlA.to(canvasState, { frameA: 73, duration: 1, ease: 'none' });
+      scrollTriggersRef.current.push(tlA.scrollTrigger);
 
-      scrollTriggersRef.current.push(tl.scrollTrigger);
+      // 2. Hidden Switch inside #projects (no dual-character double exposure!)
+      const stSwitch = ScrollTrigger.create({
+        trigger: '#projects',
+        start: 'top 45%',
+        end: 'bottom 55%',
+        onEnter: () => {
+          canvasState.blend = 1;
+          canvasState.frameB = 0;
+        },
+        onEnterBack: () => {
+          canvasState.blend = 1;
+        },
+        onLeave: () => {
+          canvasState.blend = 1;
+        },
+        onLeaveBack: () => {
+          canvasState.blend = 0;
+        },
+      });
+      scrollTriggersRef.current.push(stSwitch);
 
-      // Hero -> About -> Skills -> Projects -> Awards -> Experience -> Certifications -> Contact
-      tl.to(canvasState, { frameA: 22, blend: 0, duration: 1, ease: 'none' });
-      tl.to(canvasState, { frameA: 46, blend: 0, duration: 1, ease: 'none' });
-      tl.to(canvasState, { frameA: 73, blend: 0, duration: 1, ease: 'none' });
-      tl.to(canvasState, { blend: 1, frameB: 16, duration: 1, ease: 'none' });
-      tl.to(canvasState, { frameB: 34, blend: 1, duration: 1, ease: 'none' });
-      tl.to(canvasState, { frameB: 52, blend: 1, duration: 1, ease: 'none' });
-      tl.to(canvasState, { frameB: 68, blend: 1, duration: 1, ease: 'none' });
+      // 3. Sequence B: Awards -> Experience -> Certifications -> Contact
+      const tlB = gsap.timeline({
+        scrollTrigger: {
+          trigger: '#awards',
+          endTrigger: '#contact',
+          start: 'top bottom',
+          end: 'bottom bottom',
+          scrub: 0.7,
+          invalidateOnRefresh: true,
+          onEnter: () => {
+            canvasState.blend = 1;
+          },
+          onEnterBack: () => {
+            canvasState.blend = 1;
+          },
+        },
+      });
+      tlB.fromTo(
+        canvasState,
+        { frameB: 0 },
+        { frameB: 68, duration: 1, ease: 'none' }
+      );
+      scrollTriggersRef.current.push(tlB.scrollTrigger);
     });
 
     const refreshTimeout = setTimeout(() => ScrollTrigger.refresh(), 350);
@@ -141,13 +190,19 @@ export default function App() {
       scrollTriggersRef.current.forEach((st) => st.kill());
       scrollTriggersRef.current = [];
     };
-  }, [loaded]);
+  }, [interactiveReady]);
 
   return (
     <>
       <CinematicCanvas />
 
-      {!loaded && <Preloader onComplete={handlePreloaderComplete} />}
+      {!loaded && (
+        <Preloader
+          onRevealStart={handleRevealStart}
+          onInteractiveReady={handleInteractiveReady}
+          onComplete={handlePreloaderComplete}
+        />
+      )}
 
       <div
         id="app-container"
@@ -162,22 +217,14 @@ export default function App() {
         {/* Royal Film Grain Overlay */}
         <div className="cinematic-noise" />
 
-        {/* Custom Royal Cursor (Desktop fine pointer only) */}
-        <motion.div
-          aria-hidden="true"
-          className="hidden md:block fixed top-0 left-0 w-5 h-5 rounded-full pointer-events-none border border-[var(--color-gold)]/70 bg-[var(--color-gold)]/10 shadow-[0_0_14px_rgba(212,175,55,0.3)]"
-          style={{
-            zIndex: 99999,
-            x: smoothX,
-            y: smoothY,
-            scale: cursorScale,
-          }}
-        />
+        {/* Adaptive Precision Royal Cursor */}
+        <RoyalCursor />
 
-        <Navbar onOpenRecruiter={() => setRecruiterOpen(true)} />
+        <Navbar onOpenRecruiter={() => setRecruiterOpen(true)} revealed={revealed} />
+        <LeftChapterRail />
 
         <main>
-          <Hero />
+          <Hero revealed={revealed} />
           <div className="px-6 sm:px-10 lg:pl-0 lg:pr-12 xl:pr-20">
             <div className="lg:w-[50%] lg:max-w-[600px] xl:max-w-[640px] ml-auto">
               <SectionDivider numeral="I" />
