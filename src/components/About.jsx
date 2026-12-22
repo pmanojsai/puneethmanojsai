@@ -1,173 +1,170 @@
 import { motion } from 'framer-motion';
-import {
-  Shield,
-  Award,
-  Users,
-  Bookmark,
-  GraduationCap,
-  CalendarCheck,
-  Briefcase,
-  Sparkles,
-} from 'lucide-react';
-import {
-  CornerBrackets,
-  LaurelSprig,
-  RoyalButton,
-  CircularArrow,
-} from './ui/RoyalPrimitives';
+import { Award, Cpu, Users, ShieldCheck, ArrowUpRight, ArrowRight } from 'lucide-react';
+import { RoyalButton } from './ui/RoyalPrimitives';
+import { KineticHeading, KineticText } from './ui/ScrollTypography';
+
+const SILK_EASE = [0.22, 1, 0.36, 1];
 
 export default function About({ onOpenRecruiter }) {
-  const metrics = [
-    {
-      icon: <GraduationCap size={16} className="text-[var(--color-gold)]" />,
-      value: '7.81 / 10',
-      label: 'CGPA · Class of 2027',
-    },
-    {
-      icon: <CalendarCheck size={16} className="text-[var(--color-gold)]" />,
-      value: '30+',
-      label: 'Tech Events',
-    },
-    {
-      icon: <Briefcase size={16} className="text-[var(--color-gold)]" />,
-      value: '6+',
-      label: 'Engineering Roles',
-    },
-    {
-      icon: <Award size={16} className="text-[var(--color-gold)]" />,
-      value: '1 Patent',
-      label: 'DPDP Filed',
-    },
+  const stats = [
+    { value: '7.81', label: "CGPA · CSIT '27" },
+    { value: '01', label: 'Patent Filed' },
+    { value: '30+', label: 'Events & Talks' },
+    { value: '05+', label: 'Eng & Lead Roles' },
   ];
 
-  const highlights = [
+  const pillars = [
     {
-      icon: <Award className="text-[var(--color-gold)]" size={17} />,
+      icon: <Award size={17} className="text-[var(--color-gold)]" />,
       tag: 'Patent',
-      title: 'Ojas Raksha',
-      desc: 'Patent-filed DPDP-compliant healthcare consent platform on Web3 & IPFS.',
+      title: 'Ojas Raksha · DPDP Vault',
+      desc: 'Patent-filed healthcare consent architecture built on Solidity, AWS KMS & IPFS.',
     },
     {
-      icon: <Users className="text-[var(--color-gold)]" size={17} />,
-      tag: 'IEEE',
-      title: 'IEEE Web Master',
-      desc: 'Official event websites, international conference portals & digital branding.',
+      icon: <Cpu size={17} className="text-[var(--color-gold)]" />,
+      tag: 'AI Fellow',
+      title: 'Good Health 24/7 (MedPilot)',
+      desc: 'Engineering open-source AI medical query workflows and frontend systems.',
     },
     {
-      icon: <Bookmark className="text-[var(--color-gold)]" size={17} />,
-      tag: 'Web3',
-      title: 'Algorand Tech Lead',
-      desc: 'Mentoring student builders and shipping decentralized smart contract DApps.',
+      icon: <Users size={17} className="text-[var(--color-gold)]" />,
+      tag: 'Leadership',
+      title: 'Algorand & IEEE Web Master',
+      desc: 'Mentoring student builders and shipping official international conference portals.',
     },
     {
-      icon: <Shield className="text-[var(--color-gold)]" size={17} />,
-      tag: 'Cloud',
+      icon: <ShieldCheck size={17} className="text-[var(--color-gold)]" />,
+      tag: 'Certified',
       title: 'AWS & MongoDB Certified',
-      desc: 'Certified Cloud Practitioner & Associate Developer with production rigor.',
+      desc: 'Verified Cloud Practitioner & Associate Developer with security-first rigor.',
     },
   ];
 
   return (
     <section
       id="about"
-      className="relative min-h-screen w-full flex items-center justify-end px-6 sm:px-10 lg:pl-0 lg:pr-12 xl:pr-20 py-24 overflow-hidden"
+      className="relative min-h-screen w-full flex items-end lg:items-center justify-end px-6 sm:px-10 lg:pl-0 lg:pr-12 xl:pr-20 pt-44 sm:pt-48 pb-20 lg:py-24 overflow-hidden"
     >
+      {/* Desktop: Clean gradient keeping 3D portrait unobstructed on the left */}
       <div
-        className="absolute inset-0 pointer-events-none -z-10"
+        aria-hidden="true"
+        className="hidden lg:block absolute inset-0 pointer-events-none -z-10"
         style={{
           background:
-            'linear-gradient(90deg, transparent 0%, transparent 44%, rgba(10,10,10,0.5) 60%, rgba(10,10,10,0.85) 100%)',
+            'linear-gradient(90deg, transparent 0%, transparent 43%, rgba(10,10,10,0.52) 58%, rgba(10,10,10,0.88) 100%)',
         }}
       />
 
-      <div className="w-full lg:w-[50%] lg:max-w-[600px] xl:max-w-[640px] ml-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 26 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-          className="royal-card group p-6 sm:p-8 rounded-sm relative"
-        >
-          <CornerBrackets variant="filigree" size={20} inset={8} />
+      {/* Mobile: Keep upper figure visible while gently grounding copy */}
+      <div
+        aria-hidden="true"
+        className="lg:hidden absolute inset-0 pointer-events-none -z-10"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(10,10,10,0.05) 0%, rgba(10,10,10,0.42) 32%, rgba(10,10,10,0.78) 100%)',
+        }}
+      />
 
-          {/* Header & Bio */}
-          <div className="pb-6 border-b border-[var(--color-gold)]/18">
-            <div className="inline-flex items-center gap-2 mb-2.5">
-              <Sparkles size={12} className="text-[var(--color-gold)]" />
-              <span className="eyebrow">About Me · Vol. I</span>
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.85, ease: SILK_EASE }}
+        className="w-full lg:w-[50%] lg:max-w-[600px] xl:max-w-[640px] ml-auto"
+      >
+        {/* Eyebrow */}
+        <div className="flex items-center gap-3 mb-3">
+          <span className="h-[1px] w-6 bg-[var(--color-gold)]/70" />
+          <span className="eyebrow">01 · About Me</span>
+        </div>
+
+        {/* Monumental Display Headline + Gilded Editorial Accent */}
+        <KineticHeading
+          primary="Curious Builder."
+          accent="Systems Architect."
+          align="left"
+          className="font-display text-3xl sm:text-4xl xl:text-[3.1rem] leading-[0.96] tracking-[-0.025em] mb-5"
+        />
+
+        {/* Clean High-Signal Narrative */}
+        <KineticText parallax={8}>
+          <p className="body-md text-[var(--color-stone)] mb-8 max-w-xl">
+            I&apos;m a B.Tech CSIT undergraduate at{' '}
+            <span className="text-[var(--color-parchment)] font-medium">KL University</span>{' '}
+            (Class of 2027), Open Source AI Fellow at{' '}
+            <span className="text-[var(--color-parchment)] font-medium">Good Health 24/7 (MedPilot)</span>,
+            and former Frontend Developer at{' '}
+            <span className="text-[var(--color-parchment)] font-medium">Udhi Technologies</span>—focused on
+            shipping fast, secure, and thoughtful software across Web, Cloud, and Web3.
+          </p>
+        </KineticText>
+
+        {/* Clean Hairline Metrics Bar (Zero inner boxes) */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 py-5 mb-8 border-y border-white/10">
+          {stats.map((stat) => (
+            <div key={stat.label} className="flex flex-col">
+              <span className="font-display text-2xl sm:text-3xl text-[var(--color-parchment)] tracking-[-0.02em] tabular-nums leading-none">
+                {stat.value}
+              </span>
+              <span className="font-mono text-[11px] font-medium text-[var(--color-stone)] mt-2 tracking-wider uppercase">
+                {stat.label}
+              </span>
             </div>
+          ))}
+        </div>
 
-            <div className="flex items-center gap-2.5 mb-3">
-              <LaurelSprig side="left" className="w-4 h-5 opacity-85 hidden sm:block flex-shrink-0" />
-              <h2 className="heading-lg text-[var(--color-parchment)] leading-tight">
-                Curious Builder, Community Leader &amp; Product Architect
-              </h2>
-            </div>
-
-            <p className="body-sm sm:body-md text-[var(--color-stone)] mb-5">
-              I&apos;m a B.Tech CSIT undergraduate at <span className="text-[var(--color-parchment)]">KL University</span> (Class of 2027) and Frontend Developer at <span className="text-[var(--color-parchment)]">Udhi Technologies</span>, engineering production-grade web applications, applied AI assistants, and privacy-first Web3 architectures.
-            </p>
-
-            <RoyalButton onClick={onOpenRecruiter} variant="primary" showArrow>
-              Executive Brief
-            </RoyalButton>
-          </div>
-
-          {/* Compact 4-Metric Strip */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 py-5 border-b border-[var(--color-gold)]/15">
-            {metrics.map((m) => (
-              <div
-                key={m.label}
-                className="p-2.5 rounded-sm bg-[var(--color-obsidian)]/70 border border-[var(--color-gold)]/15 flex flex-col gap-1.5"
-              >
-                <div className="flex items-center justify-between">
-                  {m.icon}
-                  <span className="font-display text-sm sm:text-base font-semibold text-[var(--color-parchment)]">
-                    {m.value}
-                  </span>
-                </div>
-                <span className="text-[10px] font-sans text-[var(--color-stone)] leading-tight">
-                  {m.label}
-                </span>
-              </div>
-            ))}
-          </div>
-
-          {/* 4 Royal Highlight Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6">
-            {highlights.map((item) => (
+        {/* Unified Smooth Hairline Bento Surface (No box-inside-box clutter) */}
+        <div className="rounded-md border border-[var(--color-gold)]/22 bg-[#0D0A0B]/80 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.65)] overflow-hidden mb-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2">
+            {pillars.map((item, idx) => (
               <div
                 key={item.title}
-                className="royal-card group/card relative p-4 sm:p-5 rounded-sm flex flex-col justify-between gap-3"
+                className={`group p-5 sm:p-6 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[var(--color-burgundy)]/25 ${idx % 2 === 0 ? 'sm:border-r sm:border-white/[0.07]' : ''
+                  } ${idx < 2 ? 'border-b border-white/[0.07]' : idx === 2 ? 'border-b sm:border-b-0 border-white/[0.07]' : ''}`}
               >
-                <CornerBrackets variant="architectural" size={10} inset={5} />
-
-                <div className="flex items-center justify-between">
-                  <div className="w-8 h-8 rounded-sm border border-[var(--color-gold)]/30 bg-[var(--color-obsidian)]/80 flex items-center justify-center">
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <div className="flex items-center gap-2.5">
                     {item.icon}
+                    <span className="text-[11px] font-sans font-semibold tracking-[0.14em] uppercase text-[var(--color-gold)]">
+                      {item.tag}
+                    </span>
                   </div>
-                  <span className="px-2 py-0.5 rounded-full border border-[var(--color-gold)]/28 bg-[var(--color-obsidian)]/80 text-[9px] font-sans tracking-wider uppercase text-[var(--color-gold)]">
-                    {item.tag}
-                  </span>
+                  <ArrowUpRight
+                    size={13}
+                    className="text-[var(--color-gold)]/0 group-hover:text-[var(--color-gold)] transition-all duration-300 -translate-x-1 group-hover:translate-x-0"
+                  />
                 </div>
 
-                <div>
-                  <h3 className="font-display text-sm sm:text-base font-medium text-[var(--color-parchment)] group-hover/card:text-[var(--color-gold-hover)] transition-colors">
-                    {item.title}
-                  </h3>
-                  <p className="text-[11px] font-sans text-[var(--color-stone)] mt-1 leading-relaxed">
-                    {item.desc}
-                  </p>
-                </div>
+                <h3 className="font-sans text-[15px] font-semibold text-[var(--color-parchment)] group-hover:text-[var(--color-parchment-light)] transition-colors mb-1.5">
+                  {item.title}
+                </h3>
 
-                <div className="flex justify-end">
-                  <CircularArrow className="w-7 h-7" />
-                </div>
+                <p className="text-xs sm:text-[13px] font-sans text-[var(--color-stone)] leading-relaxed">
+                  {item.desc}
+                </p>
               </div>
             ))}
           </div>
-        </motion.div>
-      </div>
+        </div>
+
+        {/* Clean Action Row */}
+        <div className="flex flex-wrap items-center gap-5">
+          <RoyalButton onClick={onOpenRecruiter} variant="primary" showArrow>
+            Executive Brief
+          </RoyalButton>
+
+          <a
+            href="#experience"
+            className="group inline-flex items-center gap-2 text-xs font-sans font-semibold tracking-[0.16em] uppercase text-[var(--color-stone)] hover:text-[var(--color-gold)] transition-colors"
+          >
+            <span>Explore Experience</span>
+            <ArrowRight
+              size={14}
+              className="transition-transform duration-300 group-hover:translate-x-1"
+            />
+          </a>
+        </div>
+      </motion.div>
     </section>
   );
 }
