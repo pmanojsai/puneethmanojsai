@@ -1,23 +1,9 @@
 export const experienceData = [
   {
-    role: "Frontend Developer",
-    organization: "Udhi Technologies",
-    period: "Aug 2026 – Present",
-    status: "CURRENTLY BUILDING",
-    location: "Hyderabad, India",
-    desc: "Building production frontend interfaces, developing reusable component libraries, integrating REST/GraphQL APIs, and optimizing web application performance across the software lifecycle.",
-    highlights: [
-      "Architecting scalable React & Next.js frontend interfaces for core client products",
-      "Building reusable UI design systems and accessible components",
-      "Collaborating on API integration, performance optimization, and responsive design execution"
-    ],
-    tech: ["React.js", "Next.js", "TypeScript", "Tailwind CSS", "REST APIs", "UI Architecture"]
-  },
-  {
     role: "Open Source AI Fellow",
     organization: "Good Health 24/7 / MedPilot",
-    period: "2026",
-    status: "CONTRIBUTOR",
+    period: "2026 – Present",
+    status: "CURRENTLY BUILDING",
     location: "Remote",
     desc: "Contributing to open-source healthcare AI applications, building intelligent assistant integrations, and improving developer workflows for medical query platforms.",
     highlights: [
@@ -26,6 +12,20 @@ export const experienceData = [
       "Collaborating with open-source engineering teams on code reviews and feature implementation"
     ],
     tech: ["Python", "AI Integration", "React.js", "Open Source", "API Design"]
+  },
+  {
+    role: "Frontend Developer",
+    organization: "Udhi Technologies",
+    period: "Aug 31 – Nov 1, 2026",
+    status: "COMPLETED",
+    location: "Hyderabad, India",
+    desc: "Built production frontend interfaces, developed reusable component libraries, integrated REST/GraphQL APIs, and optimized web application performance across the software lifecycle.",
+    highlights: [
+      "Architected scalable React & Next.js frontend interfaces for core client products",
+      "Built reusable UI design systems and accessible components",
+      "Collaborated on API integration, performance optimization, and responsive design execution"
+    ],
+    tech: ["React.js", "Next.js", "TypeScript", "Tailwind CSS", "REST APIs", "UI Architecture"]
   },
   {
     role: "Cybersecurity Intern",
@@ -42,30 +42,16 @@ export const experienceData = [
     tech: ["Cybersecurity", "App Security", "JWT Authentication", "OWASP Guidelines", "Vulnerability Auditing"]
   },
   {
-    role: "AI Developer",
-    organization: "Viswam AI",
-    period: "2025 – 2026",
-    status: "COMPLETED",
-    location: "India",
-    desc: "Developed intelligent automation solutions, NLP interfaces, and AI prototype workflows for productivity and task management.",
-    highlights: [
-      "Built custom AI prototype integrations utilizing modern LLM APIs",
-      "Designed responsive UI controls for AI assistant configurations",
-      "Optimized query response latency and error handling in web frontends"
-    ],
-    tech: ["Python", "OpenAI API", "React.js", "AI Automation", "Flask"]
-  },
-  {
     role: "Tech Lead",
     organization: "Algorand Club",
-    period: "Mar 2025 – Present",
-    status: "LEADERSHIP",
+    period: "Mar 2025 – Oct 2026",
+    status: "COMPLETED",
     location: "KL University",
-    desc: "Leading blockchain initiatives, mentoring members in smart contract development, conducting hands-on technical workshops, and guiding decentralized application builds.",
+    desc: "Led blockchain initiatives, mentored members in smart contract development, conducted hands-on technical workshops, and guided decentralized application builds.",
     highlights: [
-      "Conducting technical workshops on Algorand blockchain architecture and smart contracts",
-      "Mentoring student developers on building decentralized applications (DApps)",
-      "Organizing Web3 hackathons and developer community sessions"
+      "Conducted technical workshops on Algorand blockchain architecture and smart contracts",
+      "Mentored student developers on building decentralized applications (DApps)",
+      "Organized Web3 hackathons and developer community sessions"
     ],
     tech: ["Algorand SDK", "Solidity", "Smart Contracts", "Web3.js", "DApp Architecture"]
   },
