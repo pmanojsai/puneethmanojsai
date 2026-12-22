@@ -104,7 +104,7 @@ export default function RecruiterModal({ isOpen, onClose }) {
                     KL University — B.Tech CSIT
                   </span>
                   <span className="text-[var(--color-stone)] block text-[11px] font-mono mt-0.5">
-                    Class of 2027 · CGPA 7.81 · Provisional Patent Filed
+                    Class of 2027 · CGPA 7.9 · Provisional Patent Filed
                   </span>
                 </div>
               </div>

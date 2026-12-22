@@ -7,7 +7,7 @@ const SILK_EASE = [0.22, 1, 0.36, 1];
 
 export default function About({ onOpenRecruiter }) {
   const stats = [
-    { value: '7.81', label: "CGPA · CSIT '27" },
+    { value: '7.9', label: "CGPA · CSIT '27" },
     { value: '01', label: 'Patent Filed' },
     { value: '30+', label: 'Events & Talks' },
     { value: '05+', label: 'Eng & Lead Roles' },
