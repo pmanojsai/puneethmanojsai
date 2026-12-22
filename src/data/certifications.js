@@ -1,5 +1,11 @@
 export const certificationsData = [
   {
+    title: "AWS Certified Solutions Architect – Associate",
+    issuer: "Amazon Web Services (AWS)",
+    category: "Cloud",
+    desc: "Designing resilient, high-performing, cost-optimized, and secure multi-tier distributed architectures across AWS VPC, EC2, S3, RDS, and IAM."
+  },
+  {
     title: "AWS Certified Cloud Practitioner",
     issuer: "Amazon Web Services (AWS)",
     category: "Cloud",

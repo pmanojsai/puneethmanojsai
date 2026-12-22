@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Briefcase, Calendar, MapPin, ChevronDown, Sparkles } from 'lucide-react';
 import { experienceData, currentlyExploring } from '../data/experience';
-import { CornerBrackets, RoyalChip, SectionHeader } from './ui/RoyalPrimitives';
+import { RoyalChip, SectionHeader } from './ui/RoyalPrimitives';
 
 export default function Experience() {
   const [expandedIdx, setExpandedIdx] = useState(0);
@@ -10,20 +10,30 @@ export default function Experience() {
   return (
     <section
       id="experience"
-      className="relative min-h-screen w-full flex flex-col justify-center px-6 sm:px-10 lg:pl-0 lg:pr-12 xl:pr-20 py-24 overflow-hidden"
+      className="relative min-h-screen w-full flex flex-col justify-center px-6 sm:px-10 lg:pl-0 lg:pr-12 xl:pr-20 pt-40 sm:pt-44 pb-20 lg:py-24 overflow-hidden"
     >
       <div
-        className="absolute inset-0 pointer-events-none -z-10"
+        aria-hidden="true"
+        className="hidden lg:block absolute inset-0 pointer-events-none -z-10"
         style={{
           background:
             'linear-gradient(90deg, transparent 0%, transparent 44%, rgba(10,10,10,0.45) 60%, rgba(10,10,10,0.85) 100%)',
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="lg:hidden absolute inset-0 pointer-events-none -z-10"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(10,10,10,0.06) 0%, rgba(10,10,10,0.45) 36%, rgba(10,10,10,0.78) 100%)',
         }}
       />
 
       <div className="w-full lg:w-[50%] lg:max-w-[600px] xl:max-w-[640px] ml-auto relative z-10">
         <SectionHeader
           eyebrow="Vol. V · Leadership & Engineering"
-          title="Experience"
+          title="Work &"
+          accent="Experience"
           subtitle="My journey through full-stack product development, cybersecurity, applied AI & Web3."
           align="right"
           className="mb-14"
@@ -42,8 +52,8 @@ export default function Experience() {
                 key={`${exp.organization}-${exp.role}`}
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: '-70px' }}
-                transition={{ duration: 0.7, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.75, delay: idx * 0.06, ease: [0.22, 1, 0.3, 1] }}
                 className="relative group"
               >
                 {/* Timeline Gold Medallion Node */}
@@ -62,15 +72,12 @@ export default function Experience() {
                 </div>
 
                 <div
-                  className={`royal-card ${
-                    isCurrent ? 'royal-card-elevated' : ''
-                  } p-5 sm:p-7 rounded-sm relative`}
+                  className={`${
+                    isCurrent
+                      ? 'royal-card royal-card-elevated'
+                      : 'rounded-md border border-white/10 bg-[#0D0A0B]/82 backdrop-blur-xl hover:border-[var(--color-gold)]/45 transition-colors duration-400'
+                  } p-5 sm:p-6 relative`}
                 >
-                  <CornerBrackets
-                    variant={isCurrent ? 'filigree' : 'architectural'}
-                    size={12}
-                    inset={6}
-                  />
 
                   {/* Top Meta Row */}
                   <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-3 mb-3">
@@ -91,7 +98,7 @@ export default function Experience() {
                         </span>
                       </div>
 
-                      <h3 className="font-display text-xl sm:text-2xl font-medium text-[var(--color-parchment)] group-hover:text-[var(--color-gold-hover)] transition-colors">
+                      <h3 className="font-sans text-base sm:text-lg font-semibold tracking-[-0.015em] text-[var(--color-parchment)] group-hover:text-[var(--color-parchment-light)] transition-colors">
                         {exp.role}
                       </h3>
                     </div>
@@ -136,7 +143,7 @@ export default function Experience() {
                             initial={{ opacity: 0, height: 0 }}
                             animate={{ opacity: 1, height: 'auto' }}
                             exit={{ opacity: 0, height: 0 }}
-                            transition={{ duration: 0.3 }}
+                            transition={{ duration: 0.42, ease: [0.22, 1, 0.3, 1] }}
                             className="mt-3 space-y-1.5 overflow-hidden border-l border-[var(--color-gold)]/25 pl-3.5"
                           >
                             {exp.highlights.map((hl, hIdx) => (
@@ -173,8 +180,7 @@ export default function Experience() {
         </div>
 
         {/* Currently Exploring Focus Bar */}
-        <div className="mt-10 royal-card p-5 rounded-sm relative flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <CornerBrackets variant="architectural" size={10} inset={5} hoverExpand={false} />
+        <div className="mt-10 rounded-md border border-[var(--color-gold)]/22 bg-[#0D0A0B]/82 backdrop-blur-xl p-5 relative flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="inline-flex items-center gap-2 text-[10px] font-mono tracking-[0.2em] uppercase text-[var(--color-gold)] flex-shrink-0">
             <Sparkles size={13} />
             <span>Currently Exploring</span>

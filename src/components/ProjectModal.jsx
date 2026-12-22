@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ExternalLink, Layers, CheckCircle2, ArrowRight } from 'lucide-react';
 import { CornerBrackets, RoyalButton } from './ui/RoyalPrimitives';
+import TechLogo from './ui/TechLogos';
 
 export default function ProjectModal({ project, onClose }) {
   useEffect(() => {
@@ -29,7 +30,7 @@ export default function ProjectModal({ project, onClose }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.3 }}
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.3, 1] }}
           role="dialog"
           aria-modal="true"
           aria-label={`${project.title} Project Showcase`}
@@ -42,16 +43,22 @@ export default function ProjectModal({ project, onClose }) {
             initial={{ y: '100%' }}
             animate={{ y: '0%' }}
             exit={{ y: '100%' }}
-            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full h-full overflow-y-auto rounded-t-2xl bg-[#0A0A0A] border-t border-[var(--color-gold)]/55 shadow-[0_-25px_90px_rgba(0,0,0,0.95)]"
+            className="relative w-full h-full overflow-y-auto rounded-t-2xl bg-[#0A0A0A] border-t border-[var(--color-gold)]/55 shadow-[0_-25px_90px_rgba(0,0,0,0.95)] will-change-transform"
           >
             {/* Top Full-Bleed Visual Hero Banner */}
             <div className="relative w-full h-[52vh] sm:h-[64vh] overflow-hidden">
               <img
                 src={project.coverImage}
                 alt={project.title}
-                className="absolute inset-0 w-full h-full object-cover object-center"
+                className={`absolute inset-0 w-full h-full object-cover ${
+                  project.id === 'ojas-raksha' ||
+                  project.id === 'klef-ieee' ||
+                  project.id === 'aicsdf-2026'
+                    ? 'object-top'
+                    : 'object-center'
+                }`}
               />
 
               {/* Moody Dark Vignette & Bottom Blend into Sheet Body */}
@@ -90,7 +97,7 @@ export default function ProjectModal({ project, onClose }) {
                   className="group inline-flex items-center gap-3 cursor-pointer"
                 >
                   <span className="w-2.5 h-3.5 rounded-[2px] bg-[var(--color-parchment-light)] group-hover:bg-[var(--color-gold)] transition-colors shadow-[0_0_12px_rgba(246,231,193,0.6)]" />
-                  <span className="font-display text-3xl sm:text-5xl text-[#E8B154] group-hover:text-[var(--color-parchment-light)] tracking-wide uppercase transition-colors drop-shadow-[0_6px_20px_rgba(0,0,0,0.85)]">
+                  <span className="font-display text-2xl sm:text-4xl text-[#E8B154] group-hover:text-[var(--color-parchment-light)] tracking-[-0.02em] uppercase transition-colors drop-shadow-[0_6px_20px_rgba(0,0,0,0.85)]">
                     {hasLive ? 'LAUNCH LIVE' : 'VIEW SOURCE'}
                   </span>
                 </a>
@@ -102,7 +109,7 @@ export default function ProjectModal({ project, onClose }) {
                   <span className="block text-xs sm:text-sm font-sans font-semibold tracking-[0.22em] uppercase text-[var(--color-gold)] mb-2">
                     {project.role}
                   </span>
-                  <h3 className="font-display text-4xl sm:text-6xl lg:text-7xl text-[var(--color-parchment-light)] leading-[0.94] uppercase">
+                  <h3 className="font-display text-3xl sm:text-5xl lg:text-6xl text-[var(--color-parchment-light)] leading-[0.94] tracking-[-0.025em] uppercase">
                     {project.title}
                   </h3>
                 </div>
@@ -163,6 +170,109 @@ export default function ProjectModal({ project, onClose }) {
                 </div>
               )}
 
+              {/* Research Foundation & Experiment Conditions (e.g., Verdict) */}
+              {project.researchMeta && (
+                <div className="royal-card relative p-6 sm:p-8 rounded-sm space-y-6">
+                  <CornerBrackets variant="architectural" size={12} inset={7} hoverExpand={false} />
+                  <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 border-b border-white/10 pb-5">
+                    <div className="max-w-3xl">
+                      <span className="eyebrow block mb-2">Research Foundation &amp; Goal</span>
+                      <p className="text-sm sm:text-base font-sans text-[var(--color-parchment)] leading-relaxed mb-2">
+                        {project.researchMeta.paper}
+                      </p>
+                      <p className="text-xs sm:text-sm font-sans text-[var(--color-stone)] leading-relaxed">
+                        {project.researchMeta.goal}
+                      </p>
+                    </div>
+                    {project.researchMeta.dataset && (
+                      <span className="self-start px-3 py-1 rounded-full border border-[var(--color-gold)]/35 bg-black/55 text-[11px] font-sans font-semibold tracking-[0.16em] uppercase text-[var(--color-gold)] whitespace-nowrap">
+                        Dataset: {project.researchMeta.dataset}
+                      </span>
+                    )}
+                  </div>
+
+                  {project.researchMeta.conditions?.length > 0 && (
+                    <div>
+                      <span className="eyebrow block mb-3">Experiment Conditions</span>
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        {project.researchMeta.conditions.map((cond, idx) => (
+                          <div
+                            key={cond.name}
+                            className="p-4 rounded-sm border border-[var(--color-gold)]/22 bg-[#120C0E]/80"
+                          >
+                            <div className="text-[11px] font-sans font-semibold tracking-[0.18em] uppercase text-[var(--color-gold)] mb-1">
+                              Condition 0{idx + 1}
+                            </div>
+                            <div className="text-sm font-sans font-semibold text-[var(--color-parchment)] mb-1">
+                              {cond.name}
+                            </div>
+                            <div className="text-xs font-sans text-[var(--color-stone)]">
+                              {cond.desc}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Quantitative Benchmark Tables */}
+              {project.benchmarks?.length > 0 && (
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  {project.benchmarks.map((table) => (
+                    <div
+                      key={table.title}
+                      className="royal-card relative p-6 sm:p-7 rounded-sm overflow-x-auto"
+                    >
+                      <CornerBrackets variant="architectural" size={12} inset={7} hoverExpand={false} />
+                      <span className="eyebrow block mb-4">{table.title}</span>
+                      <table className="w-full text-left border-collapse text-xs sm:text-sm font-sans">
+                        <thead>
+                          <tr className="border-b border-[var(--color-gold)]/25 text-[11px] tracking-[0.14em] uppercase text-[var(--color-gold)]">
+                            {table.headers.map((header) => (
+                              <th key={header} className="py-2.5 pr-3 font-semibold whitespace-nowrap">
+                                {header}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-white/8">
+                          {table.rows.map((row, rIdx) => {
+                            const isBest = table.highlightRow === rIdx;
+                            return (
+                              <tr
+                                key={row[0]}
+                                className={
+                                  isBest
+                                    ? 'bg-[var(--color-burgundy)]/35 text-[var(--color-parchment-light)] font-semibold'
+                                    : 'text-[var(--color-stone)]'
+                                }
+                              >
+                                {row.map((cell, cIdx) => (
+                                  <td
+                                    key={`${row[0]}-${cIdx}`}
+                                    className={`py-2.5 pr-3 whitespace-nowrap ${
+                                      cIdx === 0 && isBest
+                                        ? 'text-[var(--color-gold)]'
+                                        : cIdx === 0
+                                          ? 'text-[var(--color-parchment)]'
+                                          : ''
+                                    }`}
+                                  >
+                                    {cell}
+                                  </td>
+                                ))}
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </table>
+                    </div>
+                  ))}
+                </div>
+              )}
+
               {/* Engineering Highlights + Tech Stack */}
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 pt-2">
                 {project.engineeringHighlights?.length > 0 && (
@@ -191,23 +301,26 @@ export default function ProjectModal({ project, onClose }) {
                     {project.tech.map((t) => (
                       <span
                         key={t}
-                        className="px-3 py-1.5 rounded-sm bg-[#120D0E] border border-[var(--color-gold)]/28 text-xs font-sans font-medium tracking-wide text-[var(--color-parchment)]"
+                        className="group/tech inline-flex items-center gap-2 px-3 py-1.5 rounded-sm bg-[#120D0E] border border-[var(--color-gold)]/28 text-xs font-sans font-medium tracking-wide text-[var(--color-parchment)]"
                       >
-                        {t}
+                        <TechLogo id={t} className="w-3.5 h-3.5" />
+                        <span>{t}</span>
                       </span>
                     ))}
                   </div>
 
                   <div className="flex flex-wrap gap-3">
-                    <RoyalButton
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      variant="secondary"
-                      showArrow
-                    >
-                      Source Code
-                    </RoyalButton>
+                    {project.github && project.github !== '#' && (
+                      <RoyalButton
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        variant="secondary"
+                        showArrow
+                      >
+                        Source Code
+                      </RoyalButton>
+                    )}
 
                     {hasLive && (
                       <RoyalButton

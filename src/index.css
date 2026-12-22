@@ -1,10 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'Barlow Condensed', system-ui, -apple-system, sans-serif;
-  --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
-  --font-cinematic: 'Barlow Condensed', 'Anton', sans-serif;
-  --font-poster: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Barlow Condensed', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-editorial: 'Cormorant Garamond', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-cinematic: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-poster: 'Barlow Condensed', system-ui, sans-serif;
 
   /* ── Royal Obsidian, Burgundy & Antique Gold Palette ── */
   --color-obsidian: #0A0A0A;
@@ -40,6 +42,7 @@
   }
 
   @media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+
     html.custom-cursor-active,
     html.custom-cursor-active * {
       cursor: none !important;
@@ -50,12 +53,14 @@
     scrollbar-width: none;
     scroll-behavior: auto;
   }
+
   html::-webkit-scrollbar {
     display: none;
   }
 
   /* CRITICAL: body must remain transparent so CinematicCanvas shows through */
-  html, body {
+  html,
+  body {
     width: 100%;
     overflow-x: hidden;
     background: transparent;
@@ -71,11 +76,21 @@
     position: relative;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2 {
     font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: 0.02em;
+    font-weight: 700;
+    letter-spacing: 0.01em;
     text-transform: uppercase;
+  }
+
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: -0.02em;
   }
 
   ::selection {
@@ -90,78 +105,89 @@
 }
 
 @layer utilities {
+
   /* ── Typography Scale ── */
   .display-xl {
     font-family: var(--font-display);
-    font-size: clamp(3rem, 7vw, 6rem);
-    font-weight: 400;
-    line-height: 0.96;
-    letter-spacing: 0.015em;
+    font-size: clamp(3.15rem, 6vw, 5.5rem);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: 0.008em;
     text-transform: uppercase;
   }
 
   .heading-xl {
     font-family: var(--font-display);
-    font-size: clamp(2.15rem, 4.4vw, 3.6rem);
-    font-weight: 400;
-    line-height: 1.02;
-    letter-spacing: 0.015em;
+    font-size: clamp(2.25rem, 4.2vw, 3.75rem);
+    font-weight: 700;
+    line-height: 0.94;
+    letter-spacing: 0.01em;
     text-transform: uppercase;
   }
 
   .heading-lg {
     font-family: var(--font-display);
-    font-size: clamp(1.65rem, 3.2vw, 2.5rem);
-    font-weight: 400;
-    line-height: 1.06;
-    letter-spacing: 0.015em;
+    font-size: clamp(1.75rem, 3.1vw, 2.6rem);
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: 0.01em;
     text-transform: uppercase;
   }
 
-  .eyebrow {
-    font-family: var(--font-sans);
-    font-size: 0.75rem;
+  .font-editorial {
+    font-family: var(--font-editorial);
+    font-style: italic;
     font-weight: 600;
-    letter-spacing: 0.22em;
+    letter-spacing: -0.015em;
+    text-transform: none;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.24em;
     text-transform: uppercase;
     color: var(--color-gold);
   }
 
   .technical-label {
-    font-family: var(--font-sans);
-    font-weight: 600;
+    font-family: var(--font-mono);
+    font-weight: 500;
     letter-spacing: 0.16em;
     text-transform: uppercase;
   }
 
   .font-display {
     font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: 0.02em;
+    font-weight: 700;
+    letter-spacing: 0.01em;
     text-transform: uppercase;
   }
 
   .font-poster {
     font-family: var(--font-poster);
-    font-weight: 400;
-    letter-spacing: 0.015em;
+    font-weight: 700;
+    letter-spacing: 0.008em;
     text-transform: uppercase;
-    line-height: 0.94;
+    line-height: 0.9;
   }
 
   .body-md {
     font-family: var(--font-sans);
-    font-size: 1.05rem;
-    line-height: 1.55;
-    letter-spacing: 0.015em;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    letter-spacing: -0.01em;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     color: var(--color-stone);
   }
 
   .body-sm {
     font-family: var(--font-sans);
-    font-size: 0.9375rem;
-    line-height: 1.5;
-    letter-spacing: 0.015em;
+    font-size: 0.85rem;
+    line-height: 1.62;
+    letter-spacing: -0.008em;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     color: var(--color-stone);
   }
 
@@ -186,10 +212,10 @@
     -webkit-backdrop-filter: blur(14px);
     border: 1px solid rgba(212, 175, 55, 0.24);
     box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(246, 231, 193, 0.08);
-    transition: border-color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-                box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-                background 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: border-color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      background 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .royal-card:hover,
@@ -197,8 +223,8 @@
     background: radial-gradient(circle at 82% 18%, rgba(90, 14, 30, 0.56) 0%, rgba(28, 9, 14, 0.92) 55%, rgba(10, 10, 10, 0.96) 100%);
     border-color: rgba(212, 175, 55, 0.72);
     box-shadow: 0 22px 55px rgba(0, 0, 0, 0.75),
-                0 0 28px rgba(212, 175, 55, 0.16),
-                inset 0 1px 0 rgba(246, 231, 193, 0.2);
+      0 0 28px rgba(212, 175, 55, 0.16),
+      inset 0 1px 0 rgba(246, 231, 193, 0.2);
   }
 
   /* ── Royal Buttons (Exact Image Spec) ── */
@@ -207,16 +233,17 @@
     border: 1px solid rgba(212, 175, 55, 0.6);
     color: #F6E7C1;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(246, 231, 193, 0.18);
-    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   }
+
   .btn-gold-primary:hover {
     background: linear-gradient(180deg, #7D152C 0%, #5A0E1E 65%, #3E0914 100%);
     border-color: #ECCF6E;
     color: #FFF8E7;
     box-shadow: 0 10px 30px rgba(90, 14, 30, 0.55),
-                0 0 22px rgba(212, 175, 55, 0.32),
-                inset 0 1px 0 rgba(246, 231, 193, 0.3);
-    transform: translateY(-1px);
+      0 0 22px rgba(212, 175, 55, 0.32),
+      inset 0 1px 0 rgba(246, 231, 193, 0.3);
+    transform: translateY(-2px);
   }
 
   .btn-gold-secondary {
@@ -224,14 +251,15 @@
     border: 1px solid rgba(212, 175, 55, 0.42);
     color: #F6E7C1;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   }
+
   .btn-gold-secondary:hover {
     background: rgba(90, 14, 30, 0.25);
     border-color: #D4AF37;
     color: #FFF8E7;
     box-shadow: 0 0 22px rgba(212, 175, 55, 0.22), inset 0 0 12px rgba(212, 175, 55, 0.08);
-    transform: translateY(-1px);
+    transform: translateY(-2px);
   }
 
   /* ── Vintage Glows / Shadows ── */
@@ -246,6 +274,7 @@
   .border-glow-hover {
     transition: all 0.55s cubic-bezier(0.16, 1, 0.3, 1);
   }
+
   .border-glow-hover:hover {
     border-color: rgba(212, 175, 55, 0.65);
     box-shadow: 0 0 26px rgba(212, 175, 55, 0.18);
@@ -274,12 +303,57 @@
 
 /* Animations */
 @keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50%       { transform: translateY(-8px); }
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes marqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marqueeRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marqueeLeft 28s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-right {
+  animation: marqueeRight 30s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover .animate-marquee-left,
+.marquee-track:hover .animate-marquee-right {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -287,6 +361,15 @@
 }
 
 /* Lenis */
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-stopped { overflow: hidden; }
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}

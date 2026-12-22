@@ -65,10 +65,10 @@ export default function RecruiterModal({ isOpen, onClose }) {
                     Current Engagement
                   </span>
                   <span className="font-semibold text-[var(--color-parchment)]">
-                    Frontend Developer at Udhi Technologies
+                    Open Source AI Fellow at Good Health 24/7 (MedPilot)
                   </span>
                   <span className="text-[var(--color-stone)] block text-[11px] font-mono mt-0.5">
-                    Aug 2026 – Present · Hyderabad, India
+                    2026 – Present · Remote · Prev: Frontend Developer at Udhi Technologies (Aug 31 – Nov 1, 2026)
                   </span>
                 </div>
               </div>
@@ -122,7 +122,7 @@ export default function RecruiterModal({ isOpen, onClose }) {
                 </span>
               </RoyalButton>
 
-              <RoyalButton href="mailto:2320090028@klh.edu.in" variant="secondary">
+              <RoyalButton href="mailto:puneethmanojsai@gmail.com" variant="secondary">
                 <span className="inline-flex items-center gap-2">
                   <Mail size={13} />
                   <span>Email</span>

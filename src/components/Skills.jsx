@@ -1,298 +1,288 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { LaurelSprig } from './ui/RoyalPrimitives';
+import { motion, AnimatePresence } from 'framer-motion';
+import { KineticHeading, KineticText } from './ui/ScrollTypography';
+import TechLogo from './ui/TechLogos';
 
-function TechMark({ id }) {
-  const common = 'w-7 h-7 sm:w-8 sm:h-8 flex-shrink-0 transition-transform duration-300 group-hover:scale-110';
+const SILK_EASE = [0.22, 1, 0.36, 1];
 
-  switch (id) {
-    case 'react':
-      return (
-        <svg viewBox="0 0 32 32" fill="none" className={common} aria-hidden="true">
-          <circle cx="16" cy="16" r="2.6" fill="currentColor" />
-          <ellipse cx="16" cy="16" rx="13" ry="5.2" stroke="currentColor" strokeWidth="1.5" />
-          <ellipse cx="16" cy="16" rx="13" ry="5.2" stroke="currentColor" strokeWidth="1.5" transform="rotate(60 16 16)" />
-          <ellipse cx="16" cy="16" rx="13" ry="5.2" stroke="currentColor" strokeWidth="1.5" transform="rotate(120 16 16)" />
-        </svg>
-      );
-    case 'nextjs':
-      return (
-        <svg viewBox="0 0 32 32" fill="none" className={common} aria-hidden="true">
-          <circle cx="16" cy="16" r="12.5" stroke="currentColor" strokeWidth="1.6" />
-          <path d="M11.5 21.5V10.5L22.5 24" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M20.5 10.5V17.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-        </svg>
-      );
-    case 'typescript':
-      return (
-        <svg viewBox="0 0 32 32" fill="none" className={common} aria-hidden="true">
-          <rect x="4" y="4" width="24" height="24" rx="3" stroke="currentColor" strokeWidth="1.6" />
-          <path d="M9.5 14.5H16.5M13 14.5V23" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-          <path d="M22.5 15.2C21.5 14.4 19 14.3 18.4 15.8C17.8 17.3 22.8 17.5 22.5 20.5C22.2 22.8 19.2 23.2 17.8 21.8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-        </svg>
-      );
-    case 'tailwind':
-      return (
-        <svg viewBox="0 0 32 32" fill="none" className={common} aria-hidden="true">
-          <path d="M9.5 13.5C10.8 9.8 13.4 8.5 16.5 9.5C18.5 10.1 19.6 11.7 21 12.1C22.6 12.6 24.1 12.1 25.5 10.5C24.2 14.2 21.6 15.5 18.5 14.5C16.5 13.9 15.4 12.3 14 11.9C12.4 11.4 10.9 11.9 9.5 13.5Z" fill="currentColor" />
-          <path d="M6.5 20.5C7.8 16.8 10.4 15.5 13.5 16.5C15.5 17.1 16.6 18.7 18 19.1C19.6 19.6 21.1 19.1 22.5 17.5C21.2 21.2 18.6 22.5 15.5 21.5C13.5 20.9 12.4 19.3 11 18.9C9.4 18.4 7.9 18.9 6.5 20.5Z" fill="currentColor" />
-        </svg>
-      );
-    case 'python':
-      return (
-        <svg viewBox="0 0 32 32" fill="none" className={common} aria-hidden="true">
-          <path d="M16 5C11.8 5 11.5 7 11.5 9.5V12H16.5V13.2H9.2C6.8 13.2 5 14.8 5 18C5 21.2 6.8 22.8 9.2 22.8H11.5V19.8C11.5 17.5 13.2 15.8 15.5 15.8H20.5C22.2 15.8 23.5 14.5 23.5 12.8V8.5C23.5 6.5 21.8 5 16 5Z" stroke="currentColor" strokeWidth="1.5" />
-          <path d="M16 27C20.2 27 20.5 25 20.5 22.5V20H15.5V18.8H22.8C25.2 18.8 27 17.2 27 14C27 10.8 25.2 9.2 22.8 9.2H20.5V12.2C20.5 14.5 18.8 16.2 16.5 16.2H11.5C9.8 16.2 8.5 17.5 8.5 19.2V23.5C8.5 25.5 10.2 27 16 27Z" stroke="currentColor" strokeWidth="1.5" />
-          <circle cx="14" cy="8.5" r="1" fill="currentColor" />
-          <circle cx="18" cy="23.5" r="1" fill="currentColor" />
-        </svg>
-      );
-    case 'nodejs':
-      return (
-        <svg viewBox="0 0 32 32" fill="none" className={common} aria-hidden="true">
-          <path d="M16 3.5L27 9.8V22.2L16 28.5L5 22.2V9.8L16 3.5Z" stroke="currentColor" strokeWidth="1.6" />
-          <path d="M12.5 20V12L19.5 20V12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
-    case 'express':
-      return (
-        <svg viewBox="0 0 32 32" fill="none" className={common} aria-hidden="true">
-          <circle cx="16" cy="16" r="12" stroke="currentColor" strokeWidth="1.4" strokeDasharray="3 2.5" />
-          <path d="M9.5 18.5H15C15 15.2 13.2 13.5 11.5 13.5C9.5 13.5 8.5 15.5 8.5 17.2C8.5 19.5 10 21 12.2 21C13.5 21 14.5 20.4 15 19.8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-          <path d="M17.5 13.8L23 20.8M23 13.8L17.5 20.8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-        </svg>
-      );
-    case 'flask':
-      return (
-        <svg viewBox="0 0 32 32" fill="none" className={common} aria-hidden="true">
-          <path d="M12.5 5H19.5M14 5V11.5L7.5 23.5C6.8 24.8 7.7 26.5 9.2 26.5H22.8C24.3 26.5 25.2 24.8 24.5 23.5L18 11.5V5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M10.2 19.5H21.8" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-        </svg>
-      );
-    case 'java':
-      return (
-        <svg viewBox="0 0 32 32" fill="none" className={common} aria-hidden="true">
-          <path d="M12.5 6.5C11.5 8.2 14.5 9.2 13.5 11.2M17.5 5.5C16.5 7.5 19.5 8.8 18.2 11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-          <path d="M8.5 14H21.5V19.5C21.5 23 18.8 25.5 15 25.5C11.2 25.5 8.5 23 8.5 19.5V14Z" stroke="currentColor" strokeWidth="1.6" />
-          <path d="M21.5 15.5H23.8C25.2 15.5 26 16.5 26 17.8C26 19.2 25 20.2 23.5 20.2H21.5" stroke="currentColor" strokeWidth="1.5" />
-          <path d="M7.5 27.5H22.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-        </svg>
-      );
-    case 'mongodb':
-      return (
-        <svg viewBox="0 0 32 32" fill="none" className={common} aria-hidden="true">
-          <path d="M16 4C16 4 22.5 10.5 22.5 17.2C22.5 22.2 19.2 25.4 16 27.2C12.8 25.4 9.5 22.2 9.5 17.2C9.5 10.5 16 4 16 4Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-          <path d="M16 11V28.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-        </svg>
-      );
-    case 'postgresql':
-      return (
-        <svg viewBox="0 0 32 32" fill="none" className={common} aria-hidden="true">
-          <ellipse cx="16" cy="9" rx="9.5" ry="4" stroke="currentColor" strokeWidth="1.6" />
-          <path d="M6.5 9V22.5C6.5 24.7 10.8 26.5 16 26.5C21.2 26.5 25.5 24.7 25.5 22.5V9" stroke="currentColor" strokeWidth="1.6" />
-          <path d="M6.5 15.8C6.5 18 10.8 19.8 16 19.8C21.2 19.8 25.5 18 25.5 15.8" stroke="currentColor" strokeWidth="1.4" />
-        </svg>
-      );
-    case 'aws':
-      return (
-        <svg viewBox="0 0 32 32" fill="none" className={common} aria-hidden="true">
-          <path d="M8.5 18.5C6.5 18.5 5 17 5 15C5 13.2 6.3 11.7 8 11.5C8.6 8.3 11.5 6 15 6C18.9 6 22 9.1 22 13C24.5 13.2 26.5 15.2 26.5 17.8C26.5 19.8 25 21 23 21" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-          <path d="M7.5 23.5C12.5 26.8 19.5 26.8 24.5 23.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-          <path d="M22.5 22.5L25.2 23.3L24.2 26" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
-    case 'docker':
-      return (
-        <svg viewBox="0 0 32 32" fill="none" className={common} aria-hidden="true">
-          <rect x="6" y="13" width="4" height="3.5" stroke="currentColor" strokeWidth="1.3" />
-          <rect x="11" y="13" width="4" height="3.5" stroke="currentColor" strokeWidth="1.3" />
-          <rect x="16" y="13" width="4" height="3.5" stroke="currentColor" strokeWidth="1.3" />
-          <rect x="11" y="8.5" width="4" height="3.5" stroke="currentColor" strokeWidth="1.3" />
-          <rect x="16" y="8.5" width="4" height="3.5" stroke="currentColor" strokeWidth="1.3" />
-          <path d="M4.5 18.5H23.5C25.2 18.5 26.5 17.2 27.5 15.8C26.5 22.5 21.5 26 15 26C8.5 26 4.5 22.8 4.5 18.5Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-        </svg>
-      );
-    case 'cicd':
-      return (
-        <svg viewBox="0 0 32 32" fill="none" className={common} aria-hidden="true">
-          <circle cx="9" cy="8" r="2.8" stroke="currentColor" strokeWidth="1.5" />
-          <circle cx="9" cy="24" r="2.8" stroke="currentColor" strokeWidth="1.5" />
-          <circle cx="23" cy="16" r="2.8" stroke="currentColor" strokeWidth="1.5" />
-          <path d="M9 10.8V21.2M11.8 9.2L20.4 14.6M11.8 22.8L20.4 17.4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-        </svg>
-      );
-    case 'vercel':
-      return (
-        <svg viewBox="0 0 32 32" fill="none" className={common} aria-hidden="true">
-          <path d="M16 5.5L28 26H4L16 5.5Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
-        </svg>
-      );
-    case 'solidity':
-      return (
-        <svg viewBox="0 0 32 32" fill="none" className={common} aria-hidden="true">
-          <path d="M16 3.5L23.5 13.5L16 17.5L8.5 13.5L16 3.5Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-          <path d="M8.5 18.5L16 28.5L23.5 18.5L16 22.5L8.5 18.5Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-        </svg>
-      );
-    case 'algorand':
-      return (
-        <svg viewBox="0 0 32 32" fill="none" className={common} aria-hidden="true">
-          <path d="M6.5 25L15.5 6.5H19.5L25.5 25H21.5L19.5 18.5L15.5 25H11.5L17.5 14L16.2 10.2L10.2 25H6.5Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-        </svg>
-      );
-    case 'ipfs':
-      return (
-        <svg viewBox="0 0 32 32" fill="none" className={common} aria-hidden="true">
-          <path d="M16 4L26.5 10V22L16 28L5.5 22V10L16 4Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-          <path d="M16 4V16M16 16L26.5 10M16 16L5.5 10M16 16V28" stroke="currentColor" strokeWidth="1.3" />
-        </svg>
-      );
-    case 'security':
-      return (
-        <svg viewBox="0 0 32 32" fill="none" className={common} aria-hidden="true">
-          <path d="M16 4L26 8.2V15.5C26 21.8 21.6 26.6 16 28.2C10.4 26.6 6 21.8 6 15.5V8.2L16 4Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-          <path d="M12.2 16.2L14.8 18.8L20.2 13.2" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
-    default:
-      // Applied AI / OpenAI-inspired node ring
-      return (
-        <svg viewBox="0 0 32 32" fill="none" className={common} aria-hidden="true">
-          <circle cx="16" cy="16" r="4" stroke="currentColor" strokeWidth="1.6" />
-          <path d="M16 4.5V12M16 20V27.5M4.5 16H12M20 16H27.5M7.8 7.8L13.1 13.1M18.9 18.9L24.2 24.2M24.2 7.8L18.9 13.1M13.1 18.9L7.8 24.2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-        </svg>
-      );
-  }
-}
-
-const TECH_LOGOS = [
-  { id: 'react', name: 'REACT.JS', sub: 'UI Systems', group: 'Frontend' },
-  { id: 'nextjs', name: 'NEXT.JS', sub: 'SSR & Edge', group: 'Frontend' },
-  { id: 'typescript', name: 'TYPESCRIPT', sub: 'Type Safety', group: 'Frontend' },
-  { id: 'tailwind', name: 'TAILWIND', sub: 'Design Tokens', group: 'Frontend' },
-  { id: 'python', name: 'PYTHON', sub: 'AI & Backend', group: 'Backend & DB' },
-
-  { id: 'nodejs', name: 'NODE.JS', sub: 'Runtime', group: 'Backend & DB' },
-  { id: 'express', name: 'EXPRESS.JS', sub: 'REST APIs', group: 'Backend & DB' },
-  { id: 'flask', name: 'FLASK', sub: 'AI Services', group: 'Backend & DB' },
-  { id: 'java', name: 'JAVA', sub: 'Enterprise', group: 'Backend & DB' },
-  { id: 'mongodb', name: 'MONGODB', sub: 'NoSQL Atlas', group: 'Backend & DB' },
-
-  { id: 'postgresql', name: 'POSTGRESQL', sub: 'Relational DB', group: 'Backend & DB' },
-  { id: 'aws', name: 'AWS CLOUD', sub: 'KMS · EC2', group: 'Cloud & Security' },
-  { id: 'docker', name: 'DOCKER', sub: 'Containers', group: 'Cloud & Security' },
-  { id: 'cicd', name: 'GITHUB CI/CD', sub: 'Automation', group: 'Cloud & Security' },
-  { id: 'vercel', name: 'VERCEL', sub: 'Edge Deploy', group: 'Cloud & Security' },
-
-  { id: 'security', name: 'DPDP / OWASP', sub: 'App Security', group: 'Cloud & Security' },
-  { id: 'solidity', name: 'SOLIDITY', sub: 'Smart Contracts', group: 'Web3 & AI' },
-  { id: 'algorand', name: 'ALGORAND', sub: 'Web3 SDK', group: 'Web3 & AI' },
-  { id: 'ipfs', name: 'IPFS', sub: 'Decentralized', group: 'Web3 & AI' },
-  { id: 'ai', name: 'APPLIED AI', sub: 'LLM & Agents', group: 'Web3 & AI' },
+const BLUEPRINT_LAYERS = [
+  {
+    id: 'Frontend',
+    index: '01',
+    title: 'Interface & Motion',
+    direction: 'left',
+    items: [
+      { id: 'react', name: 'React.js', detail: 'Ojas Raksha · Udhi Tech · IEEE' },
+      { id: 'nextjs', name: 'Next.js', detail: 'SSR · Production Web Apps' },
+      { id: 'typescript', name: 'TypeScript', detail: 'Type-safe UI & API Contracts' },
+      { id: 'tailwind', name: 'Tailwind CSS', detail: 'Design Tokens & Responsive UI' },
+      { id: 'framer', name: 'Motion & GSAP', detail: 'Choreographed Scroll & 3D' },
+    ],
+  },
+  {
+    id: 'Backend',
+    index: '02',
+    title: 'APIs, Data & Core',
+    direction: 'right',
+    items: [
+      { id: 'nodejs', name: 'Node.js', detail: 'Event-Driven Microservices' },
+      { id: 'express', name: 'Express.js', detail: 'RBAC & Consent Gateways' },
+      { id: 'python', name: 'Python', detail: 'AI Pipelines & Automation' },
+      { id: 'fastapi', name: 'FastAPI', detail: 'Verdict Claim Verification API' },
+      { id: 'java', name: 'Java', detail: 'Spring MVC · Core Algorithms' },
+      { id: 'mongodb', name: 'MongoDB', detail: 'Certified Associate Developer' },
+      { id: 'postgresql', name: 'PostgreSQL', detail: 'High-Concurrency Registries' },
+    ],
+  },
+  {
+    id: 'Cloud & Sec',
+    index: '03',
+    title: 'Cloud, DevOps & Security',
+    direction: 'left',
+    items: [
+      { id: 'aws', name: 'AWS Cloud', detail: 'Certified · KMS & EC2' },
+      { id: 'docker', name: 'Docker', detail: 'Containerized Deployments' },
+      { id: 'cicd', name: 'GitHub CI/CD', detail: 'Automated Build & Release' },
+      { id: 'vercel', name: 'Vercel Edge', detail: 'Production Hosting & Preview' },
+      { id: 'security', name: 'DPDP / OWASP', detail: 'AES-256 · JWT & Audits' },
+    ],
+  },
+  {
+    id: 'Web3 & AI',
+    index: '04',
+    title: 'Web3 & Applied AI',
+    direction: 'right',
+    items: [
+      { id: 'solidity', name: 'Solidity', detail: 'Auditable Consent Contracts' },
+      { id: 'algorand', name: 'Algorand SDK', detail: 'Tech Lead · DApp Mentoring' },
+      { id: 'ipfs', name: 'IPFS', detail: 'Encrypted Decentralized Files' },
+      { id: 'ai', name: 'Applied AI', detail: 'Verdict Debate · FAISS · MedPilot' },
+    ],
+  },
 ];
 
-export default function Skills() {
-  const [activeGroup, setActiveGroup] = useState('All');
-  const groups = ['All', 'Frontend', 'Backend & DB', 'Cloud & Security', 'Web3 & AI'];
+const TABS = ['All', 'Frontend', 'Backend', 'Cloud & Sec', 'Web3 & AI'];
 
-  const visibleTech =
-    activeGroup === 'All'
-      ? TECH_LOGOS
-      : TECH_LOGOS.filter((item) => item.group === activeGroup);
+function TechPill({ tech, hoveredTech, onHover }) {
+  const isFocused = hoveredTech?.id === tech.id;
+  return (
+    <motion.div
+      whileHover={{ y: -2, scale: 1.03 }}
+      transition={{ type: 'spring', stiffness: 420, damping: 26 }}
+      onMouseEnter={() => onHover(tech)}
+      onMouseLeave={() => onHover(null)}
+      className={`group/tech inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full border transition-colors duration-300 cursor-default select-none flex-shrink-0 ${
+        isFocused
+          ? 'bg-[var(--color-burgundy)]/65 border-[var(--color-gold)]/70 shadow-[0_0_20px_rgba(212,175,55,0.2)]'
+          : 'bg-[#110D0E]/75 border-white/10 hover:border-[var(--color-gold)]/55'
+      }`}
+    >
+      <TechLogo id={tech.id} className="w-[18px] h-[18px]" />
+
+      <span
+        className={`font-sans text-xs sm:text-[13px] font-semibold tracking-wide whitespace-nowrap transition-colors duration-300 ${
+          isFocused
+            ? 'text-[var(--color-parchment-light)]'
+            : 'text-[var(--color-parchment)]/85 group-hover/tech:text-[var(--color-parchment-light)]'
+        }`}
+      >
+        {tech.name}
+      </span>
+    </motion.div>
+  );
+}
+
+export default function Skills() {
+  const [activeTab, setActiveTab] = useState('All');
+  const [hoveredTech, setHoveredTech] = useState(null);
+
+  const visibleLayers =
+    activeTab === 'All'
+      ? BLUEPRINT_LAYERS
+      : BLUEPRINT_LAYERS.filter((layer) => layer.id === activeTab);
+
+  const isFiltered = activeTab !== 'All';
 
   return (
     <section
       id="skills"
-      className="relative w-full py-24 sm:py-32 px-6 sm:px-10 lg:px-16 bg-[#0B0B0B] z-20 overflow-hidden"
+      className="relative min-h-screen w-full flex flex-col justify-end lg:justify-center px-6 sm:px-10 lg:pl-0 lg:pr-12 xl:pr-20 pt-44 sm:pt-48 pb-20 lg:py-24 overflow-hidden"
     >
-      {/* Subtle warm radial atmosphere */}
+      {/* Desktop: Transparent left gradient so 3D character is NEVER cut or occluded */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
+        className="hidden lg:block absolute inset-0 pointer-events-none -z-10"
         style={{
           background:
-            'radial-gradient(ellipse at 25% 20%, rgba(90, 14, 30, 0.16) 0%, transparent 50%), radial-gradient(ellipse at 80% 80%, rgba(212, 175, 55, 0.05) 0%, transparent 50%)',
+            'linear-gradient(90deg, transparent 0%, transparent 40%, rgba(10,10,10,0.48) 55%, rgba(10,10,10,0.86) 100%)',
         }}
       />
 
-      <div className="relative z-10 max-w-6xl mx-auto">
-        {/* Clean Editorial Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 mb-14 border-b border-[var(--color-gold)]/15">
-          <div>
-            <div className="inline-flex items-center gap-2.5 mb-2.5">
-              <LaurelSprig side="left" className="w-4 h-4 opacity-90" />
-              <span className="eyebrow">Vol. II · Engineering Blueprints</span>
-              <LaurelSprig side="right" className="w-4 h-4 opacity-90" />
-            </div>
+      {/* Mobile: Keep upper character turnaround visible behind blueprints */}
+      <div
+        aria-hidden="true"
+        className="lg:hidden absolute inset-0 pointer-events-none -z-10"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(10,10,10,0.05) 0%, rgba(10,10,10,0.45) 34%, rgba(10,10,10,0.78) 100%)',
+        }}
+      />
 
-            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl text-[var(--color-parchment)] leading-[0.96] uppercase">
-              Engineering <span className="text-[#E8B154]">Blueprints</span>
-            </h2>
-            <p className="mt-2.5 text-sm sm:text-base font-sans text-[var(--color-stone)] max-w-xl">
-              Core languages, frameworks, cloud infrastructure, security &amp; Web3 protocols I architect with.
+      {/* Right ~56-60% Column leaving ~40-50% padding/canvas clear on the left */}
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{ duration: 0.85, ease: SILK_EASE }}
+        className="w-full lg:w-[58%] lg:max-w-[740px] ml-auto relative z-10"
+      >
+        {/* Header */}
+        <div className="mb-6">
+          <div className="flex items-center gap-3 mb-2.5">
+            <span className="h-[1px] w-6 bg-[var(--color-gold)]/70" />
+            <span className="eyebrow">02 · Engineering Blueprints</span>
+          </div>
+
+          <KineticHeading
+            primary="Engineering"
+            accent="Blueprints"
+            inline
+            align="left"
+            className="font-display text-3xl sm:text-4xl xl:text-[3.1rem] leading-[0.95] tracking-[-0.025em] mb-2.5"
+          />
+
+          <KineticText parallax={8}>
+            <p className="body-sm sm:body-md text-[var(--color-stone)] max-w-xl">
+              Four layered architecture stacks powering production interfaces, APIs, cloud security, Web3 &amp; AI.
             </p>
-          </div>
-
-          {/* Minimal Filter Bar */}
-          <div className="flex flex-wrap gap-2">
-            {groups.map((grp) => {
-              const active = activeGroup === grp;
-              return (
-                <button
-                  key={grp}
-                  type="button"
-                  onClick={() => setActiveGroup(grp)}
-                  className={`px-3.5 py-1.5 rounded-sm text-xs font-sans font-semibold tracking-wider uppercase transition-all cursor-pointer border ${
-                    active
-                      ? 'bg-[var(--color-burgundy)]/80 border-[var(--color-gold)] text-[var(--color-parchment)] shadow-[0_0_14px_rgba(212,175,55,0.22)]'
-                      : 'bg-transparent border-white/10 text-[var(--color-stone)] hover:border-[var(--color-gold)]/45 hover:text-[var(--color-parchment)]'
-                  }`}
-                >
-                  {grp}
-                </button>
-              );
-            })}
-          </div>
+          </KineticText>
         </div>
 
-        {/* Borderless Museum-Grade Tech Logo Grid (Exact visual rhythm from reference) */}
-        <motion.div
-          layout
-          className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-6 gap-y-12 sm:gap-y-16 py-4"
-        >
-          {visibleTech.map((tech, idx) => (
-            <motion.div
-              layout
-              key={tech.id}
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.45, delay: idx * 0.025 }}
-              className="group relative flex flex-col items-center justify-center text-center py-3 select-none"
+        {/* Single-Row Segmented Filter Capsule */}
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-white/10">
+          <div className="overflow-x-auto max-w-full">
+            <div
+              role="tablist"
+              aria-label="Filter engineering stack by layer"
+              className="inline-flex flex-nowrap items-center gap-1 p-1 rounded-full border border-white/12 bg-[#120D0E]/90 backdrop-blur-md whitespace-nowrap"
             >
-              {/* Soft Hover Gold Aura */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl"
-                style={{
-                  background: 'radial-gradient(circle, rgba(212, 175, 55, 0.14) 0%, transparent 70%)',
-                }}
-              />
+              {TABS.map((tab) => {
+                const active = activeTab === tab;
+                return (
+                  <button
+                    key={tab}
+                    role="tab"
+                    aria-selected={active}
+                    type="button"
+                    onClick={() => setActiveTab(tab)}
+                    className={`relative px-3.5 py-1.5 rounded-full text-xs font-sans font-semibold tracking-wide transition-colors duration-300 cursor-pointer ${
+                      active
+                        ? 'text-[var(--color-parchment-light)]'
+                        : 'text-[var(--color-stone)] hover:text-[var(--color-parchment)]'
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="skills-active-pill"
+                        transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                        className="absolute inset-0 rounded-full bg-gradient-to-b from-[#681123] to-[#420915] border border-[var(--color-gold)]/55 shadow-[0_0_16px_rgba(212,175,55,0.22)]"
+                      />
+                    )}
+                    <span className="relative z-10">{tab}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
-              <div className="relative z-10 flex items-center justify-center gap-3 text-[var(--color-stone)]/80 group-hover:text-[var(--color-gold)] transition-colors duration-300">
-                <TechMark id={tech.id} />
-                <span className="font-display text-xl sm:text-2xl tracking-[0.04em] text-[var(--color-parchment)]/80 group-hover:text-[var(--color-parchment-light)] transition-colors duration-300">
-                  {tech.name}
-                </span>
-              </div>
-
-              <span className="relative z-10 mt-1.5 text-[11px] font-sans tracking-[0.18em] uppercase text-[var(--color-stone)]/0 group-hover:text-[var(--color-gold)]/90 transition-all duration-300">
-                {tech.sub}
+          <span className="text-xs font-sans text-[var(--color-stone)] min-h-[1.25rem]">
+            {hoveredTech ? (
+              <>
+                <span className="text-[var(--color-gold)] font-semibold">{hoveredTech.name}</span>
+                <span className="mx-1.5 text-white/25">·</span>
+                <span className="text-[var(--color-parchment)]/90">{hoveredTech.detail}</span>
+              </>
+            ) : (
+              <span className="text-[11px] uppercase tracking-wider text-[var(--color-gold)]/80">
+                Hover to pause &amp; inspect
               </span>
-            </motion.div>
-          ))}
-        </motion.div>
-      </div>
+            )}
+          </span>
+        </div>
+
+        {/* Smoothly Animated Blueprint Layers */}
+        <div className="divide-y divide-white/[0.08]">
+          <AnimatePresence mode="popLayout">
+            {visibleLayers.map((layer, layerIdx) => (
+              <motion.div
+                layout
+                key={layer.id}
+                initial={{ opacity: 0, x: 24 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -16 }}
+                transition={{ duration: 0.55, delay: layerIdx * 0.06, ease: SILK_EASE }}
+                className="py-5 sm:py-6"
+              >
+                <div className="flex items-center justify-between gap-4 mb-3.5">
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-xs font-sans font-semibold tracking-[0.18em] text-[var(--color-gold)]">
+                      {layer.index}
+                    </span>
+                    <h3 className="font-sans text-base sm:text-lg font-semibold text-[var(--color-parchment)]">
+                      {layer.title}
+                    </h3>
+                  </div>
+                  <span className="text-[11px] font-sans uppercase tracking-widest text-[var(--color-stone)]/80">
+                    {layer.items.length} Tools
+                  </span>
+                </div>
+
+                {isFiltered ? (
+                  /* Static Clean Wrap Grid when a specific layer tab is selected */
+                  <div className="flex flex-wrap gap-2.5 pt-1">
+                    {layer.items.map((tech) => (
+                      <TechPill
+                        key={tech.id}
+                        tech={tech}
+                        hoveredTech={hoveredTech}
+                        onHover={setHoveredTech}
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  /* Silky Smooth Alternating Infinite Marquee Track in 'All' view (pauses on hover) */
+                  <div
+                    className="marquee-track relative w-full overflow-hidden py-1"
+                    style={{
+                      maskImage:
+                        'linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)',
+                      WebkitMaskImage:
+                        'linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)',
+                    }}
+                  >
+                    <div
+                      className={`flex items-center gap-3 w-max ${
+                        layer.direction === 'left'
+                          ? 'animate-marquee-left'
+                          : 'animate-marquee-right'
+                      }`}
+                    >
+                      {[...layer.items, ...layer.items].map((tech, dupIdx) => (
+                        <TechPill
+                          key={`${tech.id}-${dupIdx}`}
+                          tech={tech}
+                          hoveredTech={hoveredTech}
+                          onHover={setHoveredTech}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </div>
+      </motion.div>
     </section>
   );
 }
