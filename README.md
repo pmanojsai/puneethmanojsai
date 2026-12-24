@@ -1,201 +1,155 @@
-<!--
-  PUNEETH MANOJ SAI PASUMARTHI
-  Premium Portfolio Repository README
--->
+# PUNEETH MANOJ SAI — PORTFOLIO
 
-<div align="center">
+<p align="center">
+  <img src="YOUR_PORTFOLIO_BANNER_IMAGE_URL" width="100%" alt="Portfolio preview"/>
+</p>
 
-<img src="https://capsule-render.vercel.app/api?type=venom&height=240&color=0:080808,45:24100F,100:8C6426&text=PUNEETH%20MANOJ%20SAI&fontColor=F2D58A&fontSize=48&fontAlignY=42&desc=SOFTWARE%20ENGINEER%20%7C%20FULL-STACK%20%E2%80%A2%20WEB3%20%E2%80%A2%20APPLIED%20AI&descAlignY=63&descSize=13&animation=fadeIn" width="100%" alt="Puneeth Manoj Sai — portfolio banner"/>
+<h3 align="center">A DIGITAL EXPERIENCE BUILT AROUND DESIGN, TECHNOLOGY & STORYTELLING.</h3>
 
-<br/>
-
-<a href="https://puneethmanojsai.vercel.app">
-  <img src="https://img.shields.io/badge/EXPLORE%20PORTFOLIO-C9A45C?style=for-the-badge&logo=vercel&logoColor=101010"/>
-</a>
-<a href="https://github.com/pmanojsai">
-  <img src="https://img.shields.io/badge/GITHUB-171717?style=for-the-badge&logo=github&logoColor=F5E8C8"/>
-</a>
-<a href="https://www.linkedin.com/in/p-puneeth-manoj-sai-978758289/">
-  <img src="https://img.shields.io/badge/LINKEDIN-171717?style=for-the-badge&logo=linkedin&logoColor=0A66C2"/>
-</a>
-
-<br/><br/>
-
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=17&duration=3000&pause=900&color=D6B56C&center=true&vCenter=true&width=650&lines=Engineering+thoughtful+digital+experiences.;Building+intelligent+and+secure+applications.;Exploring+Full-Stack+%7C+Web3+%7C+Applied+AI." alt="Animated introduction"/>
-
-<br/>
-
-<sub>HYDERABAD, INDIA &nbsp;·&nbsp; COMPUTER SCIENCE &nbsp;·&nbsp; CLASS OF 2027</sub>
-
-</div>
+<p align="center">
+  <a href="https://puneethmanojsai.vercel.app">LIVE EXPERIENCE ↗</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/pmanojsai">SOURCE CODE</a>
+</p>
 
 ---
 
-## 01 — THE ENGINEER
+## 01 — OVERVIEW
 
-I'm **Puneeth Manoj Sai Pasumarthi**, a Computer Science and Information Technology undergraduate at KL University.
+A personal portfolio designed to present my work, technical capabilities, professional journey and creative identity through an immersive digital experience.
 
-I work at the intersection of software engineering, interface design and emerging technologies. My focus is on building digital products that are not only visually thoughtful, but also functional, secure and scalable.
+Rather than following a conventional developer portfolio layout, the website explores cinematic storytelling, editorial typography, custom illustrations, atmospheric motion and carefully composed interfaces.
 
-I enjoy taking ideas from architecture to implementation — designing interfaces, integrating APIs, engineering backend systems and exploring how AI and decentralised technologies can solve real problems.
+**The experience brings together:**
 
-**Currently:** Open Source AI Fellow at Good Health 24/7 (MedPilot).
+- Visual storytelling and personal branding.
+- Interactive web design.
+- Custom illustrations and animation.
+- Modern frontend development.
+- Responsive user experiences.
+
+## 02 — THE EXPERIENCE
+
+### Cinematic Introduction
+
+A custom opening sequence introduces the portfolio through atmospheric visuals, animated typography and a progressive loading experience.
+
+### Interactive Hero
+
+A character-led composition establishes the visual identity, supported by editorial typography, navigation and carefully positioned interactions.
+
+### About
+
+A personal introduction presented through custom visual elements and structured storytelling.
+
+### Skills & Technology
+
+An organised presentation of technical capabilities through a distinctive visual language.
+
+### Selected Projects
+
+A curated showcase of software projects and digital experiences.
+
+### Experience & Recognition
+
+Professional experience, achievements, certifications and contributions presented through structured layouts.
+
+### Contact
+
+A dedicated closing experience for professional connections and collaboration.
+
+## 03 — DESIGN DIRECTION
+
+| Element | Direction |
+|---|---|
+| Visual identity | Cinematic and editorial |
+| Primary palette | Deep black |
+| Accent colours | Antique gold and burgundy |
+| Typography | Editorial display and modern sans-serif |
+| Composition | Asymmetric and layered |
+| Motion | Atmospheric and interactive |
+| Illustration | Custom character-led visuals |
+
+## 04 — TECHNOLOGY
+
+**Frontend**
+- React.js
+- JavaScript
+- HTML5
+- CSS3
+
+**Development & Deployment**
+- Vite
+- Git
+- GitHub
+- Vercel
+
+**Styling**
+- [Add the actual styling framework used in this repository]
+
+## 05 — PROJECT STRUCTURE
 
 ```text
-INTERESTS
-├── Full-Stack Product Engineering
-├── UI/UX & Interactive Experiences
-├── Application Security
-├── Applied AI & Intelligent Systems
-└── Web3 & Decentralised Applications
+puneethmanojsai/
+│
+├── public/
+│   ├── assets/
+│   └── images/
+│
+├── src/
+│   ├── components/
+│   ├── sections/
+│   ├── assets/
+│   ├── styles/
+│   ├── App.jsx
+│   └── main.jsx
+│
+├── index.html
+├── package.json
+└── README.md
 ```
 
----
+*Update this structure to match the actual repository.*
 
-## 02 — ENGINEERING TOOLKIT
+## 06 — RUN LOCALLY
 
-<div align="center">
+### Prerequisites
 
-### FRONTEND & EXPERIENCE
+- Node.js
+- npm
 
-<img src="https://skillicons.dev/icons?i=react,nextjs,js,ts,html,css,tailwind,vite&theme=dark" alt="Frontend technologies"/>
+### Installation
 
-### BACKEND & DATA
+```bash
+git clone https://github.com/pmanojsai/puneethmanojsai.git
 
-<img src="https://skillicons.dev/icons?i=nodejs,express,python,java,mongodb,postgres,sqlite&theme=dark" alt="Backend and database technologies"/>
+cd puneethmanojsai
 
-### CLOUD, DEVOPS & DEVELOPMENT
+npm install
+```
 
-<img src="https://skillicons.dev/icons?i=aws,docker,git,github,postman,vercel,firebase&theme=dark" alt="Cloud and development tools"/>
+### Development
 
-</div>
+```bash
+npm run dev
+```
 
----
+### Production Build
 
-## 03 — SELECTED ENGINEERING
+```bash
+npm run build
+```
 
-A selection of projects exploring privacy, decentralised systems, intelligent applications and digital experiences.
+## 07 — LIVE DEPLOYMENT
 
-<table>
-<tr>
-<td width="50%" valign="top">
+The portfolio is deployed on Vercel.
 
-### OJAS RAKSHA
-**Healthcare · Privacy · Blockchain**
-
-A healthcare consent-management architecture designed to give patients greater control over access to their medical information.
-
-- DPDP-aligned design.
-- Smart-contract-based consent workflows.
-- IPFS integration.
-- Provisional patent filed.
-
-</td>
-<td width="50%" valign="top">
-
-### COLLABCHAIN
-**Web3 · Credential Verification**
-
-A decentralised credential-verification application built using the Algorand ecosystem.
-
-- Algorand smart contracts.
-- IPFS document storage.
-- Pera Wallet integration.
-- Credential verification workflows.
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### HEXA AI
-**Applied AI · Conversational Experience**
-
-An AI assistant concept exploring conversational interfaces and intelligent application interactions.
-
-</td>
-<td width="50%" valign="top">
-
-### PORTFOLIO
-**UI/UX · Frontend Engineering**
-
-A personal digital experience built around editorial typography, cinematic motion, custom illustrations and a distinctive dark visual identity.
-
-<a href="https://puneethmanojsai.vercel.app">Explore the live experience ↗</a>
-
-</td>
-</tr>
-</table>
+**Visit:** https://puneethmanojsai.vercel.app
 
 ---
 
-## 04 — PROFESSIONAL JOURNEY
-
-| Organisation | Position | Focus |
-|:---|:---|:---|
-| Good Health 24/7 — MedPilot | Open Source AI Fellow | AI applications & engineering |
-| Udhi Technologies | Frontend Developer | Frontend & product development |
-| Vaults of Code | Cybersecurity Intern | Application security |
-| Algorand Club | Tech Lead | Web3 & technical leadership |
-
----
-
-## 05 — RECOGNITION
-
-<div align="center">
-
-| RECOGNITION | ACHIEVEMENT |
-|:---|:---|
-| IEEE | Best Performer Award |
-| ACM | Best Performer recognition |
-| Research & Innovation | Provisional patent filed — Ojas Raksha |
-| Hackathons | Grand Finalist — HackWithHyderabad |
-| Leadership | Technical community initiatives & event organisation |
-
-</div>
-
----
-
-## 06 — GITHUB ACTIVITY
-
-<div align="center">
-
-<img width="49%" src="https://github-readme-stats.vercel.app/api?username=pmanojsai&show_icons=true&hide_border=true&bg_color=0D0D0D&title_color=D6B56C&icon_color=C9A45C&text_color=E8E1D5&rank_icon=github" alt="GitHub statistics"/>
-<img width="49%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=pmanojsai&layout=compact&hide_border=true&bg_color=0D0D0D&title_color=D6B56C&text_color=E8E1D5" alt="Most used languages"/>
-
-<br/><br/>
-
-<img width="96%" src="https://github-readme-streak-stats.herokuapp.com/?user=pmanojsai&hide_border=true&background=0D0D0D&ring=D6B56C&fire=C9A45C&currStreakLabel=D6B56C&sideLabels=E8E1D5&dates=999999" alt="GitHub contribution streak"/>
-
-</div>
-
----
-
-## 07 — LET'S CONNECT
-
-I'm interested in collaborating on meaningful engineering projects, open-source initiatives and opportunities across full-stack development, application security and applied AI.
-
-<div align="center">
-
-<a href="mailto:puneethmanoj sai@gmail.com">
-  <img src="https://img.shields.io/badge/EMAIL-171717?style=for-the-badge&logo=gmail&logoColor=EA4335"/>
-</a>
-<a href="https://www.linkedin.com/in/p-puneeth-manoj-sai-978758289/">
-  <img src="https://img.shields.io/badge/LINKEDIN-171717?style=for-the-badge&logo=linkedin&logoColor=0A66C2"/>
-</a>
-<a href="https://github.com/pmanojsai">
-  <img src="https://img.shields.io/badge/GITHUB-171717?style=for-the-badge&logo=github&logoColor=FFFFFF"/>
-</a>
-<a href="https://puneethmanojsai.vercel.app">
-  <img src="https://img.shields.io/badge/PORTFOLIO-171717?style=for-the-badge&logo=vercel&logoColor=FFFFFF"/>
-</a>
-
-<br/><br/>
-
-<img src="https://capsule-render.vercel.app/api?type=rect&height=2&color=0:C9A45C,50:24100F,100:C9A45C&section=footer" width="100%"/>
-
-**DESIGNED WITH CURIOSITY. ENGINEERED WITH PURPOSE.**
-
-<sub>© 2026 Puneeth Manoj Sai Pasumarthi</sub>
-
-</div>
+<p align="center">
+  <strong>DESIGNED WITH INTENTION. BUILT WITH PURPOSE.</strong>
+  <br/>
+  Puneeth Manoj Sai Pasumarthi · 2026
+</p>
