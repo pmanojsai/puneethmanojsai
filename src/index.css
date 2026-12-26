@@ -2,11 +2,11 @@
 
 @theme {
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-display: 'Barlow Condensed', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-editorial: 'Cormorant Garamond', Georgia, serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   --font-cinematic: 'Plus Jakarta Sans', system-ui, sans-serif;
-  --font-poster: 'Barlow Condensed', system-ui, sans-serif;
+  --font-poster: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
 
   /* ── Royal Obsidian, Burgundy & Antique Gold Palette ── */
   --color-obsidian: #0A0A0A;
@@ -67,6 +67,8 @@
     color: var(--color-parchment);
     font-family: var(--font-sans);
     font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    font-optical-sizing: auto;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -79,9 +81,8 @@
   h1,
   h2 {
     font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: 0.01em;
-    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: -0.025em;
   }
 
   h3,
@@ -160,17 +161,15 @@
 
   .font-display {
     font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: 0.01em;
-    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: -0.025em;
   }
 
   .font-poster {
     font-family: var(--font-poster);
-    font-weight: 700;
-    letter-spacing: 0.008em;
-    text-transform: uppercase;
-    line-height: 0.9;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 0.94;
   }
 
   .body-md {
@@ -208,14 +207,13 @@
 
   .royal-card {
     background: linear-gradient(155deg, rgba(16, 12, 13, 0.88) 0%, rgba(10, 10, 10, 0.94) 100%);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border: 1px solid rgba(212, 175, 55, 0.24);
     box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(246, 231, 193, 0.08);
-    transition: border-color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-      background 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: border-color 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .royal-card:hover,
@@ -264,7 +262,7 @@
 
   /* ── Vintage Glows / Shadows ── */
   .text-glow-gold {
-    text-shadow: 0 0 12px rgba(212, 175, 55, 0.45), 0 0 24px rgba(212, 175, 55, 0.18);
+    text-shadow: 0 2px 22px rgba(212, 175, 55, 0.28);
   }
 
   .shadow-glow-gold {
@@ -341,6 +339,11 @@
 
 .animate-marquee-right {
   animation: marqueeRight 30s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-ribbon {
+  animation: marqueeLeft 24s linear infinite;
   will-change: transform;
 }
 
