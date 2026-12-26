@@ -19,6 +19,7 @@ import Certifications from './components/Certifications';
 import Contact from './components/Contact';
 import RecruiterModal from './components/RecruiterModal';
 import RoyalCursor from './components/ui/RoyalCursor';
+import KineticRibbon from './components/ui/KineticRibbon';
 import { SectionDivider } from './components/ui/RoyalPrimitives';
 import { soundEngine } from './utils/soundEngine';
 
@@ -64,11 +65,10 @@ export default function App() {
     if (!interactiveReady) return;
 
     lenisInstance = new Lenis({
-      duration: 1.55,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.082,
       smoothWheel: true,
-      wheelMultiplier: 0.92,
-      touchMultiplier: 1.4,
+      wheelMultiplier: 0.96,
+      touchMultiplier: 1.35,
     });
 
     function onLenisTick(time) {
@@ -123,7 +123,7 @@ export default function App() {
           endTrigger: '#projects',
           start: 'top top',
           end: 'top top',
-          scrub: 0.7,
+          scrub: 0.45,
           invalidateOnRefresh: true,
           onEnter: () => {
             canvasState.blend = 0;
@@ -164,7 +164,7 @@ export default function App() {
           endTrigger: '#contact',
           start: 'top bottom',
           end: 'bottom bottom',
-          scrub: 0.7,
+          scrub: 0.45,
           invalidateOnRefresh: true,
           onEnter: () => {
             canvasState.blend = 1;
@@ -261,11 +261,7 @@ export default function App() {
             </div>
           </div>
           <Certifications />
-          <div className="px-6 sm:px-10 lg:pl-0 lg:pr-12 xl:pr-20">
-            <div className="lg:w-[50%] lg:max-w-[600px] xl:max-w-[640px] ml-auto">
-              <SectionDivider numeral="VII" />
-            </div>
-          </div>
+          <KineticRibbon />
           <Contact onOpenRecruiter={() => setRecruiterOpen(true)} />
         </main>
 
