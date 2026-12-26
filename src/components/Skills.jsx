@@ -164,11 +164,11 @@ export default function Skills() {
         </div>
 
         {/* Clean Underline Tab Bar + Live Inspection Readout */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[var(--color-gold)]/28">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[var(--color-gold)]/28">
           <div
             role="tablist"
             aria-label="Filter engineering stack by layer"
-            className="flex items-center gap-5 overflow-x-auto max-w-full whitespace-nowrap"
+            className="flex flex-wrap items-center gap-x-5 gap-y-2"
           >
             {TABS.map((tab) => {
               const active = activeTab === tab;
@@ -179,7 +179,7 @@ export default function Skills() {
                   aria-selected={active}
                   type="button"
                   onClick={() => setActiveTab(tab)}
-                  className={`relative pb-2 -mb-[13px] font-mono text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.16em] transition-colors duration-300 cursor-pointer ${
+                  className={`relative pb-3 font-mono text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.16em] whitespace-nowrap transition-colors duration-300 cursor-pointer ${
                     active
                       ? 'text-[var(--color-gold)]'
                       : 'text-[var(--color-stone)]/75 hover:text-[var(--color-parchment)]'
@@ -190,7 +190,7 @@ export default function Skills() {
                     <motion.span
                       layoutId="skills-active-underline"
                       transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                      className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[var(--color-gold)] shadow-[0_0_10px_rgba(212,175,55,0.55)]"
+                      className="absolute bottom-[-1px] left-0 right-0 h-[1.5px] bg-[var(--color-gold)] shadow-[0_0_10px_rgba(212,175,55,0.55)]"
                     />
                   )}
                 </button>
@@ -198,7 +198,7 @@ export default function Skills() {
             })}
           </div>
 
-          <div className="font-mono text-[10px] tracking-[0.14em] uppercase min-h-[1rem] text-[var(--color-stone)]/80 truncate">
+          <div className="pb-3 font-mono text-[10px] tracking-[0.14em] uppercase min-h-[1rem] text-[var(--color-stone)]/80 truncate">
             {hoveredTech ? (
               <span>
                 <strong className="text-[var(--color-gold)]">{hoveredTech.name}</strong>
