@@ -1,11 +1,21 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useRef, useState } from 'react';
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { Briefcase, Calendar, MapPin, ChevronDown, Sparkles } from 'lucide-react';
 import { experienceData, currentlyExploring } from '../data/experience';
 import { RoyalChip, SectionHeader } from './ui/RoyalPrimitives';
 
 export default function Experience() {
   const [expandedIdx, setExpandedIdx] = useState(0);
+  const timelineRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 72%', 'end 68%'],
+  });
+  const spineScale = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 26,
+    restDelta: 0.001,
+  });
 
   return (
     <section
@@ -39,9 +49,12 @@ export default function Experience() {
           className="mb-14"
         />
 
-        {/* Right-aligned Royal Vertical Timeline */}
-        <div className="relative border-r border-[var(--color-gold)]/25 pr-5 sm:pr-9 space-y-6">
-          <div className="absolute top-0 right-0 translate-x-[1px] w-[2px] h-full bg-gradient-to-b from-[var(--color-gold)] via-[var(--color-burgundy-bright)] to-transparent opacity-75 pointer-events-none" />
+        {/* Right-aligned Royal Vertical Timeline with Live Scroll-Driven Spine */}
+        <div ref={timelineRef} className="relative border-r border-[var(--color-gold)]/18 pr-5 sm:pr-9 space-y-6">
+          <motion.div
+            style={{ scaleY: spineScale }}
+            className="absolute top-0 right-0 translate-x-[1px] origin-top w-[2px] h-full bg-gradient-to-b from-[var(--color-gold)] via-[var(--color-gold)]/85 to-[var(--color-burgundy-bright)] shadow-[0_0_12px_rgba(212,175,55,0.45)] pointer-events-none will-change-transform"
+          />
 
           {experienceData.map((exp, idx) => {
             const isExpanded = expandedIdx === idx;
