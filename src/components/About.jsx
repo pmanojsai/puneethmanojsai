@@ -9,8 +9,8 @@ export default function About({ onOpenRecruiter }) {
   const stats = [
     { value: '7.9', label: "CGPA · CSIT '27" },
     { value: '01', label: 'Patent Filed' },
-    { value: '30+', label: 'Events & Talks' },
-    { value: '05+', label: 'Eng & Lead Roles' },
+    { value: '01', label: 'Paper Published' },
+    { value: '05', label: 'Eng & Lead Roles' },
   ];
 
   const pillars = [
@@ -18,25 +18,25 @@ export default function About({ onOpenRecruiter }) {
       icon: <Award size={17} className="text-[var(--color-gold)]" />,
       tag: 'Patent',
       title: 'Ojas Raksha · DPDP Vault',
-      desc: 'Patent-filed healthcare consent architecture built on Solidity, AWS KMS & IPFS.',
+      desc: 'Provisional patent & Dec 2026 published paper on Solidity, AWS KMS, AES-256 & IPFS.',
     },
     {
       icon: <Cpu size={17} className="text-[var(--color-gold)]" />,
-      tag: 'AI Fellow',
+      tag: 'AI & Mobile',
       title: 'Good Health 24/7 (MedPilot)',
-      desc: 'Engineering open-source AI medical query workflows and frontend systems.',
+      desc: 'Building React Native mobile features and engineering workflows for healthcare AI.',
     },
     {
       icon: <Users size={17} className="text-[var(--color-gold)]" />,
       tag: 'Leadership',
       title: 'Algorand & IEEE Web Master',
-      desc: 'Mentoring student builders and shipping official international conference portals.',
+      desc: 'Mentored a 10-member Web3 team and cut IEEE site load times by 50% with CI/CD.',
     },
     {
       icon: <ShieldCheck size={17} className="text-[var(--color-gold)]" />,
       tag: 'Certified',
-      title: 'AWS & MongoDB Certified',
-      desc: 'Verified Cloud Practitioner & Associate Developer with security-first rigor.',
+      title: 'AWS SAA, CCP & MongoDB',
+      desc: 'AWS Solutions Architect – Associate, Cloud Practitioner & MongoDB Associate Developer.',
     },
   ];
 
@@ -92,10 +92,11 @@ export default function About({ onOpenRecruiter }) {
             I&apos;m a B.Tech CSIT undergraduate at{' '}
             <span className="text-[var(--color-parchment)] font-medium">KL University</span>{' '}
             (Class of 2027), Open Source AI Fellow at{' '}
-            <span className="text-[var(--color-parchment)] font-medium">Good Health 24/7 (MedPilot)</span>,
-            and former Frontend Developer at{' '}
-            <span className="text-[var(--color-parchment)] font-medium">Udhi Technologies</span>—focused on
-            shipping fast, secure, and thoughtful software across Web, Cloud, and Web3.
+            <span className="text-[var(--color-parchment)] font-medium">Good Health 24/7 (MedPilot)</span>{' '}
+            building with <span className="text-[var(--color-parchment)] font-medium">React Native</span>,
+            and former Frontend Developer Intern at{' '}
+            <span className="text-[var(--color-parchment)] font-medium">Udhi Technologies</span> (UK remote)—shipping
+            fast, secure, and thoughtful software across Web, Mobile, Cloud, AI, and Web3.
           </p>
         </KineticText>
 

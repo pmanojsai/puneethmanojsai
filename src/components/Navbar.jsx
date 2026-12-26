@@ -22,7 +22,7 @@ const NAV_ITEMS = [
   { name: 'About', num: '02', href: '#about', id: 'about', desc: 'Bio, metrics & core pillars' },
   { name: 'Skills', num: '03', href: '#skills', id: 'skills', desc: '4-layer Engineering Blueprints' },
   { name: 'Projects', num: '04', href: '#projects', id: 'projects', desc: 'Ojas Raksha, Verdict AI & portals' },
-  { name: 'Awards', num: '05', href: '#awards', id: 'awards', desc: 'Patent & IEEE honours' },
+  { name: 'Awards', num: '05', href: '#awards', id: 'awards', desc: 'Patent, published paper & IEEE honours' },
   { name: 'Experience', num: '06', href: '#experience', id: 'experience', desc: 'MedPilot, Udhi Tech & leadership' },
   { name: 'Certifications', num: '07', href: '#certifications', id: 'certifications', desc: 'AWS, MongoDB & Salesforce' },
   { name: 'Contact', num: '08', href: '#contact', id: 'contact', desc: 'Direct channels & resume' },
@@ -35,7 +35,7 @@ const PRIMARY_LINKS = [
   { name: 'Experience', href: '#experience', id: 'experience' },
 ];
 
-const EMAIL = 'puneethmanojsai@gmail.com';
+const EMAIL = '2320090028csit@gmail.com';
 
 export default function Navbar({ onOpenRecruiter, revealed = true }) {
   const [mobileOpen, setMobileOpen] = useState(false);

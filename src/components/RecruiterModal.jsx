@@ -54,7 +54,7 @@ export default function RecruiterModal({ isOpen, onClose }) {
               Puneeth Manoj Sai
             </h3>
             <p className="text-xs font-mono tracking-wider text-[var(--color-gold)] mb-6 uppercase">
-              Full Stack MERN · Web3 Architect · Applied AI
+              Full Stack · React Native · Web3 · Applied AI
             </p>
 
             <div className="space-y-3 mb-6 text-xs font-sans">
@@ -68,7 +68,7 @@ export default function RecruiterModal({ isOpen, onClose }) {
                     Open Source AI Fellow at Good Health 24/7 (MedPilot)
                   </span>
                   <span className="text-[var(--color-stone)] block text-[11px] font-mono mt-0.5">
-                    2026 – Present · Remote · Prev: Frontend Developer at Udhi Technologies (Aug 31 – Nov 1, 2026)
+                    Jul 2026 – Present · Remote · React Native &amp; AI · Prev: Udhi Technologies (Aug – Nov 2026, UK Remote)
                   </span>
                 </div>
               </div>
@@ -80,7 +80,7 @@ export default function RecruiterModal({ isOpen, onClose }) {
                     Core Tech Stack
                   </span>
                   <div className="flex flex-wrap gap-1.5 mt-1.5">
-                    {['React.js', 'Next.js', 'TypeScript', 'Node.js', 'Python', 'Solidity', 'AWS'].map(
+                    {['React.js', 'Next.js', 'React Native', 'TypeScript', 'Node.js', 'Spring Boot', 'Python', 'Solidity', 'AWS SAA'].map(
                       (s) => (
                         <span
                           key={s}
@@ -104,7 +104,7 @@ export default function RecruiterModal({ isOpen, onClose }) {
                     KL University — B.Tech CSIT
                   </span>
                   <span className="text-[var(--color-stone)] block text-[11px] font-mono mt-0.5">
-                    Class of 2027 · CGPA 7.9 · Provisional Patent Filed
+                    Class of 2027 · CGPA 7.9 · Provisional Patent &amp; Published Paper (2026)
                   </span>
                 </div>
               </div>
@@ -122,7 +122,7 @@ export default function RecruiterModal({ isOpen, onClose }) {
                 </span>
               </RoyalButton>
 
-              <RoyalButton href="mailto:puneethmanojsai@gmail.com" variant="secondary">
+              <RoyalButton href="mailto:2320090028csit@gmail.com" variant="secondary">
                 <span className="inline-flex items-center gap-2">
                   <Mail size={13} />
                   <span>Email</span>

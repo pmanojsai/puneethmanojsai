@@ -9,7 +9,7 @@ import {
 } from './ui/RoyalPrimitives';
 import { soundEngine } from '../utils/soundEngine';
 
-const EMAIL = 'puneethmanojsai@gmail.com';
+const EMAIL = '2320090028csit@gmail.com';
 
 export default function Contact({ onOpenRecruiter }) {
   const [copied, setCopied] = useState(false);
@@ -58,7 +58,7 @@ export default function Contact({ onOpenRecruiter }) {
   return (
     <section
       id="contact"
-      className="relative min-h-screen w-full flex flex-col justify-between px-6 sm:px-10 lg:pl-0 lg:pr-12 xl:pr-20 pt-44 sm:pt-48 pb-12 lg:pt-24 overflow-hidden"
+      className="relative min-h-screen w-full flex flex-col justify-between px-6 sm:px-10 lg:pl-0 lg:pr-12 xl:pr-20 pt-44 sm:pt-48 pb-12 lg:pt-32 overflow-hidden"
     >
       <div
         aria-hidden="true"
@@ -200,7 +200,7 @@ export default function Contact({ onOpenRecruiter }) {
         </div>
 
         <p className="text-[11px] font-mono tracking-widest text-[var(--color-stone)] uppercase">
-          Hyderabad, IN · Full Stack × Web3 × Applied AI
+          17.3850&deg; N &middot; 78.4867&deg; E &middot; IST &middot; Hyderabad, IN
         </p>
       </footer>
     </section>
