@@ -11,11 +11,11 @@ export const projectsData = [
     problem: "Traditional healthcare systems suffer from fragmented data access, centralized security risks, and a lack of patient consent tracking compliant with modern privacy regulations like DPDP.",
     solution: "Ojas Raksha combines React, Node.js, Solidity smart contracts, and decentralized IPFS storage to enforce role-based access control, cryptographic key management, and tamper-evident audit logs.",
     engineeringHighlights: [
-      "Provisional patent filed for healthcare consent & decentralized audit architecture",
+      "Provisional Patent Filed (2026) & Published International Conference Research Paper (Dec 2026)",
       "DPDP (Digital Personal Data Protection) compliant consent revocation & access grant workflows",
-      "AES-256 data encryption with AWS KMS key management for sensitive medical records",
-      "Decentralized IPFS integration with Solidity smart contract authorization hooks",
-      "Role-based access controls supporting Patients, Doctors, Hospitals, and Auditors"
+      "AES-256 envelope encryption with unique DEKs per record and AWS KMS key management",
+      "Wallet-signature & nonce-based auth with Solidity grantConsent(), revokeConsent(), and verifyAccess()",
+      "10+ role-based dashboards supporting Patients, Doctors, Hospitals, and Admins"
     ],
     tech: ["React.js", "Node.js", "Express.js", "Solidity", "IPFS", "MongoDB", "AES-256", "AWS KMS"],
     architectureDiagram: {
@@ -104,7 +104,7 @@ export const projectsData = [
     problem: "The student branch required a centralized, high-concurrency platform to manage event registrations, announce symposiums, and maintain brand identity.",
     solution: "Designed and deployed a responsive React & Tailwind website with GitHub Actions CI/CD workflows and automated registration management.",
     engineeringHighlights: [
-      "Supporting 500+ student branch members and 50+ technical events (including Rampage 2.6)",
+      "Supporting 800+ user interactions across event registrations and technical symposiums",
       "Dynamic event logbook and automated registration management",
       "CI/CD deployment via GitHub Actions & Vercel edge network",
       "Responsive design with accessibility focus"

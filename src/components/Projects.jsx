@@ -117,7 +117,7 @@ export default function Projects() {
                       />
                       <div
                         aria-hidden="true"
-                        className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/30 to-black/85"
+                        className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/58 to-black/88"
                       />
 
                       <span className="relative z-10 font-display text-xl lg:text-2xl text-[var(--color-gold)]/80 group-hover/slit:text-[var(--color-gold)] transition-colors">
