@@ -15,7 +15,7 @@ export function KineticHeading({
   as = 'h2',
   className = '',
   primaryClassName = 'text-[var(--color-parchment)]',
-  accentClassName = 'font-editorial font-semibold italic text-[#E8B154] text-[1.16em] tracking-[-0.015em]',
+  accentClassName = 'font-editorial font-semibold italic text-[#E6BE60] text-[1.1em] tracking-[-0.012em]',
   inline = false,
 }) {
   const containerRef = useRef(null);
@@ -29,11 +29,11 @@ export function KineticHeading({
   const smoothProgress = useSpring(scrollYProgress, SCROLL_SPRING);
   const dir = align === 'left' ? 1 : -1;
 
-  // Silky opposing horizontal + gentle vertical parallax while scrolling
-  const primaryX = useTransform(smoothProgress, [0, 1], [12 * dir, -12 * dir]);
-  const accentX = useTransform(smoothProgress, [0, 1], [-10 * dir, 10 * dir]);
-  const primaryY = useTransform(smoothProgress, [0, 1], [7, -7]);
-  const accentY = useTransform(smoothProgress, [0, 1], [12, -12]);
+  // Subtle cohesive parallax (never pulls inline words awkwardly apart)
+  const primaryX = useTransform(smoothProgress, [0, 1], [4 * dir, -4 * dir]);
+  const accentX = useTransform(smoothProgress, [0, 1], [-4 * dir, 4 * dir]);
+  const primaryY = useTransform(smoothProgress, [0, 1], [5, -5]);
+  const accentY = useTransform(smoothProgress, [0, 1], [7, -7]);
 
   const Tag = as;
 
@@ -50,12 +50,9 @@ export function KineticHeading({
             {primary}
           </motion.span>
           {inline && accent && (
-            <>
-              {' '}
-              <motion.span style={{ x: accentX, y: accentY }} className={`inline-block ${accentClassName}`}>
-                {accent}
-              </motion.span>
-            </>
+            <motion.span style={{ x: accentX, y: accentY }} className={`inline-block ml-2 ${accentClassName}`}>
+              {accent}
+            </motion.span>
           )}
         </motion.span>
       </span>
