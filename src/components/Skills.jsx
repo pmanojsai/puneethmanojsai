@@ -64,29 +64,29 @@ const BLUEPRINT_LAYERS = [
   },
 ];
 
+const TOTAL_TOOLS = BLUEPRINT_LAYERS.reduce((sum, l) => sum + l.items.length, 0);
 const TABS = ['All', 'Frontend', 'Backend', 'Cloud & Sec', 'Web3 & AI'];
 
-function TechPill({ tech, hoveredTech, onHover }) {
+function TechToken({ tech, hoveredTech, onHover }) {
   const isFocused = hoveredTech?.id === tech.id;
   return (
     <motion.div
-      whileHover={{ y: -2, scale: 1.03 }}
-      transition={{ type: 'spring', stiffness: 420, damping: 26 }}
+      whileHover={{ y: -1.5 }}
+      transition={{ duration: 0.25, ease: SILK_EASE }}
       onMouseEnter={() => onHover(tech)}
       onMouseLeave={() => onHover(null)}
-      className={`group/tech inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full border transition-colors duration-300 cursor-default select-none flex-shrink-0 ${
+      className={`group/tech relative inline-flex items-center gap-2.5 px-3.5 py-2 border-b transition-colors duration-300 cursor-default select-none flex-shrink-0 ${
         isFocused
-          ? 'bg-[var(--color-burgundy)]/65 border-[var(--color-gold)]/70 shadow-[0_0_20px_rgba(212,175,55,0.2)]'
-          : 'bg-[#110D0E]/75 border-white/10 hover:border-[var(--color-gold)]/55'
+          ? 'border-[var(--color-gold)] bg-[#230B11]/70'
+          : 'border-white/[0.1] bg-white/[0.025] hover:border-[var(--color-gold)]/70 hover:bg-[#190C10]/60'
       }`}
     >
-      <TechLogo id={tech.id} className="w-[18px] h-[18px]" />
-
+      <TechLogo id={tech.id} className="w-[17px] h-[17px]" />
       <span
-        className={`font-sans text-xs sm:text-[13px] font-semibold tracking-wide whitespace-nowrap transition-colors duration-300 ${
+        className={`font-sans text-xs sm:text-[13px] font-medium tracking-[-0.005em] whitespace-nowrap transition-colors duration-300 ${
           isFocused
             ? 'text-[var(--color-parchment-light)]'
-            : 'text-[var(--color-parchment)]/85 group-hover/tech:text-[var(--color-parchment-light)]'
+            : 'text-[var(--color-parchment)]/82 group-hover/tech:text-[var(--color-parchment-light)]'
         }`}
       >
         {tech.name}
@@ -109,41 +109,43 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="relative min-h-screen w-full flex flex-col justify-end lg:justify-center px-6 sm:px-10 lg:pl-0 lg:pr-12 xl:pr-20 pt-44 sm:pt-48 pb-20 lg:py-24 overflow-hidden"
+      className="relative min-h-screen w-full flex flex-col justify-center px-6 sm:px-10 lg:pl-0 lg:pr-12 xl:pr-20 pt-28 sm:pt-32 pb-14 lg:py-24 overflow-hidden"
     >
-      {/* Desktop: Transparent left gradient so 3D character is NEVER cut or occluded */}
+      {/* Clean gradient keeping 3D portrait unobstructed on the left */}
       <div
         aria-hidden="true"
         className="hidden lg:block absolute inset-0 pointer-events-none -z-10"
         style={{
           background:
-            'linear-gradient(90deg, transparent 0%, transparent 40%, rgba(10,10,10,0.48) 55%, rgba(10,10,10,0.86) 100%)',
+            'linear-gradient(90deg, transparent 0%, transparent 40%, rgba(10,10,10,0.48) 56%, rgba(10,10,10,0.9) 100%)',
         }}
       />
-
-      {/* Mobile: Keep upper character turnaround visible behind blueprints */}
       <div
         aria-hidden="true"
         className="lg:hidden absolute inset-0 pointer-events-none -z-10"
         style={{
           background:
-            'linear-gradient(180deg, rgba(10,10,10,0.05) 0%, rgba(10,10,10,0.45) 34%, rgba(10,10,10,0.78) 100%)',
+            'linear-gradient(180deg, rgba(10,10,10,0.06) 0%, rgba(10,10,10,0.48) 34%, rgba(10,10,10,0.88) 100%)',
         }}
       />
 
-      {/* Right ~56-60% Column leaving ~40-50% padding/canvas clear on the left */}
       <motion.div
-        initial={{ opacity: 0, y: 24 }}
+        initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.12 }}
-        transition={{ duration: 0.85, ease: SILK_EASE }}
-        className="w-full lg:w-[58%] lg:max-w-[740px] ml-auto relative z-10"
+        viewport={{ once: true, amount: 0.14 }}
+        transition={{ duration: 0.78, ease: SILK_EASE }}
+        className="w-full lg:w-[56%] lg:max-w-[740px] xl:max-w-[780px] ml-auto relative z-10"
       >
-        {/* Header */}
-        <div className="mb-6">
-          <div className="flex items-center gap-3 mb-2.5">
-            <span className="h-[1px] w-6 bg-[var(--color-gold)]/70" />
-            <span className="eyebrow">02 · Engineering Blueprints</span>
+        {/* Crisp Editorial Header */}
+        <div className="mb-5">
+          <div className="flex items-center justify-between gap-4 mb-2">
+            <div className="flex items-center gap-3">
+              <span className="h-[1px] w-6 bg-[var(--color-gold)]/75" />
+              <span className="eyebrow">Vol. II · Technical Stack</span>
+            </div>
+            <span className="hidden sm:inline font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--color-gold)] tabular-nums">
+              {TOTAL_TOOLS} Technologies &middot; 04 Layers
+            </span>
           </div>
 
           <KineticHeading
@@ -151,100 +153,95 @@ export default function Skills() {
             accent="Blueprints"
             inline
             align="left"
-            className="font-display text-3xl sm:text-4xl xl:text-[3.1rem] leading-[0.95] tracking-[-0.025em] mb-2.5"
+            className="font-display font-semibold text-3xl sm:text-[2.6rem] xl:text-[3rem] leading-[1.02] tracking-[-0.03em] mb-2"
           />
 
-          <KineticText parallax={8}>
-            <p className="body-sm sm:body-md text-[var(--color-stone)] max-w-xl">
-              Four layered architecture stacks powering production interfaces, APIs, cloud security, Web3 &amp; AI.
+          <KineticText parallax={5}>
+            <p className="font-editorial italic text-base sm:text-lg text-[var(--color-parchment)]/78 leading-snug">
+              Layered production stacks across web, mobile, backend APIs, cloud security, Web3 &amp; applied AI.
             </p>
           </KineticText>
         </div>
 
-        {/* Single-Row Segmented Filter Capsule */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-white/10">
-          <div className="overflow-x-auto max-w-full">
-            <div
-              role="tablist"
-              aria-label="Filter engineering stack by layer"
-              className="inline-flex flex-nowrap items-center gap-1 p-1 rounded-full border border-white/12 bg-[#120D0E]/90 backdrop-blur-md whitespace-nowrap"
-            >
-              {TABS.map((tab) => {
-                const active = activeTab === tab;
-                return (
-                  <button
-                    key={tab}
-                    role="tab"
-                    aria-selected={active}
-                    type="button"
-                    onClick={() => setActiveTab(tab)}
-                    className={`relative px-3.5 py-1.5 rounded-full text-xs font-sans font-semibold tracking-wide transition-colors duration-300 cursor-pointer ${
-                      active
-                        ? 'text-[var(--color-parchment-light)]'
-                        : 'text-[var(--color-stone)] hover:text-[var(--color-parchment)]'
-                    }`}
-                  >
-                    {active && (
-                      <motion.span
-                        layoutId="skills-active-pill"
-                        transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                        className="absolute inset-0 rounded-full bg-gradient-to-b from-[#681123] to-[#420915] border border-[var(--color-gold)]/55 shadow-[0_0_16px_rgba(212,175,55,0.22)]"
-                      />
-                    )}
-                    <span className="relative z-10">{tab}</span>
-                  </button>
-                );
-              })}
-            </div>
+        {/* Clean Underline Tab Bar + Live Inspection Readout */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[var(--color-gold)]/28">
+          <div
+            role="tablist"
+            aria-label="Filter engineering stack by layer"
+            className="flex items-center gap-5 overflow-x-auto max-w-full whitespace-nowrap"
+          >
+            {TABS.map((tab) => {
+              const active = activeTab === tab;
+              return (
+                <button
+                  key={tab}
+                  role="tab"
+                  aria-selected={active}
+                  type="button"
+                  onClick={() => setActiveTab(tab)}
+                  className={`relative pb-2 -mb-[13px] font-mono text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.16em] transition-colors duration-300 cursor-pointer ${
+                    active
+                      ? 'text-[var(--color-gold)]'
+                      : 'text-[var(--color-stone)]/75 hover:text-[var(--color-parchment)]'
+                  }`}
+                >
+                  <span>{tab}</span>
+                  {active && (
+                    <motion.span
+                      layoutId="skills-active-underline"
+                      transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                      className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[var(--color-gold)] shadow-[0_0_10px_rgba(212,175,55,0.55)]"
+                    />
+                  )}
+                </button>
+              );
+            })}
           </div>
 
-          <span className="text-xs font-sans text-[var(--color-stone)] min-h-[1.25rem]">
+          <div className="font-mono text-[10px] tracking-[0.14em] uppercase min-h-[1rem] text-[var(--color-stone)]/80 truncate">
             {hoveredTech ? (
-              <>
-                <span className="text-[var(--color-gold)] font-semibold">{hoveredTech.name}</span>
-                <span className="mx-1.5 text-white/25">·</span>
+              <span>
+                <strong className="text-[var(--color-gold)]">{hoveredTech.name}</strong>
+                <span className="mx-2 text-[var(--color-gold)]/45">/</span>
                 <span className="text-[var(--color-parchment)]/90">{hoveredTech.detail}</span>
-              </>
-            ) : (
-              <span className="text-[11px] uppercase tracking-wider text-[var(--color-gold)]/80">
-                Hover to pause &amp; inspect
               </span>
+            ) : (
+              <span>Hover any tool to inspect</span>
             )}
-          </span>
+          </div>
         </div>
 
-        {/* Smoothly Animated Blueprint Layers */}
-        <div className="divide-y divide-white/[0.08]">
+        {/* Compact Architectural Layer Rows — All 4 Fit Cleanly in 800px Viewport */}
+        <div className="divide-y divide-white/[0.08] border-b border-white/[0.08]">
           <AnimatePresence mode="popLayout">
             {visibleLayers.map((layer, layerIdx) => (
               <motion.div
                 layout
                 key={layer.id}
-                initial={{ opacity: 0, x: 24 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -16 }}
-                transition={{ duration: 0.55, delay: layerIdx * 0.06, ease: SILK_EASE }}
-                className="py-5 sm:py-6"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.42, delay: layerIdx * 0.04, ease: SILK_EASE }}
+                className="py-3.5 sm:py-4"
               >
-                <div className="flex items-center justify-between gap-4 mb-3.5">
-                  <div className="flex items-center gap-2.5">
-                    <span className="text-xs font-sans font-semibold tracking-[0.18em] text-[var(--color-gold)]">
-                      {layer.index}
+                <div className="flex items-baseline justify-between gap-4 mb-2.5">
+                  <div className="flex items-baseline gap-3">
+                    <span className="font-mono text-[11px] tracking-[0.14em] text-[var(--color-gold)] tabular-nums">
+                      /{layer.index}
                     </span>
-                    <h3 className="font-sans text-base sm:text-lg font-semibold text-[var(--color-parchment)]">
+                    <h3 className="font-display font-semibold text-base sm:text-[1.1rem] tracking-[-0.015em] text-[var(--color-parchment)]">
                       {layer.title}
                     </h3>
                   </div>
-                  <span className="text-[11px] font-sans uppercase tracking-widest text-[var(--color-stone)]/80">
-                    {layer.items.length} Tools
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--color-stone)]/65 tabular-nums">
+                    0{layer.items.length} Tools
                   </span>
                 </div>
 
                 {isFiltered ? (
-                  /* Static Clean Wrap Grid when a specific layer tab is selected */
-                  <div className="flex flex-wrap gap-2.5 pt-1">
+                  <div className="flex flex-wrap gap-2 pt-0.5">
                     {layer.items.map((tech) => (
-                      <TechPill
+                      <TechToken
                         key={tech.id}
                         tech={tech}
                         hoveredTech={hoveredTech}
@@ -253,25 +250,24 @@ export default function Skills() {
                     ))}
                   </div>
                 ) : (
-                  /* Silky Smooth Alternating Infinite Marquee Track in 'All' view (pauses on hover) */
                   <div
-                    className="marquee-track relative w-full overflow-hidden py-1"
+                    className="marquee-track relative w-full overflow-hidden py-0.5"
                     style={{
                       maskImage:
-                        'linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)',
+                        'linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%)',
                       WebkitMaskImage:
-                        'linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)',
+                        'linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%)',
                     }}
                   >
                     <div
-                      className={`flex items-center gap-3 w-max ${
+                      className={`flex items-center gap-2.5 w-max ${
                         layer.direction === 'left'
                           ? 'animate-marquee-left'
                           : 'animate-marquee-right'
                       }`}
                     >
                       {[...layer.items, ...layer.items].map((tech, dupIdx) => (
-                        <TechPill
+                        <TechToken
                           key={`${tech.id}-${dupIdx}`}
                           tech={tech}
                           hoveredTech={hoveredTech}
