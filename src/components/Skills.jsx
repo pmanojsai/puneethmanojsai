@@ -9,11 +9,12 @@ const BLUEPRINT_LAYERS = [
   {
     id: 'Frontend',
     index: '01',
-    title: 'Interface & Motion',
+    title: 'Frontend & Mobile',
     direction: 'left',
     items: [
       { id: 'react', name: 'React.js', detail: 'Ojas Raksha · Udhi Tech · IEEE' },
       { id: 'nextjs', name: 'Next.js', detail: 'SSR · Production Web Apps' },
+      { id: 'reactnative', name: 'React Native', detail: 'MedPilot Cross-Platform Mobile' },
       { id: 'typescript', name: 'TypeScript', detail: 'Type-safe UI & API Contracts' },
       { id: 'tailwind', name: 'Tailwind CSS', detail: 'Design Tokens & Responsive UI' },
       { id: 'framer', name: 'Motion & GSAP', detail: 'Choreographed Scroll & 3D' },
@@ -27,11 +28,12 @@ const BLUEPRINT_LAYERS = [
     items: [
       { id: 'nodejs', name: 'Node.js', detail: 'Event-Driven Microservices' },
       { id: 'express', name: 'Express.js', detail: 'RBAC & Consent Gateways' },
-      { id: 'python', name: 'Python', detail: 'AI Pipelines & Automation' },
+      { id: 'springboot', name: 'Spring Boot', detail: 'Java Backend & REST APIs' },
+      { id: 'python', name: 'Python', detail: 'AI Pipelines & Flask' },
       { id: 'fastapi', name: 'FastAPI', detail: 'Verdict Claim Verification API' },
-      { id: 'java', name: 'Java', detail: 'Spring MVC · Core Algorithms' },
+      { id: 'java', name: 'Java', detail: 'DSA · CodeChef 2-Star · LC 100+' },
       { id: 'mongodb', name: 'MongoDB', detail: 'Certified Associate Developer' },
-      { id: 'postgresql', name: 'PostgreSQL', detail: 'High-Concurrency Registries' },
+      { id: 'postgresql', name: 'PostgreSQL', detail: 'Relational SQL Databases' },
     ],
   },
   {
@@ -40,11 +42,11 @@ const BLUEPRINT_LAYERS = [
     title: 'Cloud, DevOps & Security',
     direction: 'left',
     items: [
-      { id: 'aws', name: 'AWS Cloud', detail: 'Certified · KMS & EC2' },
+      { id: 'aws', name: 'AWS Cloud', detail: 'Solutions Architect – Associate · KMS' },
       { id: 'docker', name: 'Docker', detail: 'Containerized Deployments' },
       { id: 'cicd', name: 'GitHub CI/CD', detail: 'Automated Build & Release' },
       { id: 'vercel', name: 'Vercel Edge', detail: 'Production Hosting & Preview' },
-      { id: 'security', name: 'DPDP / OWASP', detail: 'AES-256 · JWT & Audits' },
+      { id: 'security', name: 'DPDP / OWASP', detail: 'AES-256 · Applied Cryptography' },
     ],
   },
   {
@@ -54,9 +56,10 @@ const BLUEPRINT_LAYERS = [
     direction: 'right',
     items: [
       { id: 'solidity', name: 'Solidity', detail: 'Auditable Consent Contracts' },
-      { id: 'algorand', name: 'Algorand SDK', detail: 'Tech Lead · DApp Mentoring' },
-      { id: 'ipfs', name: 'IPFS', detail: 'Encrypted Decentralized Files' },
-      { id: 'ai', name: 'Applied AI', detail: 'Verdict Debate · FAISS · MedPilot' },
+      { id: 'algorand', name: 'Algorand SDK', detail: 'Tech Lead · 10-Member Team' },
+      { id: 'ipfs', name: 'IPFS', detail: 'Encrypted Decentralized Storage' },
+      { id: 'ethers', name: 'Ethers.js', detail: 'Wallet-Signature Auth & Web3.js' },
+      { id: 'ai', name: 'Applied AI', detail: 'Verdict · OpenAI API · NLP · MedPilot' },
     ],
   },
 ];

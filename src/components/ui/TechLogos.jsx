@@ -6,6 +6,12 @@
 const ALIAS_MAP = {
   react: 'react',
   'react.js': 'react',
+  reactnative: 'react',
+  'react native': 'react',
+  springboot: 'springboot',
+  'spring boot': 'springboot',
+  ethers: 'solidity',
+  'ethers.js': 'solidity',
   nextjs: 'nextjs',
   'next.js': 'nextjs',
   typescript: 'typescript',
@@ -161,6 +167,15 @@ export default function TechLogo({ id, className = 'w-[18px] h-[18px]' }) {
           <path d="M8.2 13.5H21.6V19.2C21.6 22.8 18.8 25.3 14.9 25.3C11 25.3 8.2 22.8 8.2 19.2V13.5Z" fill="#5382A1" />
           <path d="M21.6 15H24C25.5 15 26.4 16.1 26.4 17.5C26.4 19 25.3 20 23.8 20H21.6" stroke="#5382A1" strokeWidth="2" strokeLinecap="round" />
           <path d="M6.8 27.6H23.2" stroke="#E76F00" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'springboot':
+      return (
+        <svg viewBox="0 0 32 32" fill="none" className={common} aria-hidden="true">
+          <path d="M24.2 7.5C21.6 4.8 17.6 4.1 13.6 5.2C8.4 6.6 5 11.4 5.2 16.8C5.4 20.6 7.5 23.8 10.8 25.4C15.8 27.8 22.2 25.8 25.1 20.6C27.2 16.7 27.3 10.7 24.2 7.5Z" fill="#6DB33F" />
+          <path d="M10.8 21.8C14.8 20.8 19.2 17.5 22.2 12.2C20.2 18.6 16.4 22.8 10.8 24.2" stroke="#FFFFFF" strokeWidth="1.9" strokeLinecap="round" />
+          <circle cx="22.4" cy="21" r="1.4" fill="#FFFFFF" />
         </svg>
       );
 

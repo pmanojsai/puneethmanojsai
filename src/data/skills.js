@@ -1,32 +1,32 @@
 export const skillsData = [
   {
-    category: "Frontend Engineering",
+    category: "Frontend & Mobile",
     id: "frontend",
-    skills: ["React.js", "Next.js", "TypeScript", "JavaScript", "HTML5", "CSS3", "Tailwind CSS", "Bootstrap"]
+    skills: ["React.js", "Next.js", "React Native", "TypeScript", "JavaScript", "HTML5", "CSS3", "Tailwind CSS"]
   },
   {
-    category: "Backend Architecture",
+    category: "Backend & Software Engineering",
     id: "backend",
-    skills: ["Node.js", "Express.js", "Flask", "REST APIs"]
+    skills: ["Spring Boot", "Node.js", "Express.js", "Flask", "REST APIs", "Microservices", "System Design", "Unit Testing"]
   },
   {
     category: "Databases",
     id: "databases",
-    skills: ["PostgreSQL", "MongoDB", "MySQL", "Firebase"]
+    skills: ["PostgreSQL", "MySQL", "MongoDB", "Firebase"]
   },
   {
     category: "Cloud & DevOps",
     id: "cloud",
-    skills: ["AWS", "Docker", "GitHub Actions", "Vercel", "Netlify"]
+    skills: ["AWS (EC2, S3, Lambda, KMS)", "Docker", "GitHub Actions", "CI/CD", "Vercel", "Netlify", "Render"]
   },
   {
-    category: "AI & Automation",
-    id: "ai",
-    skills: ["OpenAI API", "NLP", "AI Application Development", "Prompt Engineering"]
-  },
-  {
-    category: "Web3 & Blockchain",
+    category: "Security & Blockchain",
     id: "web3",
-    skills: ["Solidity", "Algorand SDK", "IPFS", "Web3.js", "MetaMask"]
+    skills: ["Applied Cryptography", "AES-256", "Solidity", "IPFS", "Ethers.js", "Web3.js", "Algorand SDK"]
+  },
+  {
+    category: "AI & CS Fundamentals",
+    id: "ai",
+    skills: ["OpenAI API", "NLP", "Prompt Engineering", "DSA", "Java", "Python", "CodeChef 2-Star", "LeetCode 100+"]
   }
 ];
