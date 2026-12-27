@@ -116,7 +116,7 @@ export default function Awards() {
   return (
     <section
       id="awards"
-      className="relative min-h-screen w-full flex flex-col justify-center px-6 sm:px-10 lg:pl-0 lg:pr-12 xl:pr-20 pt-28 sm:pt-32 pb-16 lg:py-24 overflow-hidden"
+      className="relative min-h-screen w-full flex flex-col justify-center px-6 sm:px-10 lg:pl-0 lg:pr-12 xl:pr-20 pt-44 sm:pt-48 pb-16 lg:py-24 overflow-hidden"
     >
       {/* Clean gradient keeping the 3D character portrait completely unobstructed on the left */}
       <div
@@ -132,7 +132,7 @@ export default function Awards() {
         className="lg:hidden absolute inset-0 pointer-events-none -z-10"
         style={{
           background:
-            'linear-gradient(180deg, rgba(10,10,10,0.06) 0%, rgba(10,10,10,0.5) 34%, rgba(10,10,10,0.88) 100%)',
+            'linear-gradient(180deg, rgba(10,10,10,0.08) 0%, rgba(10,10,10,0.78) 28%, rgba(10,10,10,0.94) 52%, rgba(10,10,10,0.96) 100%)',
         }}
       />
 
@@ -147,7 +147,7 @@ export default function Awards() {
         <div className="mb-6">
           <div className="flex items-center gap-3 mb-2">
             <span className="h-[1px] w-6 bg-[var(--color-gold)]/75" />
-            <span className="eyebrow">Vol. IV · Accolades</span>
+            <span className="eyebrow">05 · Accolades</span>
           </div>
 
           <KineticHeading
