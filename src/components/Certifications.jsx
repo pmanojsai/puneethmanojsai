@@ -1,25 +1,34 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Award, CheckCircle2 } from 'lucide-react';
+import { Award } from 'lucide-react';
 import { certificationsData } from '../data/certifications';
 import { SectionHeader } from './ui/RoyalPrimitives';
 
 const SILK_EASE = [0.22, 1, 0.36, 1];
 
+const TAB_GROUPS = {
+  All: null,
+  'Cloud & DB': ['Cloud', 'Databases'],
+  Backend: ['Backend'],
+  'AI & Automation': ['AI & Agents', 'AI', 'Automation'],
+};
+
 export default function Certifications() {
   const [selectedCategory, setSelectedCategory] = useState('All');
 
-  const categories = ['All', 'Cloud', 'Databases', 'AI & Agents', 'Backend', 'AI', 'Automation'];
+  const categories = Object.keys(TAB_GROUPS);
 
   const filtered =
     selectedCategory === 'All'
       ? certificationsData
-      : certificationsData.filter((c) => c.category === selectedCategory);
+      : certificationsData.filter((c) =>
+          TAB_GROUPS[selectedCategory]?.includes(c.category)
+        );
 
   return (
     <section
       id="certifications"
-      className="relative min-h-screen w-full flex flex-col justify-center px-6 sm:px-10 lg:pl-0 lg:pr-12 xl:pr-20 pt-40 sm:pt-44 pb-20 lg:py-24 overflow-hidden"
+      className="relative min-h-screen w-full flex flex-col justify-center px-6 sm:px-10 lg:pl-0 lg:pr-12 xl:pr-20 pt-44 sm:pt-48 pb-20 lg:py-24 overflow-hidden"
     >
       <div
         aria-hidden="true"
@@ -34,55 +43,53 @@ export default function Certifications() {
         className="lg:hidden absolute inset-0 pointer-events-none -z-10"
         style={{
           background:
-            'linear-gradient(180deg, rgba(10,10,10,0.06) 0%, rgba(10,10,10,0.45) 36%, rgba(10,10,10,0.78) 100%)',
+            'linear-gradient(180deg, rgba(10,10,10,0.08) 0%, rgba(10,10,10,0.74) 28%, rgba(10,10,10,0.92) 52%, rgba(10,10,10,0.96) 100%)',
         }}
       />
 
       <div className="w-full lg:w-[50%] lg:max-w-[600px] xl:max-w-[640px] ml-auto relative z-10">
         <SectionHeader
-          eyebrow="Vol. VI · Verified Credentials"
-          title="Verified"
+          eyebrow="07 · Credentials"
+          title="Selected"
           accent="Certifications"
           subtitle="Industry-validated credentials across Cloud Architecture, Databases, Backend & AI."
           align="right"
           className="mb-8"
         />
 
-        {/* Segmented Category Filter Capsule */}
+        {/* Responsive Wrapping Category Filter Capsule (never overflows mobile) */}
         <div className="flex justify-end mb-8">
-          <div className="overflow-x-auto max-w-full">
-            <div
-              role="tablist"
-              aria-label="Filter certifications by domain"
-              className="inline-flex flex-nowrap items-center gap-1 p-1 rounded-full border border-white/12 bg-[#120D0E]/90 backdrop-blur-md whitespace-nowrap"
-            >
-              {categories.map((cat) => {
-                const active = selectedCategory === cat;
-                return (
-                  <button
-                    key={cat}
-                    role="tab"
-                    aria-selected={active}
-                    type="button"
-                    onClick={() => setSelectedCategory(cat)}
-                    className={`relative px-3 py-1.5 rounded-full text-[11px] font-sans font-semibold tracking-wide transition-colors duration-300 cursor-pointer ${
-                      active
-                        ? 'text-[var(--color-parchment-light)]'
-                        : 'text-[var(--color-stone)] hover:text-[var(--color-parchment)]'
-                    }`}
-                  >
-                    {active && (
-                      <motion.span
-                        layoutId="cert-active-pill"
-                        transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                        className="absolute inset-0 rounded-full bg-gradient-to-b from-[#681123] to-[#420915] border border-[var(--color-gold)]/55 shadow-[0_0_16px_rgba(212,175,55,0.22)]"
-                      />
-                    )}
-                    <span className="relative z-10">{cat}</span>
-                  </button>
-                );
-              })}
-            </div>
+          <div
+            role="tablist"
+            aria-label="Filter certifications by domain"
+            className="inline-flex flex-wrap items-center justify-end gap-1 p-1 rounded-2xl sm:rounded-full border border-white/12 bg-[#120D0E]/90 backdrop-blur-md max-w-full"
+          >
+            {categories.map((cat) => {
+              const active = selectedCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  role="tab"
+                  aria-selected={active}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`relative px-3.5 py-2 rounded-full text-[11px] font-sans font-semibold tracking-wide transition-colors duration-300 cursor-pointer whitespace-nowrap ${
+                    active
+                      ? 'text-[var(--color-parchment-light)]'
+                      : 'text-[var(--color-stone)] hover:text-[var(--color-parchment)]'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="cert-active-pill"
+                      transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                      className="absolute inset-0 rounded-full bg-gradient-to-b from-[#681123] to-[#420915] border border-[var(--color-gold)]/55 shadow-[0_0_16px_rgba(212,175,55,0.22)]"
+                    />
+                  )}
+                  <span className="relative z-10">{cat}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
@@ -123,9 +130,8 @@ export default function Certifications() {
                       </span>
                     </div>
 
-                    <span className="inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-wider text-emerald-400/90">
-                      <CheckCircle2 size={11} />
-                      <span>Verified</span>
+                    <span className="px-2 py-0.5 rounded-full border border-white/12 bg-black/45 text-[9px] font-mono uppercase tracking-wider text-[var(--color-stone)]">
+                      {cert.badge || 'Credential'}
                     </span>
                   </div>
 
