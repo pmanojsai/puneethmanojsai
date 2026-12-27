@@ -14,28 +14,28 @@ const CHAPTERS = [
 
 const POST_PROJECT_DETAILS = {
   awards: {
-    code: '04',
-    kicker: 'Recognition',
+    code: '05',
+    kicker: 'Accolades',
     title: 'Honours & Patent',
-    note: 'Provisional DPDP healthcare patent & IEEE distinction.',
+    note: 'Provisional DPDP patent, Dec 2026 paper & IEEE distinction.',
   },
   experience: {
-    code: '05',
+    code: '06',
     kicker: 'Chronology',
     title: 'Engineering Roles',
-    note: 'MedPilot AI Fellow · Udhi Tech · Vaults of Code · IEEE.',
+    note: 'MedPilot AI Fellow · Udhi Tech · Vaults of Code · Algorand Club · IEEE.',
   },
   certifications: {
-    code: '06',
-    kicker: 'Verified',
-    title: 'Endorsements',
-    note: 'AWS Cloud Practitioner, MongoDB & Salesforce AI.',
+    code: '07',
+    kicker: 'Credentials',
+    title: 'Certifications',
+    note: 'AWS Solutions Architect (SAA), CCP, MongoDB & Salesforce.',
   },
   contact: {
-    code: '07',
+    code: '08',
     kicker: 'Direct Line',
     title: "Let's Build",
-    note: 'Hyderabad, IN · Available for SDE, Web3 & AI.',
+    note: 'Available for SDE, React Native, Web3 & AI.',
   },
 };
 
@@ -70,7 +70,7 @@ export default function LeftChapterRail() {
   return (
     <aside
       aria-label="Chapter Navigation Rail"
-      className="hidden xl:flex fixed left-6 top-24 bottom-8 z-[35] pointer-events-none flex-col justify-between w-48"
+      className="hidden xl:flex fixed left-4 2xl:left-6 top-24 bottom-8 z-[35] pointer-events-none flex-col justify-between w-40 2xl:w-44"
     >
       {/* Subtle Ambient Left Glow ONLY after #projects where left void opens up */}
       <AnimatePresence>
