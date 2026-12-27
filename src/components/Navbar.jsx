@@ -255,71 +255,82 @@ export default function Navbar({ onOpenRecruiter, revealed = true }) {
             <ArrowUpRight size={13} className="text-[var(--color-gold)]" />
           </a>
 
-          {/* Mobile Menu Toggle */}
+          {/* Mobile Menu Toggle (>= 44x44px touch target) */}
           <button
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="lg:hidden p-2 rounded-full border border-[var(--color-gold)]/35 bg-[#0C0A0A]/85 backdrop-blur-md hover:border-[var(--color-gold)] text-[var(--color-parchment)] hover:text-[var(--color-gold)] transition-all duration-300 cursor-pointer"
+            className="lg:hidden w-11 h-11 flex items-center justify-center rounded-full border border-[var(--color-gold)]/35 bg-[#0C0A0A]/90 backdrop-blur-md hover:border-[var(--color-gold)] text-[var(--color-parchment)] hover:text-[var(--color-gold)] transition-all duration-300 cursor-pointer"
           >
             {mobileOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
         </nav>
       </motion.header>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Drawer + Backdrop Scrim (prevents underlying Hero text bleed) */}
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed top-20 left-1/2 -translate-x-1/2 z-[44] w-[92%] royal-card rounded-md p-5 flex flex-col gap-1.5 lg:hidden"
-          >
-            <CornerBrackets variant="architectural" size={14} inset={8} hoverExpand={false} />
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              onClick={() => setMobileOpen(false)}
+              aria-hidden="true"
+              className="fixed inset-0 z-[43] bg-black/78 backdrop-blur-sm lg:hidden"
+            />
+            <motion.div
+              initial={{ opacity: 0, y: -16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -16 }}
+              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+              className="fixed top-[72px] left-1/2 -translate-x-1/2 z-[44] w-[92%] max-h-[calc(100vh-92px)] overflow-y-auto royal-scroll rounded-md border border-[var(--color-gold)]/35 bg-[#0A0809]/98 backdrop-blur-2xl shadow-[0_28px_80px_rgba(0,0,0,0.96)] p-5 flex flex-col gap-1.5 lg:hidden"
+            >
+              <CornerBrackets variant="architectural" size={14} inset={8} hoverExpand={false} />
 
-            {NAV_ITEMS.map((item) => (
-              <a
-                key={item.id}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className={`flex items-center justify-between text-xs font-sans tracking-[0.16em] py-2.5 border-b border-white/[0.08] uppercase ${activeId === item.id
-                    ? 'text-[var(--color-gold)] font-semibold'
-                    : 'text-[var(--color-parchment)]/85 hover:text-[var(--color-gold)]'
-                  }`}
-              >
-                <span>
-                  <span className="text-[var(--color-gold)]/70 mr-2">{item.num}</span>
-                  {item.name}
-                </span>
-                <span className="text-[10px] text-[var(--color-stone)] normal-case tracking-normal">
-                  {item.desc}
-                </span>
-              </a>
-            ))}
+              {NAV_ITEMS.map((item) => (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={`flex items-center justify-between text-xs font-sans tracking-[0.16em] py-3 border-b border-white/[0.08] uppercase ${activeId === item.id
+                      ? 'text-[var(--color-gold)] font-semibold'
+                      : 'text-[var(--color-parchment)]/88 hover:text-[var(--color-gold)]'
+                    }`}
+                >
+                  <span>
+                    <span className="text-[var(--color-gold)]/75 mr-2 tabular-nums">{item.num}</span>
+                    {item.name}
+                  </span>
+                  <span className="text-[10px] text-[var(--color-stone)] normal-case tracking-normal">
+                    {item.desc}
+                  </span>
+                </a>
+              ))}
 
-            <div className="grid grid-cols-2 gap-3 pt-4">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  onOpenRecruiter?.();
-                }}
-                className="btn-gold-secondary py-2.5 rounded-full text-[11px] font-sans tracking-wider uppercase cursor-pointer"
-              >
-                Executive Brief
-              </button>
-              <a
-                href="#contact"
-                onClick={() => setMobileOpen(false)}
-                className="btn-gold-primary py-2.5 rounded-full text-center text-[11px] font-sans tracking-wider uppercase"
-              >
-                Let&apos;s Connect ↗
-              </a>
-            </div>
-          </motion.div>
+              <div className="grid grid-cols-2 gap-3 pt-4">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    onOpenRecruiter?.();
+                  }}
+                  className="btn-gold-secondary py-3 rounded-full text-[11px] font-sans tracking-wider uppercase cursor-pointer"
+                >
+                  Executive Brief
+                </button>
+                <a
+                  href="#contact"
+                  onClick={() => setMobileOpen(false)}
+                  className="btn-gold-primary py-3 rounded-full text-center text-[11px] font-sans tracking-wider uppercase"
+                >
+                  Let&apos;s Connect ↗
+                </a>
+              </div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
 
@@ -367,7 +378,7 @@ export default function Navbar({ onOpenRecruiter, revealed = true }) {
               </div>
 
               {/* Section Jumps */}
-              <div className="max-h-72 overflow-y-auto p-2 space-y-0.5">
+              <div className="max-h-72 overflow-y-auto royal-scroll p-2 space-y-0.5">
                 <span className="block px-3 py-1.5 text-[10px] font-sans font-semibold tracking-[0.2em] uppercase text-[var(--color-gold)]/80">
                   Portfolio Sections
                 </span>
@@ -428,6 +439,8 @@ export default function Navbar({ onOpenRecruiter, revealed = true }) {
 
                   <a
                     href="/resume.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     download="Puneeth_Manoj_Sai_Resume.pdf"
                     onClick={() => setPaletteOpen(false)}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm border border-white/12 bg-white/[0.03] hover:border-[var(--color-gold)]/50 text-xs font-sans text-[var(--color-parchment)] transition-colors"
