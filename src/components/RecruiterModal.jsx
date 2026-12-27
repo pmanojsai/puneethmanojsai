@@ -68,7 +68,7 @@ export default function RecruiterModal({ isOpen, onClose }) {
                     Open Source AI Fellow at Good Health 24/7 (MedPilot)
                   </span>
                   <span className="text-[var(--color-stone)] block text-[11px] font-mono mt-0.5">
-                    Jul 2026 – Present · Remote · React Native &amp; AI · Prev: Udhi Technologies (Aug – Nov 2026, UK Remote)
+                    Jul 2026 – Present (Concurrent) · Remote · Prior: Udhi Tech (Aug – Nov 2026, UK Remote)
                   </span>
                 </div>
               </div>
@@ -113,6 +113,8 @@ export default function RecruiterModal({ isOpen, onClose }) {
             <div className="flex flex-wrap gap-3 pt-4 border-t border-[var(--color-gold)]/18">
               <RoyalButton
                 href="/resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
                 download="Puneeth_Manoj_Sai_Resume.pdf"
                 variant="primary"
               >
