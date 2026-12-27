@@ -51,17 +51,17 @@ export default function About({ onOpenRecruiter }) {
         className="hidden lg:block absolute inset-0 pointer-events-none -z-10"
         style={{
           background:
-            'linear-gradient(90deg, transparent 0%, transparent 43%, rgba(10,10,10,0.52) 58%, rgba(10,10,10,0.88) 100%)',
+            'linear-gradient(90deg, transparent 0%, transparent 45%, rgba(10,10,10,0.62) 56%, rgba(10,10,10,0.92) 100%)',
         }}
       />
 
-      {/* Mobile: Keep upper figure visible while gently grounding copy */}
+      {/* Mobile: Deep top-to-bottom readability scrim keeping upper portrait clean */}
       <div
         aria-hidden="true"
         className="lg:hidden absolute inset-0 pointer-events-none -z-10"
         style={{
           background:
-            'linear-gradient(180deg, rgba(10,10,10,0.05) 0%, rgba(10,10,10,0.42) 32%, rgba(10,10,10,0.78) 100%)',
+            'linear-gradient(180deg, rgba(10,10,10,0.08) 0%, rgba(10,10,10,0.72) 28%, rgba(10,10,10,0.92) 52%, rgba(10,10,10,0.96) 100%)',
         }}
       />
 
@@ -70,12 +70,12 @@ export default function About({ onOpenRecruiter }) {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.85, ease: SILK_EASE }}
-        className="w-full lg:w-[50%] lg:max-w-[600px] xl:max-w-[640px] ml-auto"
+        className="w-full lg:w-[47%] lg:max-w-[575px] xl:max-w-[615px] ml-auto"
       >
         {/* Eyebrow */}
         <div className="flex items-center gap-3 mb-3">
           <span className="h-[1px] w-6 bg-[var(--color-gold)]/70" />
-          <span className="eyebrow">01 · About Me</span>
+          <span className="eyebrow">02 · About Me</span>
         </div>
 
         {/* Monumental Display Headline + Gilded Editorial Accent */}
