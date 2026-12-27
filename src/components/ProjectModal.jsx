@@ -318,7 +318,9 @@ export default function ProjectModal({ project, onClose }) {
                         variant="secondary"
                         showArrow
                       >
-                        Source Code
+                        {project.github === 'https://github.com/pmanojsai'
+                          ? 'GitHub Profile'
+                          : 'Source Code'}
                       </RoyalButton>
                     )}
 
