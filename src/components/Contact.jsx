@@ -58,7 +58,7 @@ export default function Contact({ onOpenRecruiter }) {
   return (
     <section
       id="contact"
-      className="relative min-h-screen w-full flex flex-col justify-between px-6 sm:px-10 lg:pl-0 lg:pr-12 xl:pr-20 pt-44 sm:pt-48 pb-12 lg:pt-32 overflow-hidden"
+      className="relative min-h-screen w-full flex flex-col justify-between px-6 sm:px-10 lg:pl-0 lg:pr-12 xl:pr-20 pt-28 sm:pt-36 pb-12 lg:pt-32 overflow-hidden"
     >
       <div
         aria-hidden="true"
@@ -73,21 +73,21 @@ export default function Contact({ onOpenRecruiter }) {
         className="lg:hidden absolute inset-0 pointer-events-none -z-10"
         style={{
           background:
-            'linear-gradient(180deg, rgba(10,10,10,0.06) 0%, rgba(10,10,10,0.45) 36%, rgba(10,10,10,0.82) 100%)',
+            'linear-gradient(180deg, rgba(10,10,10,0.12) 0%, rgba(10,10,10,0.78) 24%, rgba(10,10,10,0.94) 55%, rgba(10,10,10,0.96) 100%)',
         }}
       />
 
       <div />
 
-      {/* Main Contact CTA Panel (Matches Attached Design's Contact CTA Card) */}
-      <div className="w-full lg:w-[50%] lg:max-w-[600px] xl:max-w-[640px] ml-auto my-auto relative z-10">
+      {/* Main Contact CTA Panel */}
+      <div className="w-full lg:w-[50%] lg:max-w-[600px] xl:max-w-[640px] ml-auto my-auto relative z-10 pt-8 sm:pt-4 lg:pt-0">
         <SectionHeader
-          eyebrow="Vol. VII · Correspondence"
+          eyebrow="08 · Correspondence"
           title="Let's Build Something"
           accent="Meaningful Together."
           subtitle="Open to Full-Stack, Frontend, Web3, and Applied AI engineering roles & high-impact collaborations."
-          align="right"
-          className="mb-10"
+          align="left"
+          className="mb-8"
         />
 
         <motion.div
@@ -95,7 +95,7 @@ export default function Contact({ onOpenRecruiter }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.12 }}
           transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-          className="royal-card royal-card-elevated group p-7 sm:p-10 rounded-sm relative"
+          className="royal-card royal-card-elevated group p-6 sm:p-10 rounded-sm relative"
         >
           <CornerBrackets variant="filigree" size={22} inset={10} />
 
@@ -113,20 +113,20 @@ export default function Contact({ onOpenRecruiter }) {
               </span>
             </div>
 
-            {/* Copy Email Pill */}
-            <div className="p-4 rounded-sm bg-[var(--color-obsidian)]/85 border border-[var(--color-gold)]/28 flex items-center justify-between gap-3">
+            {/* Copy Email Pill (full email visible cleanly, >= 44px Copy button) */}
+            <div className="p-3.5 sm:p-4 rounded-sm bg-[var(--color-obsidian)]/85 border border-[var(--color-gold)]/28 flex items-center justify-between gap-3">
               <div className="min-w-0">
                 <span className="block text-[9px] font-mono uppercase tracking-widest text-[var(--color-gold)] mb-0.5">
                   Direct Email
                 </span>
-                <span className="block text-xs sm:text-sm font-mono text-[var(--color-parchment)] truncate">
+                <span className="block text-xs sm:text-sm font-mono text-[var(--color-parchment)] break-all">
                   {EMAIL}
                 </span>
               </div>
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="btn-gold-secondary px-3.5 py-2 rounded-sm text-[10px] font-mono uppercase inline-flex items-center gap-1.5 flex-shrink-0 cursor-pointer"
+                className="btn-gold-secondary min-h-[44px] px-4 py-2.5 rounded-sm text-[10px] font-mono uppercase inline-flex items-center gap-1.5 flex-shrink-0 cursor-pointer"
                 aria-label="Copy email address"
               >
                 {copied ? (
@@ -143,9 +143,9 @@ export default function Contact({ onOpenRecruiter }) {
               </button>
             </div>
 
-            {/* Social Links & Primary Actions */}
-            <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-[var(--color-gold)]/15">
-              <div className="flex flex-wrap gap-2.5">
+            {/* Balanced Responsive Social & Primary Actions */}
+            <div className="flex flex-col gap-4 pt-3 border-t border-[var(--color-gold)]/15">
+              <div className="grid grid-cols-3 sm:flex sm:flex-wrap gap-2.5">
                 {socialLinks.map((item) => (
                   <RoyalButton
                     key={item.name}
@@ -153,9 +153,9 @@ export default function Contact({ onOpenRecruiter }) {
                     target={item.name === 'Email' ? undefined : '_blank'}
                     rel={item.name === 'Email' ? undefined : 'noopener noreferrer'}
                     variant="secondary"
-                    className="px-4 py-2.5 text-[11px]"
+                    className="w-full sm:w-auto px-3 sm:px-4 py-3 text-[11px]"
                   >
-                    <span className="inline-flex items-center gap-2">
+                    <span className="inline-flex items-center justify-center gap-1.5 sm:gap-2">
                       <span className="text-[var(--color-gold)]">{item.icon}</span>
                       <span>{item.name}</span>
                     </span>
@@ -163,11 +163,14 @@ export default function Contact({ onOpenRecruiter }) {
                 ))}
               </div>
 
-              <div className="flex flex-wrap gap-3">
+              <div className="grid grid-cols-1 sm:flex sm:flex-wrap gap-3">
                 <RoyalButton
                   href="/resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   download="Puneeth_Manoj_Sai_Resume.pdf"
                   variant="primary"
+                  className="w-full sm:w-auto min-h-[44px]"
                 >
                   <span className="inline-flex items-center gap-2">
                     <FileText size={13} className="text-[var(--color-gold)]" />
@@ -178,7 +181,7 @@ export default function Contact({ onOpenRecruiter }) {
                 <button
                   type="button"
                   onClick={onOpenRecruiter}
-                  className="btn-gold-secondary px-4 py-3 rounded-sm text-xs font-sans tracking-[0.12em] uppercase inline-flex items-center gap-2 cursor-pointer"
+                  className="btn-gold-secondary w-full sm:w-auto min-h-[44px] px-4 py-3 rounded-sm text-xs font-sans tracking-[0.12em] uppercase inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <FileBadge size={13} className="text-[var(--color-gold)]" />
                   <span>10s Brief</span>
@@ -193,14 +196,14 @@ export default function Contact({ onOpenRecruiter }) {
       <footer className="w-full lg:w-[50%] lg:max-w-[600px] xl:max-w-[640px] ml-auto border-t border-[var(--color-gold)]/18 pt-8 mt-14 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
         <div className="flex items-center gap-2">
           <LaurelSprig side="left" className="w-4 h-4 opacity-80" />
-          <span className="font-display text-sm tracking-[0.22em] text-[var(--color-gold)] uppercase">
+          <span className="font-display text-sm tracking-[0.22em] text-[var(--color-gold)] uppercase whitespace-nowrap">
             Puneeth Manoj Sai
           </span>
           <LaurelSprig side="right" className="w-4 h-4 opacity-80" />
         </div>
 
-        <p className="text-[11px] font-mono tracking-widest text-[var(--color-stone)] uppercase">
-          17.3850&deg; N &middot; 78.4867&deg; E &middot; IST &middot; Hyderabad, IN
+        <p className="text-[11px] font-mono tracking-widest text-[var(--color-stone)] uppercase whitespace-nowrap">
+          17.3850&deg; N &middot; 78.4867&deg; E &middot; IST (UTC+05:30)
         </p>
       </footer>
     </section>
