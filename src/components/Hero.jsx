@@ -49,7 +49,7 @@ export default function Hero({ revealed = true }) {
     <section
       ref={sectionRef}
       id="home"
-      className="relative min-h-screen w-full flex items-end lg:items-center justify-start lg:justify-end px-6 sm:px-10 lg:pl-0 lg:pr-12 xl:pr-20 pt-[38vh] pb-12 sm:pb-16 lg:pt-28 lg:pb-20 overflow-hidden"
+      className="relative min-h-screen w-full flex items-end lg:items-center justify-start lg:justify-end px-6 sm:px-10 lg:pl-0 lg:pr-12 xl:pr-20 pt-[44vh] pb-12 sm:pb-16 lg:pt-28 lg:pb-20 overflow-hidden"
     >
       {/* Desktop: Subtle right-side gradient keeping the 3D portrait unobstructed */}
       <div
@@ -61,13 +61,13 @@ export default function Hero({ revealed = true }) {
         }}
       />
 
-      {/* Mobile: Keep upper portrait stage crystal clear */}
+      {/* Mobile: Keep upper 3D portrait bright & unoccluded, strong obsidian scrim under bottom copy */}
       <div
         aria-hidden="true"
         className="lg:hidden absolute inset-0 pointer-events-none -z-10"
         style={{
           background:
-            'linear-gradient(180deg, rgba(10,10,10,0) 0%, rgba(10,10,10,0.06) 28%, rgba(10,10,10,0.72) 52%, rgba(10,10,10,0.94) 100%)',
+            'linear-gradient(180deg, rgba(10,10,10,0) 0%, rgba(10,10,10,0.12) 28%, rgba(10,10,10,0.82) 45%, rgba(10,10,10,0.96) 100%)',
         }}
       />
 
@@ -145,6 +145,8 @@ export default function Hero({ revealed = true }) {
 
           <RoyalButton
             href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
             download="Puneeth_Manoj_Sai_Resume.pdf"
             variant="secondary"
           >
