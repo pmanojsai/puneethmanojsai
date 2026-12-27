@@ -573,7 +573,7 @@ export default function RoyalCursor() {
         className="fixed inset-0 w-full h-full pointer-events-none"
       />
 
-      {/* 2. Optical Typography Spotlight Lens over Display Headlines */}
+      {/* 2. Subtle Gilded Optical Halo over Display Headlines */}
       <motion.div
         style={{
           x: lensX,
@@ -582,11 +582,11 @@ export default function RoyalCursor() {
           translateY: '-50%',
         }}
         animate={{
-          opacity: visible && isLens ? 1 : 0,
-          scale: isLens ? 1 : 0.4,
+          opacity: visible && isLens ? 0.9 : 0,
+          scale: isLens ? 1 : 0.45,
         }}
         transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-        className="fixed top-0 left-0 w-16 h-16 rounded-full bg-[#F6E7C1] mix-blend-difference pointer-events-none will-change-transform"
+        className="fixed top-0 left-0 w-14 h-14 rounded-full border border-[var(--color-gold)]/45 bg-[radial-gradient(circle,rgba(212,175,55,0.14),transparent_70%)] pointer-events-none will-change-transform"
       />
 
       {/* 3. Gilded Leaf Smoked-Obsidian Action Placard for Project Accordion Slices */}
@@ -612,7 +612,7 @@ export default function RoyalCursor() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.78 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="-translate-x-1/2 -translate-y-1/2 px-4 py-1.5 rounded-full bg-gradient-to-b from-[#241015]/95 to-[#0D090A]/95 border border-[var(--color-gold)]/75 shadow-[0_14px_34px_rgba(0,0,0,0.88),inset_0_1px_0_rgba(255,248,231,0.3)] backdrop-blur-xl flex items-center gap-2"
+              className="-translate-x-1/2 -translate-y-1/2 px-2.5 py-1 rounded-full bg-gradient-to-b from-[#241015]/95 to-[#0D090A]/95 border border-[var(--color-gold)]/70 shadow-[0_12px_28px_rgba(0,0,0,0.88),inset_0_1px_0_rgba(255,248,231,0.28)] backdrop-blur-xl flex items-center gap-1.5"
             >
               {/* Miniature Gilded Leaf Crest */}
               <svg width="11" height="12" viewBox="0 0 12 14" fill="none" aria-hidden="true">
