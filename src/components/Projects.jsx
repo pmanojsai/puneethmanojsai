@@ -34,7 +34,7 @@ export default function Projects() {
             <div>
               <div className="flex items-center gap-3 mb-2.5">
                 <span className="h-[1px] w-6 bg-[var(--color-gold)]/70" />
-                <span className="eyebrow">03 · Selected Works</span>
+                <span className="eyebrow">04 · Selected Works</span>
               </div>
 
               <KineticHeading
@@ -112,12 +112,12 @@ export default function Projects() {
                         src={project.coverImage}
                         alt={project.title}
                         loading="lazy"
-                        className={`absolute inset-0 w-full h-full object-cover opacity-55 group-hover/slit:opacity-80 group-hover/slit:scale-105 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${isTopAligned ? 'object-top' : 'object-center'
+                        className={`absolute inset-0 w-full h-full object-cover opacity-32 group-hover/slit:opacity-55 group-hover/slit:scale-105 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${isTopAligned ? 'object-top' : 'object-center'
                           }`}
                       />
                       <div
                         aria-hidden="true"
-                        className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/58 to-black/88"
+                        className="absolute inset-0 bg-gradient-to-b from-black/92 via-black/78 to-black/94"
                       />
 
                       <span className="relative z-10 font-display text-xl lg:text-2xl text-[var(--color-gold)]/80 group-hover/slit:text-[var(--color-gold)] transition-colors">
@@ -215,17 +215,10 @@ export default function Projects() {
                                 </span>
                               ))}
                             </div>
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setSelectedProject(project);
-                              }}
-                              className="btn-gold-primary px-4 py-2 rounded-full text-[11px] font-sans font-semibold tracking-[0.14em] uppercase inline-flex items-center gap-1.5 cursor-pointer"
-                            >
+                            <span className="btn-gold-primary px-4 py-2 rounded-full text-[11px] font-sans font-semibold tracking-[0.14em] uppercase inline-flex items-center gap-1.5">
                               <span>Open Project</span>
                               <ArrowUpRight size={13} className="text-[var(--color-gold)]" />
-                            </button>
+                            </span>
                           </div>
                         </div>
                       </motion.div>
@@ -248,7 +241,7 @@ export default function Projects() {
                 onClick={() => setSelectedProject(project)}
                 className="rounded-md overflow-hidden border border-[var(--color-gold)]/22 bg-[#100D0E]/90 cursor-pointer"
               >
-                <div className="relative aspect-[16/9] overflow-hidden bg-[#0A0A0A]">
+                <div className="relative aspect-[16/10] sm:aspect-[16/9] overflow-hidden bg-[#0A0A0A]">
                   <img
                     src={project.coverImage}
                     alt={project.title}
