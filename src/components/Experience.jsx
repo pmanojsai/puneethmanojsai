@@ -20,7 +20,7 @@ export default function Experience() {
   return (
     <section
       id="experience"
-      className="relative min-h-screen w-full flex flex-col justify-center px-6 sm:px-10 lg:pl-0 lg:pr-12 xl:pr-20 pt-40 sm:pt-44 pb-20 lg:py-24 overflow-hidden"
+      className="relative min-h-screen w-full flex flex-col justify-center px-6 sm:px-10 lg:pl-0 lg:pr-12 xl:pr-20 pt-44 sm:pt-48 pb-20 lg:py-24 overflow-hidden"
     >
       <div
         aria-hidden="true"
@@ -35,13 +35,13 @@ export default function Experience() {
         className="lg:hidden absolute inset-0 pointer-events-none -z-10"
         style={{
           background:
-            'linear-gradient(180deg, rgba(10,10,10,0.06) 0%, rgba(10,10,10,0.45) 36%, rgba(10,10,10,0.78) 100%)',
+            'linear-gradient(180deg, rgba(10,10,10,0.08) 0%, rgba(10,10,10,0.74) 28%, rgba(10,10,10,0.92) 52%, rgba(10,10,10,0.96) 100%)',
         }}
       />
 
       <div className="w-full lg:w-[50%] lg:max-w-[600px] xl:max-w-[640px] ml-auto relative z-10">
         <SectionHeader
-          eyebrow="Vol. V · Leadership & Engineering"
+          eyebrow="06 · Leadership & Engineering"
           title="Work &"
           accent="Experience"
           subtitle="My journey through full-stack product development, cybersecurity, applied AI & Web3."
@@ -116,12 +116,12 @@ export default function Experience() {
                       </h3>
                     </div>
 
-                    <div className="flex flex-col sm:items-end gap-1.5 flex-shrink-0">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-[var(--color-obsidian)]/85 border border-[var(--color-gold)]/25 text-[10px] font-mono text-[var(--color-parchment)]/90 tracking-wider">
+                    <div className="flex flex-wrap sm:flex-col items-center sm:items-end justify-between sm:justify-start gap-2 flex-shrink-0">
+                      <span className="inline-flex items-center gap-1.5 w-fit px-3 py-1 rounded-sm bg-[var(--color-obsidian)]/85 border border-[var(--color-gold)]/25 text-[10px] font-mono text-[var(--color-parchment)]/90 tracking-wider whitespace-nowrap">
                         <Calendar size={11} className="text-[var(--color-gold)]" />
                         <span>{exp.period}</span>
                       </span>
-                      <span className="inline-flex items-center gap-1 text-[10px] font-sans text-[var(--color-stone)]">
+                      <span className="inline-flex items-center gap-1 text-[10px] font-sans text-[var(--color-stone)] whitespace-nowrap">
                         <MapPin size={11} className="text-[var(--color-gold)]/75" />
                         <span>{exp.location}</span>
                       </span>
