@@ -97,12 +97,12 @@ const CinematicCanvas = forwardRef((_props, ref) => {
         dx = 0;
         dy = (h - dh) / 2;
       } else {
-        // On portrait mobile viewports, stage full figure slightly compactly near top
-        // so shoulders/arms/body never crop off narrow sides, then feather bottom edge into #0A0A0A
-        const portraitScale = cr < 0.85 ? 0.78 + 0.22 * (cr / 0.85) : 1;
+        // On portrait mobile viewports, stage full figure neatly in upper frame
+        // so shoulders/arms/body stay clear above mobile copy and feather smoothly into #0A0A0A
+        const portraitScale = cr < 0.85 ? 0.60 + 0.40 * (cr / 0.85) : 1;
         dh = h * portraitScale;
         dw = dh * ir;
-        dy = 0;
+        dy = isPortrait && dh < h ? Math.round(h * 0.03) : 0;
         const rawDx = w * 0.5 - dw * focalX;
         dx = Math.max(w - dw, Math.min(0, rawDx));
       }
@@ -110,10 +110,11 @@ const CinematicCanvas = forwardRef((_props, ref) => {
       ctx.drawImage(img, 0, 0, img.naturalWidth, img.naturalHeight, dx, dy, dw, dh);
 
       if (isPortrait && dh < h) {
-        const featherStart = Math.max(0, dh * 0.74);
-        const feather = ctx.createLinearGradient(0, featherStart, 0, Math.min(h, dh + 8));
+        const featherStart = Math.max(0, dy + dh * 0.64);
+        const featherEnd = Math.min(h, dy + dh + 6);
+        const feather = ctx.createLinearGradient(0, featherStart, 0, featherEnd);
         feather.addColorStop(0, 'rgba(10, 10, 10, 0)');
-        feather.addColorStop(0.7, 'rgba(10, 10, 10, 0.72)');
+        feather.addColorStop(0.62, 'rgba(10, 10, 10, 0.78)');
         feather.addColorStop(1, 'rgba(10, 10, 10, 1)');
         ctx.fillStyle = feather;
         ctx.fillRect(0, featherStart, w, h - featherStart);
