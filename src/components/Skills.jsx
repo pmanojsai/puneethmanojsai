@@ -109,7 +109,7 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="relative min-h-screen w-full flex flex-col justify-center px-6 sm:px-10 lg:pl-0 lg:pr-12 xl:pr-20 pt-28 sm:pt-32 pb-14 lg:py-24 overflow-hidden"
+      className="relative min-h-screen w-full flex flex-col justify-center px-6 sm:px-10 lg:pl-0 lg:pr-12 xl:pr-20 pt-44 sm:pt-48 pb-16 lg:py-24 overflow-hidden"
     >
       {/* Clean gradient keeping 3D portrait unobstructed on the left */}
       <div
@@ -125,7 +125,7 @@ export default function Skills() {
         className="lg:hidden absolute inset-0 pointer-events-none -z-10"
         style={{
           background:
-            'linear-gradient(180deg, rgba(10,10,10,0.06) 0%, rgba(10,10,10,0.48) 34%, rgba(10,10,10,0.88) 100%)',
+            'linear-gradient(180deg, rgba(10,10,10,0.08) 0%, rgba(10,10,10,0.78) 30%, rgba(10,10,10,0.94) 55%, rgba(10,10,10,0.96) 100%)',
         }}
       />
 
@@ -141,7 +141,7 @@ export default function Skills() {
           <div className="flex items-center justify-between gap-4 mb-2">
             <div className="flex items-center gap-3">
               <span className="h-[1px] w-6 bg-[var(--color-gold)]/75" />
-              <span className="eyebrow">Vol. II · Technical Stack</span>
+              <span className="eyebrow">03 · Technical Stack</span>
             </div>
             <span className="hidden sm:inline font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--color-gold)] tabular-nums">
               {TOTAL_TOOLS} Technologies &middot; 04 Layers
@@ -206,7 +206,10 @@ export default function Skills() {
                 <span className="text-[var(--color-parchment)]/90">{hoveredTech.detail}</span>
               </span>
             ) : (
-              <span>Hover any tool to inspect</span>
+              <>
+                <span className="hidden md:inline">Hover any tool to inspect</span>
+                <span className="md:hidden">Filter by stack layer above</span>
+              </>
             )}
           </div>
         </div>
@@ -251,12 +254,12 @@ export default function Skills() {
                   </div>
                 ) : (
                   <div
-                    className="marquee-track relative w-full overflow-hidden py-0.5"
+                    className="marquee-track relative w-full overflow-hidden py-0.5 pr-4"
                     style={{
                       maskImage:
-                        'linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%)',
+                        'linear-gradient(to right, transparent 0%, black 7%, black 92%, transparent 100%)',
                       WebkitMaskImage:
-                        'linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%)',
+                        'linear-gradient(to right, transparent 0%, black 7%, black 92%, transparent 100%)',
                     }}
                   >
                     <div
@@ -266,14 +269,24 @@ export default function Skills() {
                           : 'animate-marquee-right'
                       }`}
                     >
-                      {[...layer.items, ...layer.items].map((tech, dupIdx) => (
+                      {layer.items.map((tech) => (
                         <TechToken
-                          key={`${tech.id}-${dupIdx}`}
+                          key={tech.id}
                           tech={tech}
                           hoveredTech={hoveredTech}
                           onHover={setHoveredTech}
                         />
                       ))}
+                      <div aria-hidden="true" className="flex items-center gap-2.5">
+                        {layer.items.map((tech) => (
+                          <TechToken
+                            key={`${tech.id}-dup`}
+                            tech={tech}
+                            hoveredTech={hoveredTech}
+                            onHover={setHoveredTech}
+                          />
+                        ))}
+                      </div>
                     </div>
                   </div>
                 )}
