@@ -13,9 +13,12 @@ export default function LetterSwap3D({
   let globalIdx = 0;
 
   return (
-    <span className={`inline-flex flex-wrap justify-end gap-x-[0.26em] perspective-[900px] ${className}`}>
+    <span
+      aria-label={text}
+      className={`inline-flex flex-wrap justify-start lg:justify-end gap-x-[0.26em] perspective-[900px] ${className}`}
+    >
       {words.map((word, wIdx) => (
-        <span key={`${word}-${wIdx}`} className="inline-flex flex-nowrap whitespace-nowrap">
+        <span key={`${word}-${wIdx}`} aria-hidden="true" className="inline-flex flex-nowrap whitespace-nowrap">
           {word.split('').map((char, cIdx) => {
             const index = globalIdx++;
             const key = `${wIdx}-${cIdx}`;
