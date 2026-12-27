@@ -50,9 +50,12 @@ export function KineticHeading({
             {primary}
           </motion.span>
           {inline && accent && (
-            <motion.span style={{ x: accentX, y: accentY }} className={`inline-block ml-2 ${accentClassName}`}>
-              {accent}
-            </motion.span>
+            <>
+              {' '}
+              <motion.span style={{ x: accentX, y: accentY }} className={`inline-block ml-1.5 ${accentClassName}`}>
+                {accent}
+              </motion.span>
+            </>
           )}
         </motion.span>
       </span>
